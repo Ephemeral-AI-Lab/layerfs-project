@@ -4,7 +4,7 @@ Task issues for LayerFS. [Create a task](https://github.com/Ephemeral-AI-Lab/lay
 
 ## Task boards
 
-**Lane** selects the board. **Status** selects its Todo, In Progress or Done column. All four boards are views of the same project; tasks are not duplicated.
+**Lane** selects the board. **Status** selects its Todo, In Progress or Done column. All five boards are views of the same project; tasks are not duplicated.
 
 | Board | Responsibility |
 | --- | --- |
@@ -12,8 +12,11 @@ Task issues for LayerFS. [Create a task](https://github.com/Ephemeral-AI-Lab/lay
 | [Engine](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/5) | Store persistence, project Init, overlays, Workspaces, Commit, kernel routes and daemon |
 | [API](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/6) | Public calls, SDK/CLI contracts, home records, control and routing |
 | [Connect](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/7) | Machine platforms, sandbox execution, network setup and bucket backups |
+| [Benchmark](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/8) | Cross-layer benchmark suites, verification matrices and performance/storage evidence |
 
-The Overview view contains four draft layer-description cards. They are not parent issues and do not appear on task boards. There is no custom Parent task field. Use checklists inside tasks for smaller steps.
+The Overview view contains four product-layer description cards and a Benchmark workstream card. They are not parent issues and do not appear on task boards. There is no custom Parent task field. Use checklists inside tasks for smaller steps.
+
+Benchmark is a project workstream; the product dependency layers remain Core, Engine, Connect and API. Benchmark suites and reports live in `layerfs-benchmark`.
 
 ## Templates
 
@@ -26,7 +29,7 @@ The Overview view contains four draft layer-description cards. They are not pare
 1. Choose a form, write a concrete title, and select the owning Lane.
 2. Forms target organization project `Ephemeral-AI-Lab/2`. Automatic addition requires the author to have project write access; add the issue manually if absent.
 3. Set the project’s **Lane**, **Status** and **Task type**. Form selections are stored in the body and do not automatically synchronize project fields.
-4. Apply the matching `lane:core`, `lane:engine`, `lane:api` or `lane:connect` label. Task/verification/bug labels apply from the form.
+4. Apply the matching `lane:core`, `lane:engine`, `lane:api` or `lane:connect` or `lane:benchmark` label. Task/verification/bug labels apply from the form.
 5. Track steps and acceptance criteria in the task checklist. Link implementation PRs, receipts and defects from that issue.
 
 Boards and All tasks show repository issues; draft cards are reserved for the Overview view.

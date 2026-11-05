@@ -21,6 +21,7 @@ body:
     - API
     - Connect
     - Core
+    - Benchmark
   validations:
     required: true
 - type: textarea
