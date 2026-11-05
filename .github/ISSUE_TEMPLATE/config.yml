@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+- name: LayerFS project board
+  url: https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2
+  about: View Engine, API, Connect and Core lanes and their current tasks.

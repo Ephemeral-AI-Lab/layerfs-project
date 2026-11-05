@@ -1,0 +1,76 @@
+name: Task
+description: Plan an implementation, documentation or maintenance task.
+labels:
+- task
+projects:
+- Ephemeral-AI-Lab/2
+body:
+- type: markdown
+  attributes:
+    value: Track work here; implementation stays in [layerfs](https://github.com/Ephemeral-AI-Lab/layerfs),
+      and benchmark harnesses/reports in [layerfs-benchmark](https://github.com/Ephemeral-AI-Lab/layerfs-benchmark).
+      [Open the LayerFS board](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2).
+- type: dropdown
+  id: lane
+  attributes:
+    label: Lane
+    description: Choose the layer that owns this work. Set the matching Lane field in the project during
+      triage.
+    options:
+    - Engine
+    - API
+    - Connect
+    - Core
+  validations:
+    required: true
+- type: input
+  id: parent
+  attributes:
+    label: Parent workstream or task
+    description: Optional issue number or URL. Also attach this issue using GitHub’s parent/sub-issue
+      controls; this text alone does not create the relationship.
+    placeholder: '#1'
+  validations:
+    required: false
+- type: textarea
+  id: outcome
+  attributes:
+    label: Outcome
+    description: What should be possible when this task is done? Describe the user-visible or technical
+      result.
+  validations:
+    required: true
+- type: textarea
+  id: scope
+  attributes:
+    label: Scope
+    description: What changes, where should implementation land, and which other layers are involved?
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Subtasks
+    description: Use a checklist for small steps. Use real sub-issues for independently owned work.
+    placeholder: |-
+      - [ ] ...
+      - [ ] ...
+  validations:
+    required: false
+- type: textarea
+  id: acceptance
+  attributes:
+    label: Acceptance criteria
+    description: Give observable completion criteria, including the verification needed.
+    placeholder: |-
+      - [ ] ...
+      - [ ] ...
+  validations:
+    required: true
+- type: textarea
+  id: dependencies
+  attributes:
+    label: Dependencies and references
+    description: Link blockers, architecture contracts, decisions, implementation PRs or evidence.
+  validations:
+    required: false

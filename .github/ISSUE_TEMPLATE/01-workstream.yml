@@ -1,0 +1,65 @@
+name: Layer workstream
+description: Define a layer’s scope and collect its child tasks.
+labels:
+- workstream
+projects:
+- Ephemeral-AI-Lab/2
+body:
+- type: markdown
+  attributes:
+    value: Track work here; implementation stays in [layerfs](https://github.com/Ephemeral-AI-Lab/layerfs),
+      and benchmark harnesses/reports in [layerfs-benchmark](https://github.com/Ephemeral-AI-Lab/layerfs-benchmark).
+      [Open the LayerFS board](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2).
+- type: dropdown
+  id: lane
+  attributes:
+    label: Lane
+    description: Choose the layer that owns this work. Set the matching Lane field in the project during
+      triage.
+    options:
+    - Engine
+    - API
+    - Connect
+    - Core
+  validations:
+    required: true
+- type: textarea
+  id: purpose
+  attributes:
+    label: Purpose
+    description: What is this layer responsible for? Use the layer name as the issue title.
+    placeholder: Engine owns Store persistence and mounted filesystem behavior.
+  validations:
+    required: true
+- type: textarea
+  id: scope
+  attributes:
+    label: Scope and boundaries
+    description: List the components this workstream owns and the responsibilities that belong to other
+      layers.
+    placeholder: |-
+      Owns:
+      - ...
+
+      Other layers own:
+      - ...
+  validations:
+    required: true
+- type: textarea
+  id: outcomes
+  attributes:
+    label: Current outcomes
+    description: List concrete outcomes. Track independently assignable work as real sub-issues, not only
+      a text checklist.
+    placeholder: |-
+      - [ ] ...
+      - [ ] ...
+  validations:
+    required: true
+- type: textarea
+  id: references
+  attributes:
+    label: References
+    description: Architecture pages, decisions and related workstreams.
+  validations:
+    required: false
