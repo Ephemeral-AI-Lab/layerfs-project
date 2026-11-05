@@ -9,7 +9,7 @@ body:
   attributes:
     value: Track work here; implementation stays in [layerfs](https://github.com/Ephemeral-AI-Lab/layerfs),
       and benchmark harnesses/reports in [layerfs-benchmark](https://github.com/Ephemeral-AI-Lab/layerfs-benchmark).
-      [Open the LayerFS board](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2).
+      [Open LayerFS tasks](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2).
 - type: dropdown
   id: lane
   attributes:
@@ -23,16 +23,6 @@ body:
     - Core
   validations:
     required: true
-- type: input
-  id: parent
-  attributes:
-    label: Parent project task
-    description: Optional URL of the Core, API, Engine or Connect parent card. Set the matching Parent
-      task field in the project during triage. This is a project grouping, not a native GitHub sub-issue
-      relation.
-    placeholder: https://github.com/orgs/Ephemeral-AI-Lab/projects/2
-  validations:
-    required: false
 - type: textarea
   id: outcome
   attributes:
