@@ -1,19 +1,19 @@
 # LayerFS project
 
-Issue tracking for LayerFS, organized around **Engine**, **API**, **Connect**, and **Core**.
+Issue templates for LayerFS tasks. [Project board](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2) · [Create an issue](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/new/choose)
 
-[Project board](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2) · [Create an issue](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/new/choose) · [Product source](https://github.com/Ephemeral-AI-Lab/layerfs) · [Benchmarks](https://github.com/Ephemeral-AI-Lab/layerfs-benchmark)
+## Parent tasks and lanes
 
-## Structure
+**Core, API, Engine and Connect are project-only parent task cards, not repository issues.** The project’s Lane field identifies ownership. Its custom Parent task field groups the work under the corresponding parent card; links in each card connect the tasks.
 
-One project has four lanes. Each layer can have a **workstream issue** in this repository; assignable tasks are its real GitHub sub-issues. Small steps stay as Markdown checklists in each task. A task has one primary lane even when other layers contribute.
+GitHub native parent/sub-issue relationships require repository issues. This project grouping does not create that relationship or automatic sub-issue progress. Use checklists for small steps. Keep the parent cards as drafts.
 
-| Lane | Owns |
+| Lane / parent task | Owns |
 | --- | --- |
-| Engine | Store persistence, Store operations, project Init, overlays, Workspaces, Commit, kernel routes and daemon |
-| API | Public calls, SDK/CLI contracts, home records, control and routing |
-| Connect | Machine platforms, sandbox execution, network setup and bucket backups |
 | Core | Objects, files/trees, history model, compare/merge, encoding and telemetry |
+| API | Public calls, SDK/CLI contracts, home records, control and routing |
+| Engine | Store persistence, Store operations, project Init, overlays, Workspaces, Commit, kernel routes and daemon |
+| Connect | Machine platforms, sandbox execution, network setup and bucket backups |
 
 Connect means the infrastructure layer, not the former LayerFS Connect UI.
 
@@ -21,28 +21,23 @@ Connect means the infrastructure layer, not the former LayerFS Connect UI.
 
 | Form | Use it for |
 | --- | --- |
-| Layer workstream | Define a layer’s scope and collect child tasks; title it Engine, API, Connect or Core |
 | Task | Implementation, documentation or maintenance with concrete acceptance criteria |
 | Verification / benchmark | Backend comparisons, SDK/CLI matrices, backup/restore and Store transfers |
-| Bug report | Expected versus actual behavior, reproduction, environment and evidence |
+| Bug report | Expected versus actual behavior, reproduction, environment and retained evidence |
 
-## Creating and organizing work
+## Creating work
 
-1. Choose a form and select its primary **Lane**.
-2. Create a workstream issue if that layer does not already have one. Create tasks from its **Create sub-issue** control, or attach an existing issue afterward. A parent link written in the form is only a reference; it does not establish GitHub’s native hierarchy.
-3. The forms target organization project `Ephemeral-AI-Lab/2`. Automatic project addition requires the issue author to have project write access; add the issue manually if it is absent.
-4. Set the project’s **Lane** to the form’s selection, **Status** to Todo, and **Task type** appropriately. The form’s dropdown is stored in the issue body; GitHub does not automatically synchronize it to project fields.
-5. Apply the matching `lane:engine`, `lane:api`, `lane:connect` or `lane:core` label. Form-specific labels are applied automatically.
-6. Assign an owner when execution starts. Link implementation PRs, results and defects from the task. Close it when its acceptance criteria are satisfied.
+1. Create a project-only draft for planning, or use an issue form here when a repository issue is wanted. Do not create a second copy of an existing task.
+2. Select the primary Lane and link its parent project card in the form.
+3. Forms target organization project `Ephemeral-AI-Lab/2`. Automatic project addition requires the author to have project write access; add the issue manually if absent.
+4. In the project, set **Lane**, **Parent task**, **Status** and **Task type**. Form dropdowns are stored in the issue body; they do not automatically update project fields.
+5. For repository issues, apply the matching `lane:core`, `lane:api`, `lane:engine` or `lane:connect` label. The form’s task/verification/bug labels apply automatically.
+6. Link the task from its parent project card and record acceptance criteria, implementation PRs and evidence in the task.
 
-Project-only draft cards remain supported for early planning. Convert or replace one only when a repository issue or real sub-issue hierarchy is wanted; avoid duplicate active tasks.
+## Implementation and evidence
 
-## Where work lands
+- [layerfs](https://github.com/Ephemeral-AI-Lab/layerfs): product implementation and architecture.
+- [layerfs-benchmark](https://github.com/Ephemeral-AI-Lab/layerfs-benchmark): harnesses, case matrices, prepared fixtures, append-only receipts and reports.
+- This repository: task issues and issue templates.
 
-- **This repository:** planning issues and issue templates.
-- **layerfs:** product implementation and architecture documentation.
-- **layerfs-benchmark:** harnesses, versioned case matrices, prepared fixtures, append-only receipts and reports.
-
-Verification follows the current product measurement policy: explicit profiles and identities, comparable cache conditions, independent correctness proof, one sample per case/arm, no automatic retry/replay, and visible failed/unrun selections. `fs-bench-pro` remains frozen. Do not turn a missing host or credential into PASS.
-
-The templates establish structure; they do not select a release commit, assign owners or authorize new persistence profiles. The initial Core, API, Engine and Connect parent issues organize the verification tasks carried over from the project drafts.
+Verification follows the current product measurement policy: explicit profiles and identities, comparable cache conditions, independent correctness proof, one performance sample per case/arm, no automatic retry/replay, and visible failed/unrun selections. `fs-bench-pro` remains frozen. A missing host or credential is NOT_RUN, not PASS.

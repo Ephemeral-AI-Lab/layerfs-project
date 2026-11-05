@@ -26,10 +26,11 @@ body:
 - type: input
   id: parent
   attributes:
-    label: Parent workstream or task
-    description: Optional issue number or URL. Also attach this issue using GitHub’s parent/sub-issue
-      controls; this text alone does not create the relationship.
-    placeholder: '#1'
+    label: Parent project task
+    description: Optional URL of the Core, API, Engine or Connect parent card. Set the matching Parent
+      task field in the project during triage. This is a project grouping, not a native GitHub sub-issue
+      relation.
+    placeholder: https://github.com/orgs/Ephemeral-AI-Lab/projects/2
   validations:
     required: false
 - type: textarea
