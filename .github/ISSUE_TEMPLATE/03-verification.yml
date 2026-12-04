@@ -22,7 +22,9 @@ body:
     - API
     - Control
     - Core
+    - DSH
     - Benchmark
+    - Others
   validations:
     required: true
 - type: markdown
