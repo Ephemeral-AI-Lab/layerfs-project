@@ -52,6 +52,6 @@ shows the actionable cards.
 
 - [layerfs](https://github.com/Ephemeral-AI-Lab/layerfs): product implementation, architecture and setup guides.
 - [layerfs-benchmark](https://github.com/Ephemeral-AI-Lab/layerfs-benchmark): harnesses, case matrices, fixtures and receipts.
-- This repository: task issues and their templates.
+- This repository: task issues, templates, and [supporting issue documents](issues/README.md).
 
 Follow the current product verification/measurement rules. Preserve exact identities and failed/unrun results; do not automatically retry or replay uncertain operations. `fs-bench-pro` stays frozen.
