@@ -13,7 +13,7 @@ and post progress and the outcome on the public issue.
 
 | View | Use |
 | --- | --- |
-| [Now](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/18) | Daily Kanban for Ready, In Progress, In Review and Blocked tasks |
+| [Now](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/18) | Daily Kanban for Todo and In Progress sprint tasks |
 | [Staging](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/10) | Internal tasks awaiting a sprint decision |
 | [Needs triage](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/19) | Open planning issues on the board with a blank Track |
 | [Sprint 2](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/16) | Work planned for LayerFS 2.0 |
@@ -39,9 +39,10 @@ shows the actionable cards.
 3. Use **Staging** for unscheduled work. Apply `v2.0.0` for **Sprint 2** and
    `v3.0.0` for **Sprint 3**. When moving between those tracks, update the version
    label with the Track. Set one issue priority and the relevant topic and type.
-4. Move to **Ready** once one assignee owns the outcome and its acceptance
-   criteria. Start with one active implementation task per assignee. A blocked
-   task names the dependency and who can clear it.
+4. Assign one accountable owner and record the outcome and its acceptance
+   criteria before starting. Use **Todo** for queued work and tasks waiting on a
+   dependency, **In Progress** for active work, and **Done** for completed work.
+   Record dependencies on the issue and review changes on the pull request.
 5. Link implementation PRs and verification evidence. Close completed work
    with its result, including any failed or unrun campaign cases. Link the
    replacement task when closing superseded work.
