@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-- name: LayerFS tasks
-  url: https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2
-  about: Open All tasks, or choose a Core, Engine, API, Connect or Benchmark board.
+  - name: LayerFS project
+    url: https://github.com/orgs/Ephemeral-AI-Lab/projects/2
+    about: Open the Now board, Staging inbox, or a sprint view.
+  - name: Public LayerFS issues
+    url: https://github.com/Ephemeral-AI-Lab/layerfs/issues/new/choose
+    about: File a public bug report or feature request for the product.

@@ -9,7 +9,7 @@ body:
   attributes:
     value: Track work here; implementation stays in [layerfs](https://github.com/Ephemeral-AI-Lab/layerfs),
       and benchmark harnesses/reports in [layerfs-benchmark](https://github.com/Ephemeral-AI-Lab/layerfs-benchmark).
-      [Open LayerFS tasks](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2).
+      [Open Staging](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/10).
 - type: dropdown
   id: lane
   attributes:
@@ -19,7 +19,7 @@ body:
     options:
     - Engine
     - API
-    - Connect
+    - Control
     - Core
     - Benchmark
   validations:

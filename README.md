@@ -1,22 +1,29 @@
 # LayerFS project
 
-Task issues for LayerFS. [Create a task](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/new/choose) · [All tasks](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2) · [Overview](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/3)
+Maintainers file internal implementation, verification and planning work here.
+Direct public bug reports and feature requests to
+[LayerFS Issues](https://github.com/Ephemeral-AI-Lab/layerfs/issues).
+If a public report needs a private task, link to the original report from the task
+and post progress and the outcome on the public issue.
 
-## Task boards
+[Create a task](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/new/choose)
+· [LayerFS project](https://github.com/orgs/Ephemeral-AI-Lab/projects/2)
 
-**Lane** selects the board. **Status** selects its Todo, In Progress or Done column. All five boards are views of the same project; tasks are not duplicated.
+## Project views
 
-| Board | Responsibility |
+| View | Use |
 | --- | --- |
-| [Core](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/4) | Objects, files/trees, history, compare/merge, encoding and telemetry |
-| [Engine](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/5) | Store persistence, project Init, overlays, Workspaces, Commit, kernel routes and daemon |
-| [API](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/6) | Public calls, SDK/CLI contracts, home records, control and routing |
-| [Connect](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/7) | Machine platforms, sandbox execution, network setup and bucket backups |
-| [Benchmark](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/8) | Cross-layer benchmark suites, verification matrices and performance/storage evidence |
+| [Now](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/18) | Daily Kanban for Ready, In Progress, In Review and Blocked tasks |
+| [Staging](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/10) | Internal tasks awaiting a sprint decision |
+| [Needs triage](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/19) | Open planning issues on the board with a blank Track |
+| [Sprint 2](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/16) | Work planned for LayerFS 2.0 |
+| [Sprint 3](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/17) | Work planned for LayerFS 3.0 |
+| [Done](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/11) | Issues closed as completed |
 
-The Overview view contains four product-layer description cards and a Benchmark workstream card. They are not parent issues and do not appear on task boards. There is no custom Parent task field. Use checklists inside tasks for smaller steps.
-
-Benchmark is a project workstream; the product dependency layers remain Core, Engine, Connect and API. Benchmark suites and reports live in `layerfs-benchmark`.
+**Track** records the sprint. **Lane** records the owning area. **Status**
+records progress. Use `workstream` for parent issues, real sub-issues for
+independently owned work, and checklists for smaller steps. The Now view
+shows the actionable cards.
 
 ## Templates
 
@@ -26,13 +33,18 @@ Benchmark is a project workstream; the product dependency layers remain Core, En
 
 ## Creating a task
 
-1. Choose a form, write a concrete title, and select the owning Lane.
-2. Forms target organization project `Ephemeral-AI-Lab/2`. Automatic addition requires the author to have project write access; add the issue manually if absent.
-3. Set the project’s **Lane**, **Status** and **Task type**. Form selections are stored in the body and do not automatically synchronize project fields.
-4. Apply the matching `lane:core`, `lane:engine`, `lane:api` or `lane:connect` or `lane:benchmark` label. Task/verification/bug labels apply from the form.
-5. Track steps and acceptance criteria in the task checklist. Link implementation PRs, receipts and defects from that issue.
-
-Boards and All tasks show repository issues; draft cards are reserved for the Overview view.
+1. Choose a form, give the task a concrete outcome and select the owning Lane.
+2. Confirm the issue appears in the project. Set **Track**, **Lane**, **Status**,
+   and **Task type** during triage. Form choices are recorded in the issue body.
+3. Use **Staging** for unscheduled work. Apply `v2.0.0` for **Sprint 2** and
+   `v3.0.0` for **Sprint 3**. When moving between those tracks, update the version
+   label with the Track. Set one issue priority and the relevant topic and type.
+4. Move to **Ready** once one assignee owns the outcome and its acceptance
+   criteria. Start with one active implementation task per assignee. A blocked
+   task names the dependency and who can clear it.
+5. Link implementation PRs and verification evidence. Close completed work
+   with its result, including any failed or unrun campaign cases. Link the
+   replacement task when closing superseded work.
 
 ## Implementation and evidence
 

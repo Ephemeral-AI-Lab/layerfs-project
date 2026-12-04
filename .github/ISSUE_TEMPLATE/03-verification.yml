@@ -10,7 +10,7 @@ body:
   attributes:
     value: Track work here; implementation stays in [layerfs](https://github.com/Ephemeral-AI-Lab/layerfs),
       and benchmark harnesses/reports in [layerfs-benchmark](https://github.com/Ephemeral-AI-Lab/layerfs-benchmark).
-      [Open LayerFS tasks](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/2).
+      [Open Staging](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/10).
 - type: dropdown
   id: lane
   attributes:
@@ -20,18 +20,18 @@ body:
     options:
     - Engine
     - API
-    - Connect
+    - Control
     - Core
     - Benchmark
   validations:
     required: true
 - type: markdown
   attributes:
-    value: Use the current [measurement workflow](https://github.com/Ephemeral-AI-Lab/layerfs/blob/layerfs_v2_0_0/docs/general/agent-measurement-policy.md)
-      and [report template](https://github.com/Ephemeral-AI-Lab/layerfs/blob/layerfs_v2_0_0/docs/general/benchmark_agent_report.md).
-      Freeze the exact product/harness revisions before execution. SQLite Disposable only; PostgreSQL
-      synchronous_commit=off. No automatic retry/replay or repeated unchanged performance arm. Retain
-      all failed and unrun cells. fs-bench-pro stays frozen.
+    value: Use the current [measurement workflow](https://github.com/Ephemeral-AI-Lab/layerfs/blob/main/docs/general/agent-measurement-policy.md)
+      and [report template](https://github.com/Ephemeral-AI-Lab/layerfs/blob/main/docs/general/benchmark_agent_report.md).
+      Pin the product and harness revisions. Use the Normal profile for SQLite and record the
+      Store's synchronous_commit setting for PostgreSQL. Record every failed and unrun case.
+      Run each performance arm once. fs-bench-pro stays frozen.
 - type: textarea
   id: question
   attributes:
