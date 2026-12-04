@@ -20,8 +20,9 @@ and post progress and the outcome on the public issue.
 | [Sprint 3](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/17) | Work planned for LayerFS 3.0 |
 | [Done](https://github.com/orgs/Ephemeral-AI-Lab/projects/2/views/11) | Issues closed as completed |
 
-**Track** records the sprint. **Lane** records the owning area. **Status**
-records progress. Use `workstream` for parent issues, real sub-issues for
+**Track** records the sprint. **Lane** records the owning area. Use **DSH**
+for work on the `dsh-layerfs` UI and plugin, and **Others** for skills,
+standalone documentation, CI, and website work. **Status** records progress. Use `workstream` for parent issues, real sub-issues for
 independently owned work, and checklists for smaller steps. The Now view
 shows the actionable cards.
 
