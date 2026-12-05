@@ -48,6 +48,22 @@ shows the actionable cards.
    with its result, including any failed or unrun campaign cases. Link the
    replacement task when closing superseded work.
 
+## Closing a workstream
+
+When you close an issue as completed or merge a PR that closes one, verify
+the issue's GitHub closure state and check its immediate parent before
+handing off.
+
+Close an open `workstream` parent as **completed** when it has at least one
+GitHub sub-issue, every issue in its sub-issue tree is closed as completed,
+and any acceptance criteria or verification tracked on the parent are
+satisfied.
+
+Check nested workstreams from the bottom up. After closing a parent, verify
+its GitHub state and check its immediate parent. Leave the parent open if
+a child is open, was closed for another reason, or has unverified
+completion. Report the blocking issue number or outstanding check.
+
 ## Implementation and evidence
 
 - [layerfs](https://github.com/Ephemeral-AI-Lab/layerfs): product implementation, architecture and setup guides.
