@@ -1105,9 +1105,46 @@ With t_DO = 10–150 ms, t_GET ≈ 70–80 ms p50 (third party, in-region), t_PU
 | 11 | Per-pack locator rows in the DO | measure first; adopt if rows written dominate |
 | 12 | Defaults: linger 24 h, chunk pool budget, per-project floors | as proposed, revisited after the benchmark |
 
+## Local development and testing
+
+Checked against Cloudflare's docs on 2026-12-12. Everything in the first table runs offline, with no Cloudflare account and no charges.
+
+| Piece | Tool | What it gives |
+| --- | --- | --- |
+| Worker and DO | `npx wrangler dev` (Miniflare, running the real `workerd` runtime) | SQLite DOs (`ctx.storage.sql`), alarms and hibernatable WebSockets. DOs always run locally: `remote: true` does not apply to them. State lives in `.wrangler/state` (`--persist-to` moves it). The Worker answers at `http://localhost:8787`. |
+| R2 binding | Miniflare's local bucket | Starts empty, separate from real buckets, no billing. Seed with `npx wrangler r2 object put <bucket>/<key> --file=<path> --local`. |
+| R2 through the S3 API (the daemon's path) | Opt in with `local_dev.experimental_s3_credentials` (`accessKeyId`, `secretAccessKey`) on the bucket binding | Endpoint `http://localhost:8787/cdn-cgi/local/r2/s3`, SigV4 (header or presigned), region `auto`, path-style addressing. The keys are any strings you choose; they are not R2 tokens. Needs Wrangler ≥ 4.115.0 and is **experimental**. Supports List, Head, Get, Put, Copy, Delete(Objects) and multipart; `STANDARD` class only; SSE-C refused. |
+| DO unit tests | `@cloudflare/vitest-plugin` with Vitest ^4.1 (it replaces `@cloudflare/vitest-pool-workers`) | `cloudflareTest({ wrangler: { configPath } })` in `vitest.config.ts`. `cloudflare:test` helpers: `runInDurableObject`, `runDurableObjectAlarm`, `evictDurableObject` (sockets `hibernate` or `close`), `evictAllDurableObjects`, `listDurableObjectIds`. Storage is isolated per test file; `remoteBindings: false` keeps it offline. |
+| Second S3 backend | MinIO in Docker | As today: [`docs/install/backups-minio-r2.md`](https://github.com/Ephemeral-AI-Lab/layerfs/blob/main/docs/install/backups-minio-r2.md). |
+
+**What each design path is tested with, locally:**
+
+| Path | How |
+| --- | --- |
+| Publish, head check-and-swap, `moved` | Two daemons against one `wrangler dev` DO |
+| Lost reply, settle, closed attempt token | `evictDurableObject(stub, { webSockets: "close" })` during a publish, or a proxy that drops the reply |
+| WebSocket reconnect and change-log gap pull | `evictDurableObject` with sockets `close`; then `hibernate` to check push after hibernation |
+| GC mark steps on alarms | `runDurableObjectAlarm` |
+| Latency | toxiproxy or `tc netem` between the daemon and `localhost:8787`, or a delay in the Worker: 10–150 ms for the DO, about 70 ms for R2. One sample per case. |
+
+**Check before relying on it** (the docs read do not say):
+- whether the local S3 endpoint honours `Range` on `GetObject` (the local public endpoint does);
+- whether it honours conditional PUT;
+- `transactionSync` under `wrangler dev` (expected, since it is the same `workerd`, but not shown in the testing pages).
+
+**Sandbox machines and `localhost`.** The local R2 endpoints refuse a request whose `Host` or `Origin` is not `localhost`, `127.0.0.1` or `[::1]` (403). The docs state this for the public endpoint and CORS; the S3 endpoint is unverified. A daemon in a `docker` or `lima` machine reaches the host under another name, such as `host.docker.internal`, and may be refused. Either test the daemon on `native`, or forward a port inside the machine so it still calls its own `localhost:8787`, or use Docker host networking on Linux. Unverified.
+
+**Only real Cloudflare can check:**
+- latency and p99 from each machine kind;
+- DO restarts on deploy, and real eviction;
+- alarm recovery;
+- R2 under 64–256 parallel GETs, and its request-rate limits.
+
+A small validation account fits Workers Free: 100k DO requests and 100k rows written a day, 5 GB in all, 1 GB per DO. A quarry-sized run writes about 1.8M rows in 13 hours, so it needs Workers Paid ($5/month). R2's free tier is 10 GB, 1M Class A and 10M Class B a month. A validation account should cost $0–5/month.
+
 ## Phases
 
-1. **Local development.** Miniflare DO with SQLite, Miniflare's local R2 S3 endpoint, latency injection (10–150 ms DO, ~70 ms R2). No LayerFS change.
+1. **Local development.** `wrangler dev` with the DO and the opt-in local R2 S3 endpoint, DO tests with `@cloudflare/vitest-plugin`, latency injection (10–150 ms DO, ~70 ms R2), and the checks listed under [Local development and testing](#local-development-and-testing). No LayerFS change.
 2. **Owner decisions** above.
 3. **DO and Worker.** Schema from the SQLite text; publish in one `transactionSync`; change log; leases; generation.
 4. **Backend.** `PackPersistence` and `HistoryCatalog` mapping; replica and applier; PUT-as-sealed and the final publish; settle by attempt token.
