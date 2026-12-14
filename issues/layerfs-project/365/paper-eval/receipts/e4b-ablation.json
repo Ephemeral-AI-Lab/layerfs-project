@@ -1,0 +1,222 @@
+{
+ "schema": "paper-e4b/1",
+ "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+ "systems": {
+  "layerfs": {
+   "mechanism": "sqlite Store; one Commit per churn step; history retains every Committed version",
+   "engine": "sqlite 3.53.2",
+   "profile": "normal",
+   "format_version": 5,
+   "delta_modes": "none exposed by CLI 2.0.0: no Full/ParentPathOnly/NoDelta toggle (store create takes only --machine, no env var, store get --with format reports schema version only); LayerFS ran its default profile only",
+   "import_s": 6.77,
+   "base_commit": "321a9c3764db868d1bca774bf1540585d34a547bac037a07209f79e9f1363cdb7f",
+   "store_dir": "/home/dell/lfs-work/e4b/lfs/home/store/e4b",
+   "physical": {
+    "before_churn_bytes": 531628032,
+    "after_churn_bytes": 535961600,
+    "after_reclaim_bytes": 531767296,
+    "storage_before_churn_bytes": 526849992,
+    "storage_after_churn_bytes": 526893164,
+    "wal_bytes_after_churn": 4157440
+   },
+   "readback": {
+    "early": {
+     "commit": "129b4d61028509c3c3510c56943f9050dec6749a0617c7e22603e1c386e119672f",
+     "keep_ok": true,
+     "state_ok": true,
+     "tiny_ok": true
+    },
+    "late": {
+     "commit": "12e8a3dd7c2febeb528fe65f37f647c3d9b919e5172f1a045c43a6634cbe10712a",
+     "keep_ok": true,
+     "state_ok": true,
+     "tiny_ok": true
+    }
+   }
+  },
+  "btrfs": {
+   "mechanism": "one read-only btrfs subvolume snapshot per churn step on the writeable work subvolume",
+   "base_copy_s": 0.565,
+   "physical": {
+    "before_churn_used_bytes": 526716928,
+    "after_churn_used_bytes": 530661376,
+    "after_reclaim_used_bytes": 526716928,
+    "before_churn_df_bytes": 532484096,
+    "after_churn_df_bytes": 536428544,
+    "after_reclaim_df_bytes": 532484096,
+    "unique_tree_before_bytes": 525340672,
+    "unique_tree_after_churn_bytes": 525746176,
+    "unique_tree_after_reclaim_bytes": 525340672,
+    "du_total_after_churn_bytes": 53059407872
+   },
+   "readback": {
+    "early": {
+     "commit": "c001",
+     "keep_ok": true,
+     "state_ok": true,
+     "tiny_ok": true
+    },
+    "late": {
+     "commit": "c100",
+     "keep_ok": true,
+     "state_ok": true,
+     "tiny_ok": true
+    }
+   }
+  },
+  "git": {
+   "mechanism": "one commit per churn step on branch churn; reclaim deletes the branch, expires the reflog and runs gc --prune=now",
+   "version": "git version 2.39.5",
+   "base_commit": "b7a05991536c22a2c1aa09a03932b3449cedea7f",
+   "base_add_commit_s": 22.699,
+   "base_gc_s": 59.767,
+   "physical": {
+    "git_dir_before_apparent_bytes": 525580427,
+    "git_dir_after_churn_apparent_bytes": 526621788,
+    "git_dir_after_reclaim_apparent_bytes": 525579782,
+    "git_dir_before_disk_bytes": 525680640,
+    "git_dir_after_churn_disk_bytes": 529113088,
+    "git_dir_after_reclaim_disk_bytes": 525664256
+   },
+   "readback": {
+    "early": {
+     "commit": "751d30e5843599ce3df4e3af2b1cf39396c81734",
+     "keep_ok": true,
+     "state_ok": true,
+     "tiny_ok": true
+    },
+    "late": {
+     "commit": "938fd2ca5ca8debc8194e9e560cdec15953caa91",
+     "keep_ok": true,
+     "state_ok": true,
+     "tiny_ok": true
+    }
+   }
+  }
+ },
+ "workload": "reclaimable-churn-100",
+ "per_commit_ms": {
+  "layerfs": {
+   "n": 100,
+   "p50_ms": 24.041,
+   "p95_ms": 26.572,
+   "min_ms": 21.117,
+   "max_ms": 62.319,
+   "mean_ms": 24.547,
+   "includes_apply": true,
+   "commit_only_p50_ms": null
+  },
+  "btrfs": {
+   "n": 100,
+   "p50_ms": 4.659,
+   "p95_ms": 5.599,
+   "min_ms": 3.58,
+   "max_ms": 7.013,
+   "mean_ms": 4.711,
+   "includes_apply": true,
+   "commit_only_p50_ms": 4.285,
+   "commit_only_p95_ms": 5.328,
+   "apply_p50_ms": 0.271
+  },
+  "git": {
+   "n": 100,
+   "p50_ms": 20.198,
+   "p95_ms": 23.629,
+   "min_ms": 18.49,
+   "max_ms": 26.572,
+   "mean_ms": 20.688,
+   "includes_apply": true,
+   "commit_only_p50_ms": 19.761,
+   "commit_only_p95_ms": 23.172,
+   "apply_p50_ms": 0.447
+  }
+ },
+ "wa": {
+  "layerfs": {
+   "logical_payload_bytes": 410592,
+   "device": "root cgroup io.stat wbytes for 8:0 (whole host disk, shared with dsh)",
+   "device_bytes_written": 41832448,
+   "idle_baseline_bytes": 12288,
+   "device_bytes_idle_subtracted": 41820160,
+   "wa_ratio": 101.88,
+   "wa_ratio_idle_subtracted": 101.85,
+   "earlier_identical_run_device_bytes": 14401536,
+   "earlier_identical_run_wa_ratio": 35.07,
+   "note": "SQLite WAL/checkpoint timing dominates; two identical runs measured 35x and 102x"
+  },
+  "btrfs": {
+   "logical_payload_bytes": 410592,
+   "device": "/sys/block/loop23/stat sector 7 (sectors written) x 512",
+   "device_bytes_written": 41041920,
+   "idle_baseline_bytes": 0,
+   "device_bytes_idle_subtracted": 41041920,
+   "wa_ratio": 99.96,
+   "wa_ratio_idle_subtracted": 99.96,
+   "cgroup_7_23_wbytes": 21135360,
+   "note": "snapshot metadata COW of the 500 MiB subvolume's extent tree dominates; cgroup 7:23 accounts about half"
+  },
+  "git": {
+   "logical_payload_bytes": 410592,
+   "device": "root cgroup io.stat wbytes for 8:0 (whole host disk, shared with dsh)",
+   "device_bytes_written": 4550656,
+   "idle_baseline_bytes": 28672,
+   "device_bytes_idle_subtracted": 4521984,
+   "wa_ratio": 11.08,
+   "wa_ratio_idle_subtracted": 11.01
+  }
+ },
+ "compact": {
+  "layerfs": {
+   "history_retained": {
+    "wall_s": 0.4411,
+    "api_freed_bytes": 0,
+    "dead_bytes": 0,
+    "outcome": "unchanged",
+    "note": "before branch expiry; history pins every Committed version"
+   },
+   "branch_remove_s": 0.0239,
+   "after_branch_remove": {
+    "wall_s": 0.3254,
+    "api_freed_bytes": 0,
+    "dead_bytes": 43172,
+    "dead_fraction_of_store": 8.056e-05,
+    "discarded_bytes": 0,
+    "outcome": "unchanged",
+    "note": "dead bytes well below the documented 10% gate, so compact marks only (none path)"
+   },
+   "physical_freed_bytes": 4194304,
+   "physical_freed_is_wal_checkpoint_bytes": 4157440,
+   "threshold_control": {
+    "commits": 100,
+    "churn": "1 MiB incompressible overwrite of /ballast/blob.bin per commit",
+    "logical_payload_bytes": 104857600,
+    "dead_bytes": 105252254,
+    "dead_fraction_of_store": 0.16415618,
+    "wall_s": 3.5265,
+    "api_freed_bytes": 106479616,
+    "physical_freed_bytes": 109649920,
+    "outcome": "compacted",
+    "generation_before": 1,
+    "generation_after": 2,
+    "note": "forces >10% dead bytes to exercise the SQLite rebuild path"
+   }
+  },
+  "btrfs": {
+   "delete_snapshots_s": 0.2733,
+   "subvolume_sync_s": 24.0226,
+   "total_wall_s": 24.2959,
+   "freed_allocated_bytes": 3944448,
+   "freed_df_bytes": 3944448,
+   "freed_unique_tree_bytes": 405504,
+   "note": "deleting the 100 read-only snapshots is metadata-only; btrfs subvolume sync waits for the cleaner kthread"
+  },
+  "git": {
+   "branch_delete_and_reflog_s": 0.0068,
+   "gc_s": 4.4119,
+   "total_wall_s": 4.4187,
+   "freed_git_dir_disk_bytes": 3448832,
+   "freed_git_dir_apparent_bytes": 1042006
+  }
+ },
+ "notes": "Single host aluminium (88 cores, kernel 7.0.0-44-generic), 2026-12-10, warm page cache, one run per system (matrix asks N=5). LayerFS CLI 2.0.0 (pinned runtime 2.0.0-f1a8b66b1491; sqlite 3.53.2; Store schema v5; profile normal) on /home/dell (sda2); git 2.39.5 on the same disk; btrfs on a 20 GiB file-backed loop device /dev/loop23 mounted at /mnt/btrfs-pilot (discard=async), the only device with clean per-device counters. Base tree: 13 files, 525,341,804 B = 5x100 MiB /dev/urandom + the deterministic C fixture (tools/paper/fixtures/c/generate.py, 5 files/1,123 B) + 1 MiB rename file + 4 KiB tiny file + notes/state.txt. Workload: 100 commits, one per step, each rewriting notes/state.txt (9-11 B), renaming pool/keep-NNN.bin (1 MiB, content unchanged) and deleting+recreating pool/tiny.txt (4 KiB ASCII); logical payload 410,592 B. Reclaim discards all 100 churn versions: LayerFS branch remove + store compact; btrfs delete 100 read-only snapshots + btrfs subvolume sync; git branch -D + reflog expire + gc --prune=now. LayerFS delta toggles: CLI 2.0.0 exposes NO Full/ParentPathOnly/NoDelta switch (store create takes only --machine, no env var, store get --with format reports the schema version only), so LayerFS default only. LayerFS compact gate: with the 500 MiB base the fixed-shape churn leaves only 43,172 dead bytes (0.008%) and compact takes the documented <10% none path: api freed_bytes 0 in 0.325 s; the 4,194,304 B physical drop is the 4,157,440 B SQLite WAL checkpoint on open, not payload reclaim. A supplementary threshold control (100 x 1 MiB incompressible overwrite, 105,252,254 dead = 16.4%) compacted (generation 1->2) in 3.53 s, api freed 106,479,616 B and physical 109,649,920 B - the reclaim path works but needs >10% dead. btrfs: each commit is a read-only subvolume snapshot; snapshot p50 4.29 ms, but every snapshot COWs the 500 MiB subvolume's extent metadata, so 100 snapshots wrote 41,041,920 B to loop23 for 410,592 logical bytes (~100x WA); deleting the 100 snapshots took 0.27 s but waited 24.02 s in btrfs subvolume sync for the cleaner, freeing 3,944,448 B of allocated extents (405,504 B file data + ~3.5 MB metadata); btrfs fi du Total is not physical (it sums every subvolume's references: 53.06 GB with 101 subvolumes) - physical = btrfs fi usage Used / df. git: p50 20.2 ms; 4,550,656 B written for 410,592 B (~11x WA; tiny text compresses, but each commit's ~6 loose objects each occupy a 4 KiB block, so .git grew 3.4 MB on disk vs 1.04 MB apparent); gc 4.41 s freed 3,448,832 B. WA sources: btrfs from /sys/block/loop23/stat field 7 x 512 (idle 0); LayerFS/git from root cgroup io.stat wbytes for 8:0, i.e. the whole host disk shared with dsh, minus the 3 s idle baseline (12,288 / 28,672 B); LayerFS WA is checkpoint-timing dependent - an earlier identical run measured 14,401,536 B (35x) vs 41,832,448 B (102x) here, so treat it as order-of-magnitude. btrfs cgroup 7:23 accounting (21,135,360 B) is about half of loop23's 41,041,920 B, another reason loop23 stat is used. per_commit_ms includes the workload file mutations (apply) and the commit record; commit_only (btrfs snapshot, git add+commit) is also stored; LayerFS cannot split apply from commit because file apply does both in one call. Readback: early (#1) and late (#100) notes/state.txt and pool/tiny.txt hashes match the expected SHA-256 and the 1 MiB file size matches, for all three systems. No sandbox/workspace/daemon mount was used (local sqlite Store route); no cache drop. Cleanup: experiment home removed, git repo removed, btrfs subvolumes deleted, /mnt/btrfs-pilot left mounted and empty."
+}

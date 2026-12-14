@@ -1,0 +1,328 @@
+{
+  "analysis": "A2",
+  "baseline_commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+  "not_used_in_tables": [
+    {
+      "reason": "toy-fixture replication of E3 (N=5, 90 runs); the table and figure use the real-workload matrix e3c2-real",
+      "receipt": "e3c-full"
+    },
+    {
+      "reason": "E4 pilot, one run per system; superseded by e4-full (N=5, 75 runs)",
+      "receipt": "e4b-ablation"
+    },
+    {
+      "reason": "E5 Part A pilot (10 s windows); superseded by e5a-full (60 s windows, 246 runs)",
+      "receipt": "e5b-pilot"
+    },
+    {
+      "reason": "E5 Part B pilot (2 maintenance cycles); superseded by e5-full (20 x 60-min runs)",
+      "receipt": "e5b2-pilot"
+    },
+    {
+      "reason": "E6 pilot (3 hits per point); superseded by e6-full (30 hits + 30 controls per point)",
+      "receipt": "e6b-pilot"
+    },
+    {
+      "reason": "E6 pilot (3 hits per point); superseded by e6-full",
+      "receipt": "e6b2-pilot"
+    },
+    {
+      "reason": "E6 F5 instrument check (3 hits per config); its result is folded into e6-full",
+      "receipt": "e6b3-f5-errorwrites"
+    },
+    {
+      "reason": "E6 10-hit replication; superseded by e6-full (30 hits + 30 controls per point)",
+      "receipt": "e6c-scaled"
+    },
+    {
+      "reason": "prior cost model (279.2 NH); h4d-estimate supersedes it (198.7 NH)",
+      "receipt": "h4b-estimate"
+    }
+  ],
+  "notes": [
+    "every table and figure here is generated from the receipts listed in `sources`; no hand-edited numbers",
+    "scale is full when the cell's independent replication count N>=5, pilot when N<5, model for the cost model",
+    "the figures are hand-written SVG: matplotlib is not importable on the pilot image",
+    "a2-stats.json (written by stats.py) is the numeric companion of this manifest"
+  ],
+  "outputs": {
+    "figures": [
+      {
+        "bytes": 27162,
+        "path": "tools/paper/analysis/out/fig-e3-stale.svg",
+        "scale": "full",
+        "sha256": "01c8e7ccb39eadf35d8f9db4b112b3aa4e1a7679554b3ed0cf128523f8869be5",
+        "sources": [
+          "tools/paper/receipts/e3c2-real.json",
+          "tools/paper/receipts/e3c-full.json"
+        ],
+        "title": "E3 stale artifacts and pass counts"
+      },
+      {
+        "bytes": 7815,
+        "path": "tools/paper/analysis/out/fig-e4-wa.svg",
+        "scale": "full",
+        "sha256": "92b2a551e8a53cc2ec6d174f7db573e45b2316b1a95f770ec57edf1d155db943",
+        "sources": [
+          "tools/paper/receipts/e4-full.json"
+        ],
+        "title": "E4 write amplification by system and workload"
+      },
+      {
+        "bytes": 22474,
+        "path": "tools/paper/analysis/out/fig-e5-scaling.svg",
+        "scale": "pilot",
+        "sha256": "845624c23fa910936b60ae46c6d2e2f5970ff836b8d310d9b0b0ce35410810fe",
+        "sources": [
+          "tools/paper/receipts/e5a-full.json"
+        ],
+        "title": "E5 scaling: A1 systems, A2 patterns, sharding"
+      },
+      {
+        "bytes": 7980,
+        "path": "tools/paper/analysis/out/fig-e6-outcomes.svg",
+        "scale": "full",
+        "sha256": "92249b5a536539c0e611d48664eb1d8010d64ed288c6abec35a8f23cd2195459",
+        "sources": [
+          "tools/paper/receipts/e6-full.json"
+        ],
+        "title": "E6 durable-commit contract outcomes"
+      },
+      {
+        "bytes": 7892,
+        "path": "tools/paper/analysis/out/fig-cost-model.svg",
+        "scale": "model",
+        "sha256": "5be5ffa7256959ab641949a3e348cd7d2efdf78cfb2df410cb6c95cc2fea6a45",
+        "sources": [
+          "tools/paper/receipts/h4d-estimate.json"
+        ],
+        "title": "Cost model: NH per experiment, measured vs modelled"
+      }
+    ],
+    "tables": [
+      {
+        "basis": "5 runs per cell, 18 cells, both case-1 merge orders",
+        "files": [
+          {
+            "bytes": 4704,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e3-cells.md",
+            "sha256": "c17766204fe50c1d7ad76d80d0bbdb005d9e814112de9db41ed46f52a9415fb8"
+          },
+          {
+            "bytes": 3048,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e3-cells.csv",
+            "sha256": "62430c79fb66f7b445a8ec02320fd1b04f89c6f9b40dd1aa9d21fa098a5deff8"
+          }
+        ],
+        "n": 5,
+        "name": "e3-cells",
+        "rows": 18,
+        "scale": "full",
+        "sources": [
+          "tools/paper/receipts/e3c2-real.json"
+        ],
+        "title": "E3 — per-cell pass / stale / oracle (real workloads)"
+      },
+      {
+        "basis": "5 runs per (system, workload) cell, 75 runs total",
+        "files": [
+          {
+            "bytes": 4820,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e4-systems.md",
+            "sha256": "5d44048a7ef46b86c58c55e6fa4bc4e9218890c920047f090ea25f8ec141e48f"
+          },
+          {
+            "bytes": 3075,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e4-systems.csv",
+            "sha256": "e0f542e71b40f34f0bb6a299a6a02cee3dd89bad44fa4eff7c88a91fb40cbedc"
+          }
+        ],
+        "n": 5,
+        "name": "e4-systems",
+        "rows": 15,
+        "scale": "full",
+        "sources": [
+          "tools/paper/receipts/e4-full.json"
+        ],
+        "title": "E4 — write amplification, footprint and reclaim by system and churn workload"
+      },
+      {
+        "basis": "3 reps per cell, 80 cells, 246 runs",
+        "files": [
+          {
+            "bytes": 17640,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e5-ops.md",
+            "sha256": "e3553e58aee58b9854e11d2f58fe871e86d4fd4b46bc80f9b3236f0fc22822ac"
+          },
+          {
+            "bytes": 12585,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e5-ops.csv",
+            "sha256": "80fe22e1d8d0126f4497feb9e31c8e18a09c141aacbc7366733a11bee04f547f"
+          }
+        ],
+        "n": 3,
+        "name": "e5-ops",
+        "rows": 80,
+        "scale": "pilot",
+        "sources": [
+          "tools/paper/receipts/e5a-full.json"
+        ],
+        "title": "E5 — throughput by system, pattern and concurrency K (Part A1 and A2)"
+      },
+      {
+        "basis": "3 reps per cell, 18 sharding cells, 54 runs",
+        "files": [
+          {
+            "bytes": 3527,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e5-sharding.md",
+            "sha256": "c79a47be190f8238bd88ce39b6d7dd07e40a1e6f3221aeb487e1dce7b3768217"
+          },
+          {
+            "bytes": 2196,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e5-sharding.csv",
+            "sha256": "ecca29414bb046455679052be24bd9d8b76f3ffc765cad1fcb7e224fbd2a6dcc"
+          }
+        ],
+        "n": 3,
+        "name": "e5-sharding",
+        "rows": 18,
+        "scale": "pilot",
+        "sources": [
+          "tools/paper/receipts/e5a-full.json"
+        ],
+        "title": "E5 — sharding: Stores in one home versus independent homes"
+      },
+      {
+        "basis": "5 runs per (pattern, backend) cell, 20 runs of 3,600 s",
+        "files": [
+          {
+            "bytes": 4407,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e5-pause.md",
+            "sha256": "6757ba7ebc84bfdfb8470c152923e4b3d2fb3767b488b08ba7cd4deb5f7a4abf"
+          },
+          {
+            "bytes": 2631,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e5-pause.csv",
+            "sha256": "c0c30343270df757d2fcc27730811699a1522a291a60f51ba8250045561b3194"
+          }
+        ],
+        "n": 5,
+        "name": "e5-pause",
+        "rows": 20,
+        "scale": "full",
+        "sources": [
+          "tools/paper/receipts/e5-full.json"
+        ],
+        "title": "E5 — maintenance pause and compaction outcomes per 60-minute run"
+      },
+      {
+        "basis": "30 fault injections + 30 controls per point, 480 runs total",
+        "files": [
+          {
+            "bytes": 2861,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e6-contract.md",
+            "sha256": "bcc1fef86499caab75a3ff30c10ee477924ef0f4280d572a5e6554921c3ce0db"
+          },
+          {
+            "bytes": 1495,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e6-contract.csv",
+            "sha256": "af76cf056c47cce02de431e86df8d1a7ffa9c2fc6022abc8a4983f0003ef4ee4"
+          }
+        ],
+        "n": 30,
+        "name": "e6-contract",
+        "rows": 8,
+        "scale": "full",
+        "sources": [
+          "tools/paper/receipts/e6-full.json"
+        ],
+        "title": "E6 — durable-commit contract per scenario and configuration"
+      },
+      {
+        "basis": "2 reps per cell, 72 cells, one host, warm page cache",
+        "files": [
+          {
+            "bytes": 5213,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e2-window.md",
+            "sha256": "fe22774cf2d055b800f6e87902dfe5bab780533fbd5cdffa5d5ae6bb33b8bc3c"
+          },
+          {
+            "bytes": 3486,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e2-window.csv",
+            "sha256": "7a14a059e5c8e9e2f132fcd4c521eaee66366adf3b0aff4f0a317d918cb81361"
+          }
+        ],
+        "n": 2,
+        "name": "e2-window",
+        "rows": 36,
+        "scale": "pilot",
+        "sources": [
+          "tools/paper/receipts/e2c-pilot.json"
+        ],
+        "title": "E2 — Window 1 / Window 2 by system, workload and parent state (pilot)"
+      },
+      {
+        "basis": "one rep per system",
+        "files": [
+          {
+            "bytes": 1165,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e2-payload500.md",
+            "sha256": "bf55724003c1a18944bbc8812293a0e3b0d983629b1e1d6c6305db1c8c5459c0"
+          },
+          {
+            "bytes": 560,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/e2-payload500.csv",
+            "sha256": "239ed6fb32adafb16b93d89313a5c9efb7520467581f9232a1d70c4b8ea4822c"
+          }
+        ],
+        "n": 1,
+        "name": "e2-payload500",
+        "rows": 6,
+        "scale": "pilot",
+        "sources": [
+          "tools/paper/receipts/e2c-pilot.json"
+        ],
+        "title": "E2 — supplementary 500 MiB transfer calibration (pilot)"
+      },
+      {
+        "basis": "343 cells / 2,131 planned runs; 911 measured runs inside the E3-E6 campaigns",
+        "files": [
+          {
+            "bytes": 2866,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/cost-model.md",
+            "sha256": "953d8a1e50abcb2c964f5868a7b761d36ae1e01c0373a4608d1de895b2d7c702"
+          },
+          {
+            "bytes": 1713,
+            "path": "/layerfs/workspaces/a2/tools/paper/analysis/out/cost-model.csv",
+            "sha256": "6b59c95ea00a17f3ec3ef31667b1e776590ef555a664c9258dfaf6ae407d2acf"
+          }
+        ],
+        "n": null,
+        "name": "cost-model",
+        "rows": 7,
+        "scale": "model",
+        "sources": [
+          "tools/paper/receipts/h4d-estimate.json"
+        ],
+        "title": "Cost model — node-hours per experiment, measured versus modelled"
+      }
+    ]
+  },
+  "receipts_used": [
+    "tools/paper/receipts/e2c-pilot.json",
+    "tools/paper/receipts/e3c-full.json",
+    "tools/paper/receipts/e3c2-real.json",
+    "tools/paper/receipts/e4-full.json",
+    "tools/paper/receipts/e5-full.json",
+    "tools/paper/receipts/e5a-full.json",
+    "tools/paper/receipts/e6-full.json",
+    "tools/paper/receipts/h4d-estimate.json"
+  ],
+  "schema": "paper-a2-figures/1",
+  "written_by": [
+    "tools/paper/analysis/stats.py",
+    "tools/paper/analysis/tables.py",
+    "tools/paper/analysis/figures.py"
+  ]
+}

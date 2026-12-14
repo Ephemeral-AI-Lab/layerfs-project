@@ -1,0 +1,165 @@
+{
+ "schema": "paper-env/1",
+ "host": "aluminium",
+ "kernel": "7.0.0-44-generic",
+ "cpu_model": "Intel(R) Xeon(R) CPU E5-2699C v4 @ 2.20GHz",
+ "cores": 88,
+ "memory_bytes": 135033323520,
+ "governor": "schedutil",
+ "mounts": [
+  {
+   "source": "overlay",
+   "mountpoint": "/",
+   "fstype": "overlay",
+   "options": "rw,relatime,lowerdir=/var/lib/docker/overlay2/l/MIWLN66OZ42CGR4ZLRNTIWDK7R:/var/lib/docker/overlay2/l/Z65FXYOUVEOTXF65BPABHDH4NZ:/var/lib/docker/overlay2/l/7GXQWD2GNKM3HBZPQ4PGJECP6L:/var/lib/docker/overlay2/l/OLU6LMBBGQEFQD5LECR75662K7:/var/lib/docker/overlay2/l/AMRFQGWVAIBQ5MVQN75SKCANXL:/var/lib/docker/overlay2/l/2RYPHAXWE6MKGPCBNBYC6HNK25:/var/lib/docker/overlay2/l/TVB55TY4E3HQPFPYVTRF2CXRPG:/var/lib/docker/overlay2/l/Y2O5PUZBXS55KSDVRCBLJJBDZJ:/var/lib/docker/overlay2/l/U7FSFYVV22HADJMRF7FYQEBKXW:/var/lib/docker/overlay2/l/7ALFQQWR4X2756B7G3RPKKFD22:/var/lib/docker/overlay2/l/73KB6G6ACJC2CYSLP4IM7ICROJ:/var/lib/docker/overlay2/l/EFKHIC7FQ74DGHKQNUWUPOK2OR:/var/lib/docker/overlay2/l/MEVK3ZIKOPPHVUIC7J57G5LKB3:/var/lib/docker/overlay2/l/SKDO2GGFTCJMJPBV55BVBJB35D:/var/lib/docker/overlay2/l/3SCBHYLG4GLQ6XXE7HDYMEVKXY:/var/lib/docker/overlay2/l/MKE3NFK5IJSZPXO4SF3DFHDO3Y:/var/lib/docker/overlay2/l/NS2XC3ALSW7EQ7B7BRJYWFSNRO,upperdir=/var/lib/docker/overlay2/ec7eb501dbd564dd1fe5d439e468d3faf075b4505a5cd067ed333a342dc988c5/diff,workdir=/var/lib/docker/overlay2/ec7eb501dbd564dd1fe5d439e468d3faf075b4505a5cd067ed333a342dc988c5/work,nouserxattr"
+  },
+  {
+   "source": "proc",
+   "mountpoint": "/proc",
+   "fstype": "proc",
+   "options": "rw,nosuid,nodev,noexec,relatime"
+  },
+  {
+   "source": "tmpfs",
+   "mountpoint": "/dev",
+   "fstype": "tmpfs",
+   "options": "rw,nosuid,size=65536k,mode=755,inode64"
+  },
+  {
+   "source": "devpts",
+   "mountpoint": "/dev/pts",
+   "fstype": "devpts",
+   "options": "rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666"
+  },
+  {
+   "source": "sysfs",
+   "mountpoint": "/sys",
+   "fstype": "sysfs",
+   "options": "rw,nosuid,nodev,noexec,relatime"
+  },
+  {
+   "source": "cgroup",
+   "mountpoint": "/sys/fs/cgroup",
+   "fstype": "cgroup2",
+   "options": "rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot"
+  },
+  {
+   "source": "mqueue",
+   "mountpoint": "/dev/mqueue",
+   "fstype": "mqueue",
+   "options": "rw,nosuid,nodev,noexec,relatime"
+  },
+  {
+   "source": "shm",
+   "mountpoint": "/dev/shm",
+   "fstype": "tmpfs",
+   "options": "rw,nosuid,nodev,noexec,relatime,size=65536k,inode64"
+  },
+  {
+   "source": "/dev/sda2",
+   "mountpoint": "/etc/hostname",
+   "fstype": "ext4",
+   "options": "rw,relatime"
+  },
+  {
+   "source": "/dev/sda2",
+   "mountpoint": "/etc/hosts",
+   "fstype": "ext4",
+   "options": "rw,relatime"
+  },
+  {
+   "source": "/dev/sda2",
+   "mountpoint": "/etc/resolv.conf",
+   "fstype": "ext4",
+   "options": "rw,relatime"
+  },
+  {
+   "source": "/dev/sda2",
+   "mountpoint": "/home/dell",
+   "fstype": "ext4",
+   "options": "rw,relatime"
+  },
+  {
+   "source": "/dev/sda2",
+   "mountpoint": "/var/lib/layerfs",
+   "fstype": "ext4",
+   "options": "ro,relatime"
+  },
+  {
+   "source": "tmpfs",
+   "mountpoint": "/run/docker.sock",
+   "fstype": "tmpfs",
+   "options": "rw,nosuid,nodev,noexec,relatime,size=13186848k,mode=755,inode64"
+  },
+  {
+   "source": "/dev/sda2",
+   "mountpoint": "/usr/local/bin/docker",
+   "fstype": "ext4",
+   "options": "ro,relatime"
+  },
+  {
+   "source": "/dev/loop23",
+   "mountpoint": "/mnt/btrfs-pilot",
+   "fstype": "btrfs",
+   "options": "rw,relatime,discard=async,space_cache=v2,subvolid=5,subvol=/"
+  },
+  {
+   "source": "nfsd",
+   "mountpoint": "/proc/fs/nfsd",
+   "fstype": "nfsd",
+   "options": "rw,relatime"
+  },
+  {
+   "source": "127.0.0.1:/",
+   "mountpoint": "/mnt/nfs-pilot",
+   "fstype": "nfs4",
+   "options": "rw,relatime,vers=4.2,rsize=1048576,wsize=1048576,namlen=255,hard,fatal_neterrors=none,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=127.0.0.1,local_lock=none,addr=127.0.0.1"
+  }
+ ],
+ "filesystems": [
+  {
+   "device": "overlay",
+   "mountpoint": "/",
+   "fstype": "/",
+   "size_bytes": 4758433300480,
+   "free_bytes": 4258923270144
+  },
+  {
+   "device": "overlay",
+   "mountpoint": "/home",
+   "fstype": "unknown",
+   "size_bytes": 4758433300480,
+   "free_bytes": 4258923270144
+  },
+  {
+   "device": "/dev/loop23",
+   "mountpoint": "/mnt/btrfs-pilot",
+   "fstype": "/mnt/btrfs-pilot",
+   "size_bytes": 21474836480,
+   "free_bytes": 20920139776
+  }
+ ],
+ "iperf3": {
+  "target": "127.0.0.1",
+  "mbps": 14704.4,
+  "duration_s": 1.000487,
+  "streams": 1,
+  "available": true
+ },
+ "ping": {
+  "target": "127.0.0.1",
+  "packets": 10,
+  "rtt_avg_ms": 0.069,
+  "loss_pct": 0.0,
+  "rtt_min_ms": 0.059,
+  "rtt_max_ms": 0.077,
+  "rtt_mdev_ms": 0.006,
+  "available": true
+ },
+ "loadavg": {
+  "one": 2.04,
+  "five": 1.0,
+  "fifteen": 0.93
+ },
+ "collected_at": "2026-12-10T17:29:52Z"
+}

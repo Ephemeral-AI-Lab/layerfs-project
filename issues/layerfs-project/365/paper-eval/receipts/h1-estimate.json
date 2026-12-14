@@ -1,0 +1,876 @@
+{
+ "schema": "paper-h1/1",
+ "generated_at": "2026-12-10T17:55:55Z",
+ "mode": "measured",
+ "matrix": {
+  "path": "tools/paper/matrix.json",
+  "schema": "paper-matrix/1",
+  "cells": 343
+ },
+ "parameters": {
+  "commit_ms": {
+   "value": 18.0,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json commit_ms=[29.8,19.9,17.8,18.0,15.1] (median 17.8 ms); 133 commits / 2.144 s = 16.1 ms"
+  },
+  "compact_freed_bytes": {
+   "value": 0,
+   "unit": "B",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json freed_bytes=0: history pins every Committed version, so compact is a no-op without reclaimable churn"
+  },
+  "compact_s": {
+   "value": 0.338,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json compact_s=0.338, freed_bytes=0"
+  },
+  "e1_live_s": {
+   "value": 1200.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] A3: 5-task live-agent run ~20 min"
+  },
+  "e1_lmax_s": {
+   "value": 1080.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] A1c: lambda-max calibration 12-18 min, 18 taken as the upper bound"
+  },
+  "e1_migration_s": {
+   "value": 1080.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] migration sweep at lambda85, 18 min per run"
+  },
+  "e1_track1_drain_s": {
+   "value": 180.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] 3-min drain after the Track 1 window"
+  },
+  "e1_track1_window_s": {
+   "value": 900.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] #365: 15-min window for Track 1 (SWE-30)"
+  },
+  "e1_track2_drain_s": {
+   "value": 120.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] A1: 2-min drain after Track 2"
+  },
+  "e1_track2_window_s": {
+   "value": 600.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] #365: 10-min window for Track 2 (Rust)"
+  },
+  "e2_run_s": {
+   "value": 270.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] document E2: 4.5 min per run (two hosts, fixture reset, setup, measure, verify); not measured by any receipt"
+  },
+  "e3_c_run_s": {
+   "value": 180.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] document E3: 3 min per C run (setup-dominated: the 39 KB tree builds in <1 s; e3s/e3a record pass/fail, not wall time)"
+  },
+  "e3_rust_total_override_s": {
+   "value": 0.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] 0 = use the measured build split; the document published only a 600 s total, used by --baseline"
+  },
+  "e3_setup_s": {
+   "value": 45.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] per E3 run outside the builds: fixture reset, sandbox/mount (4.2 s + 0.08 s measured), merge materialisation, oracle verification"
+  },
+  "e4_churn_mb": {
+   "value": {
+    "append-4KiB": 0.4,
+    "rewrite-1MiB": 100.0,
+    "rename-1MiB": 1.0,
+    "delete-recreate": 100.0,
+    "mixed": 50.0
+   },
+   "unit": "MB",
+   "kind": "assumption",
+   "source": "[assumption] bytes each sub-workload moves over 100 commits"
+  },
+  "e4_churn_write_mb_s": {
+   "value": {
+    "LayerFS+PG17": 78.1,
+    "Btrfs+rsync": 900.0,
+    "Btrfs send/recv": 900.0,
+    "NFSv4.2": 700.0,
+    "Git": 50.0
+   },
+   "unit": "MB/s",
+   "kind": "mixed",
+   "source": "LayerFS+PG17 = receipt:p4c import 78.1 MB/s (measured, random data); the rest are [assumption]"
+  },
+  "e4_commit_ms": {
+   "value": {
+    "LayerFS+PG17": 18.0,
+    "Btrfs+rsync": 45.0,
+    "Btrfs send/recv": 60.0,
+    "NFSv4.2": 70.0,
+    "Git": 40.0
+   },
+   "unit": "ms",
+   "kind": "mixed",
+   "source": "LayerFS+PG17 = receipt:p4c commit_ms (measured); the rest are [assumption] snapshot+send / rsync / git-commit costs"
+  },
+  "e4_compact_s": {
+   "value": {
+    "LayerFS+PG17": 0.338,
+    "Btrfs+rsync": 0.05,
+    "Btrfs send/recv": 0.1,
+    "NFSv4.2": 0.05,
+    "Git": 2.0
+   },
+   "unit": "s",
+   "kind": "mixed",
+   "source": "LayerFS+PG17 = receipt:p4c compact_s (measured, freed 0 B); the rest are [assumption]"
+  },
+  "e4_import_mb_s": {
+   "value": {
+    "LayerFS+PG17": 78.1,
+    "Btrfs+rsync": 900.0,
+    "Btrfs send/recv": 800.0,
+    "NFSv4.2": 700.0,
+    "Git": 50.0
+   },
+   "unit": "MB/s",
+   "kind": "mixed",
+   "source": "LayerFS+PG17 = receipt:p4c import 78.1 MB/s (measured); the rest are [assumption] local-NVMe copy / git object-write throughput"
+  },
+  "e4_read_mb_s": {
+   "value": 1000.0,
+   "unit": "MB/s",
+   "kind": "assumption",
+   "source": "[assumption] page-cache-warm readback of #1/#50/#100"
+  },
+  "e4_reset_s": {
+   "value": {
+    "LayerFS+PG17": 2.0,
+    "Btrfs+rsync": 2.0,
+    "Btrfs send/recv": 2.0,
+    "NFSv4.2": 1.0,
+    "Git": 0.5
+   },
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] partition reset (blkdiscard of the 20 GiB partition) or rm -rf, document E4"
+  },
+  "e4_setup_s": {
+   "value": 0.118,
+   "unit": "s",
+   "kind": "measured",
+   "source": "derived: mount 80 ms + unmount 16 ms + exec 22 ms (plan §11 P4)"
+  },
+  "e4_total_override_s": {
+   "value": 0.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] 0 = use the measured component model; the document published only a 360 s total, used by --baseline"
+  },
+  "e4_tree_bytes": {
+   "value": 525459456,
+   "unit": "B",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json tree_bytes (500.8 MiB, 31 files, /dev/urandom)"
+  },
+  "e5_a_run_s": {
+   "value": 70.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] document E5: 70 s per A1/A2 run"
+  },
+  "e5_b_run_s": {
+   "value": 3600.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] document E5: 60-min churn run"
+  },
+  "e6_run_s": {
+   "value": 150.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] document E6: 2.5 min per run incl. restart/recovery"
+  },
+  "exec_ms": {
+   "value": 22.0,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "plan §11 P4: workspace exec"
+  },
+  "import_mb_s": {
+   "value": 78.1,
+   "unit": "MB/s",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json import_s=6.725 for 525,459,456 B (525.5 MB / 6.725 s); document §11 P4 said 78 MB/s"
+  },
+  "mount_ms": {
+   "value": 80.0,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "plan §11 P4 timing record (no receipt file carries it): workspace mount"
+  },
+  "nodes_wall": {
+   "value": {
+    "E1": 2.0,
+    "E2": 2.0,
+    "E3": 1.2,
+    "E4": 1.0,
+    "E5": 1.6,
+    "E6": 1.5
+   },
+   "unit": "nodes",
+   "kind": "assumption",
+   "source": "[assumption] A11 / document §3 wall column: nodes reserved while an experiment runs; fractional where a run shares a host"
+  },
+  "productive_h_per_day": {
+   "value": 10.0,
+   "unit": "h",
+   "kind": "assumption",
+   "source": "[assumption] A11: 10 productive hours per node per day, 5 days/week"
+  },
+  "retry_factor": {
+   "value": {
+    "E1/lmax": 1.1,
+    "E1/track1": 1.1,
+    "E1/track2": 1.1,
+    "E1/migration": 1.1,
+    "E1/live": 1.1,
+    "E2/core": 1.2,
+    "E2/multi": 1.2,
+    "E2/rtt": 1.2,
+    "E2/readratio": 1.2,
+    "E2/editsize": 1.2,
+    "E2/pagecache": 1.2,
+    "E3/c": 1.2,
+    "E3/rust": 1.2,
+    "E4/ablation": 1.3,
+    "E5/a1": 1.1,
+    "E5/a2": 1.1,
+    "E5/a2-shard": 1.1,
+    "E5/b": 1.1667,
+    "E6/F1": 1.2,
+    "E6/F2": 1.2,
+    "E6/F3": 1.2,
+    "E6/F4": 1.2,
+    "E6/F5": 1.2
+   },
+   "unit": "x",
+   "kind": "assumption",
+   "source": "[assumption] A11: the document's 1.1-1.3 retry/fixture factor, already folded into each NH row; recovered per row so the document's own parameters reproduce its totals"
+  },
+  "rust_clean_s": {
+   "value": 148.882661,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:p4b2-real-rust.json clean_s (23 packages, 175 units, fresh target/, -j88, CARGO_INCREMENTAL=0)"
+  },
+  "rust_test_extra_s": {
+   "value": 30.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] E3's oracle is `cargo test`, the measured 148.9 s is `cargo build --release`: test compile + run added"
+  },
+  "rust_warm_s": {
+   "value": 81.045754,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:p4b2-real-rust.json median_incremental_s ([80.12, 81.97] after touching layerfs-content)"
+  },
+  "sandbox_create_s": {
+   "value": 4.2,
+   "unit": "s",
+   "kind": "measured",
+   "source": "plan §11 P4: sandbox create"
+  },
+  "unmount_ms": {
+   "value": 16.0,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "plan §11 P4: workspace unmount"
+  }
+ },
+ "totals": {
+  "cells": 343,
+  "runs": 2131,
+  "nh": 391.6,
+  "wall_days": 21.16
+ },
+ "experiments": {
+  "E1": {
+   "cells": 60,
+   "runs": 276,
+   "nh": 162.36,
+   "wall_days": 8.12,
+   "nodes": 2.0,
+   "groups": {
+    "E1/lmax": {
+     "cells": 2,
+     "runs": 6,
+     "nh": 3.96,
+     "wall_s": 1080.0,
+     "wall_s_min": 1080.0,
+     "wall_s_max": 1080.0
+    },
+    "E1/track1": {
+     "cells": 20,
+     "runs": 100,
+     "nh": 66.0,
+     "wall_s": 1080.0,
+     "wall_s_min": 1080.0,
+     "wall_s_max": 1080.0
+    },
+    "E1/track2": {
+     "cells": 20,
+     "runs": 100,
+     "nh": 44.0,
+     "wall_s": 720.0,
+     "wall_s_min": 720.0,
+     "wall_s_max": 720.0
+    },
+    "E1/migration": {
+     "cells": 8,
+     "runs": 40,
+     "nh": 26.4,
+     "wall_s": 1080.0,
+     "wall_s_min": 1080.0,
+     "wall_s_max": 1080.0
+    },
+    "E1/live": {
+     "cells": 10,
+     "runs": 30,
+     "nh": 22.0,
+     "wall_s": 1200.0,
+     "wall_s_min": 1200.0,
+     "wall_s_max": 1200.0
+    }
+   }
+  },
+  "E2": {
+   "cells": 146,
+   "runs": 730,
+   "nh": 131.4,
+   "wall_days": 6.57,
+   "nodes": 2.0,
+   "groups": {
+    "E2/core": {
+     "cells": 54,
+     "runs": 270,
+     "nh": 48.6,
+     "wall_s": 270.0,
+     "wall_s_min": 270.0,
+     "wall_s_max": 270.0
+    },
+    "E2/multi": {
+     "cells": 24,
+     "runs": 120,
+     "nh": 21.6,
+     "wall_s": 270.0,
+     "wall_s_min": 270.0,
+     "wall_s_max": 270.0
+    },
+    "E2/rtt": {
+     "cells": 24,
+     "runs": 120,
+     "nh": 21.6,
+     "wall_s": 270.0,
+     "wall_s_min": 270.0,
+     "wall_s_max": 270.0
+    },
+    "E2/readratio": {
+     "cells": 20,
+     "runs": 100,
+     "nh": 18.0,
+     "wall_s": 270.0,
+     "wall_s_min": 270.0,
+     "wall_s_max": 270.0
+    },
+    "E2/editsize": {
+     "cells": 12,
+     "runs": 60,
+     "nh": 10.8,
+     "wall_s": 270.0,
+     "wall_s_min": 270.0,
+     "wall_s_max": 270.0
+    },
+    "E2/pagecache": {
+     "cells": 12,
+     "runs": 60,
+     "nh": 10.8,
+     "wall_s": 270.0,
+     "wall_s_min": 270.0,
+     "wall_s_max": 270.0
+    }
+   }
+  },
+  "E3": {
+   "cells": 18,
+   "runs": 90,
+   "nh": 8.73,
+   "wall_days": 0.73,
+   "nodes": 1.2,
+   "groups": {
+    "E3/c": {
+     "cells": 9,
+     "runs": 45,
+     "nh": 3.24,
+     "wall_s": 180.0,
+     "wall_s_min": 180.0,
+     "wall_s_max": 180.0
+    },
+    "E3/rust": {
+     "cells": 9,
+     "runs": 45,
+     "nh": 5.49,
+     "wall_s": 304.9,
+     "wall_s_min": 304.9,
+     "wall_s_max": 304.9
+    }
+   }
+  },
+  "E4": {
+   "cells": 25,
+   "runs": 125,
+   "nh": 0.57,
+   "wall_days": 0.06,
+   "nodes": 1.0,
+   "groups": {
+    "E4/ablation": {
+     "cells": 25,
+     "runs": 125,
+     "nh": 0.57,
+     "wall_s": 12.6,
+     "wall_s_min": 8.8,
+     "wall_s_max": 20.7
+    }
+   }
+  },
+  "E5": {
+   "cells": 86,
+   "runs": 430,
+   "nh": 52.54,
+   "wall_days": 3.28,
+   "nodes": 1.6,
+   "groups": {
+    "E5/a1": {
+     "cells": 28,
+     "runs": 140,
+     "nh": 5.99,
+     "wall_s": 70.0,
+     "wall_s_min": 70.0,
+     "wall_s_max": 70.0
+    },
+    "E5/a2": {
+     "cells": 42,
+     "runs": 210,
+     "nh": 8.98,
+     "wall_s": 70.0,
+     "wall_s_min": 70.0,
+     "wall_s_max": 70.0
+    },
+    "E5/a2-shard": {
+     "cells": 12,
+     "runs": 60,
+     "nh": 2.57,
+     "wall_s": 70.0,
+     "wall_s_min": 70.0,
+     "wall_s_max": 70.0
+    },
+    "E5/b": {
+     "cells": 4,
+     "runs": 20,
+     "nh": 35.0,
+     "wall_s": 3600.0,
+     "wall_s_min": 3600.0,
+     "wall_s_max": 3600.0
+    }
+   }
+  },
+  "E6": {
+   "cells": 8,
+   "runs": 480,
+   "nh": 36.0,
+   "wall_days": 2.4,
+   "nodes": 1.5,
+   "groups": {
+    "E6/F1": {
+     "cells": 2,
+     "runs": 120,
+     "nh": 9.0,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    },
+    "E6/F2": {
+     "cells": 1,
+     "runs": 60,
+     "nh": 4.5,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    },
+    "E6/F3": {
+     "cells": 2,
+     "runs": 120,
+     "nh": 9.0,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    },
+    "E6/F4": {
+     "cells": 1,
+     "runs": 60,
+     "nh": 4.5,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    },
+    "E6/F5": {
+     "cells": 2,
+     "runs": 120,
+     "nh": 9.0,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    }
+   }
+  }
+ },
+ "checks": {
+  "document_cells": 343,
+  "matrix_cells": 343,
+  "cells_match": true,
+  "document_runs": 2131,
+  "matrix_runs": 2131,
+  "runs_match": true,
+  "per_experiment": {
+   "E1": {
+    "cells": [
+     60,
+     60
+    ],
+    "runs": [
+     276,
+     276
+    ]
+   },
+   "E2": {
+    "cells": [
+     146,
+     146
+    ],
+    "runs": [
+     730,
+     730
+    ]
+   },
+   "E3": {
+    "cells": [
+     18,
+     18
+    ],
+    "runs": [
+     90,
+     90
+    ]
+   },
+   "E4": {
+    "cells": [
+     25,
+     25
+    ],
+    "runs": [
+     125,
+     125
+    ]
+   },
+   "E5": {
+    "cells": [
+     86,
+     86
+    ],
+    "runs": [
+     430,
+     430
+    ]
+   },
+   "E6": {
+    "cells": [
+     8,
+     8
+    ],
+    "runs": [
+     480,
+     480
+    ]
+   }
+  },
+  "all_cells_and_runs_match": true,
+  "document_nh": 413.0,
+  "recomputed_nh_with_document_parameters": 412.59,
+  "recomputed_wall_days_with_document_parameters": 23.17,
+  "note": "cells and runs are identical to the document by construction; the recomputed document-parameter NH differs from 413 only by the document's per-row rounding (it rounded each table row to whole NH, then summed rows)."
+ },
+ "baseline": {
+  "document": {
+   "totals": {
+    "cells": 343,
+    "runs": 2131,
+    "nh": 413.0,
+    "wall_days": 23.2
+   },
+   "experiments": {
+    "E1": {
+     "cells": 60,
+     "runs": 276,
+     "nh": 162.0,
+     "wall_days": 8.1
+    },
+    "E2": {
+     "cells": 146,
+     "runs": 730,
+     "nh": 133.0,
+     "wall_days": 6.7
+    },
+    "E3": {
+     "cells": 18,
+     "runs": 90,
+     "nh": 14.0,
+     "wall_days": 1.2
+    },
+    "E4": {
+     "cells": 25,
+     "runs": 125,
+     "nh": 16.0,
+     "wall_days": 1.6
+    },
+    "E5": {
+     "cells": 86,
+     "runs": 430,
+     "nh": 53.0,
+     "wall_days": 3.3
+    },
+    "E6": {
+     "cells": 8,
+     "runs": 480,
+     "nh": 35.0,
+     "wall_days": 2.3
+    }
+   }
+  },
+  "recomputed_with_document_parameters": {
+   "cells": 343,
+   "runs": 2131,
+   "nh": 412.59,
+   "wall_days": 23.17
+  },
+  "measured": {
+   "cells": 343,
+   "runs": 2131,
+   "nh": 391.6,
+   "wall_days": 21.16
+  },
+  "delta_totals": {
+   "cells": 0,
+   "runs": 0,
+   "nh_rounding": -0.41,
+   "nh_parameter": -20.99,
+   "nh_total": -21.4,
+   "wall_days_rounding": -0.03,
+   "wall_days_parameter": -2.01,
+   "wall_days_total": -2.04
+  },
+  "measured_vs_document": {
+   "E1": {
+    "nh_document": 162.0,
+    "nh_recomputed_document_parameters": 162.36,
+    "nh_measured": 162.36,
+    "delta_rounding": 0.36,
+    "delta_parameter": 0.0,
+    "delta_total": 0.36,
+    "wall_days_document": 8.1,
+    "wall_days_recomputed_document_parameters": 8.12,
+    "wall_days_measured": 8.12,
+    "delta_wall_days_rounding": 0.02,
+    "delta_wall_days_parameter": 0.0,
+    "delta_wall_days_total": 0.02
+   },
+   "E2": {
+    "nh_document": 133.0,
+    "nh_recomputed_document_parameters": 131.4,
+    "nh_measured": 131.4,
+    "delta_rounding": -1.6,
+    "delta_parameter": 0.0,
+    "delta_total": -1.6,
+    "wall_days_document": 6.7,
+    "wall_days_recomputed_document_parameters": 6.57,
+    "wall_days_measured": 6.57,
+    "delta_wall_days_rounding": -0.13,
+    "delta_wall_days_parameter": 0.0,
+    "delta_wall_days_total": -0.13
+   },
+   "E3": {
+    "nh_document": 14.0,
+    "nh_recomputed_document_parameters": 14.04,
+    "nh_measured": 8.73,
+    "delta_rounding": 0.04,
+    "delta_parameter": -5.31,
+    "delta_total": -5.27,
+    "wall_days_document": 1.2,
+    "wall_days_recomputed_document_parameters": 1.17,
+    "wall_days_measured": 0.73,
+    "delta_wall_days_rounding": -0.03,
+    "delta_wall_days_parameter": -0.44,
+    "delta_wall_days_total": -0.47
+   },
+   "E4": {
+    "nh_document": 16.0,
+    "nh_recomputed_document_parameters": 16.25,
+    "nh_measured": 0.57,
+    "delta_rounding": 0.25,
+    "delta_parameter": -15.68,
+    "delta_total": -15.43,
+    "wall_days_document": 1.6,
+    "wall_days_recomputed_document_parameters": 1.63,
+    "wall_days_measured": 0.06,
+    "delta_wall_days_rounding": 0.03,
+    "delta_wall_days_parameter": -1.57,
+    "delta_wall_days_total": -1.54
+   },
+   "E5": {
+    "nh_document": 53.0,
+    "nh_recomputed_document_parameters": 52.54,
+    "nh_measured": 52.54,
+    "delta_rounding": -0.46,
+    "delta_parameter": 0.0,
+    "delta_total": -0.46,
+    "wall_days_document": 3.3,
+    "wall_days_recomputed_document_parameters": 3.28,
+    "wall_days_measured": 3.28,
+    "delta_wall_days_rounding": -0.02,
+    "delta_wall_days_parameter": 0.0,
+    "delta_wall_days_total": -0.02
+   },
+   "E6": {
+    "nh_document": 35.0,
+    "nh_recomputed_document_parameters": 36.0,
+    "nh_measured": 36.0,
+    "delta_rounding": 1.0,
+    "delta_parameter": 0.0,
+    "delta_total": 1.0,
+    "wall_days_document": 2.3,
+    "wall_days_recomputed_document_parameters": 2.4,
+    "wall_days_measured": 2.4,
+    "delta_wall_days_rounding": 0.1,
+    "delta_wall_days_parameter": 0.0,
+    "delta_wall_days_total": 0.1
+   }
+  }
+ },
+ "findings": [
+  {
+   "id": "commit-is-18ms",
+   "statement": "A LayerFS commit on the 500 MiB tree is ~18 ms, not the 0.1-0.5 s the document assumed (run matrix §2 E4, §5).",
+   "measured": {
+    "commit_ms_median": 17.8,
+    "commit_ms_mean_133": 16.1,
+    "source": "receipt:p4c-random-commit.json"
+   },
+   "document_assumed": "0.1-0.5 s per commit",
+   "effect": {
+    "experiment": "E4",
+    "nh_with_measured": 0.57,
+    "nh_if_500ms_per_commit": 2.61,
+    "why": "100 commits per run x 125 runs"
+   }
+  },
+  {
+   "id": "compact-is-a-noop-without-reclaimable-churn",
+   "statement": "`store compact` on append-only history frees 0 B (0.338 s, history pins every Committed version). E4's churn must create GC/expired versions or the write-amplification and compaction results are void, however long the run is.",
+   "measured": {
+    "compact_s": 0.338,
+    "freed_bytes": 0,
+    "source": "receipt:p4c-random-commit.json"
+   },
+   "document_implied": "compact/gc is a per-run cost multiplied by 125 runs (§5)",
+   "effect": {
+    "experiment": "E4",
+    "nh_with_measured": 0.57,
+    "nh_if_compact_costs_10s": 1.0,
+    "protocol_change": "E4 point.churn must include delete+recreate, rename and expired versions; append-only sub-workloads cannot show compaction"
+   }
+  },
+  {
+   "id": "rust-build-halves-e3",
+   "statement": "The real workspace clean oracle is 148.9 s and a core-crate warm rebuild 81 s, against the document's 10-min Rust run.",
+   "measured": {
+    "rust_clean_s": 148.88,
+    "rust_warm_s": 81.05,
+    "source": "receipt:p4b2-real-rust.json"
+   },
+   "document_assumed": "10 min per Rust/Cargo run",
+   "effect": {
+    "experiment": "E3",
+    "nh_document": 14.04,
+    "nh_measured": 8.73,
+    "why": "45 Rust runs x 1.2 nodes"
+   }
+  }
+ ],
+ "sensitivity": [
+  {
+   "id": "commit",
+   "what_if": "if a commit cost 0.5 s (document's upper bound)",
+   "nh": 393.64,
+   "delta_nh": 2.04,
+   "wall_days": 21.36,
+   "delta_wall_days": 0.2
+  },
+  {
+   "id": "compact",
+   "what_if": "if compact did real work every run (10 s)",
+   "nh": 392.03,
+   "delta_nh": 0.43,
+   "wall_days": 21.2,
+   "delta_wall_days": 0.04
+  },
+  {
+   "id": "e2-run",
+   "what_if": "if an E2 run took 2 min instead of 4.5 min (now the largest unmeasured wall)",
+   "nh": 318.6,
+   "delta_nh": -73.0,
+   "wall_days": 17.51,
+   "delta_wall_days": -3.65
+  },
+  {
+   "id": "e2-run-6min",
+   "what_if": "if an E2 run took 6 min",
+   "nh": 435.4,
+   "delta_nh": 43.8,
+   "wall_days": 23.35,
+   "delta_wall_days": 2.19
+  },
+  {
+   "id": "rust-double",
+   "what_if": "if the Rust clean oracle were 20 min instead of 2.5 min",
+   "nh": 407.71,
+   "delta_nh": 16.11,
+   "wall_days": 22.5,
+   "delta_wall_days": 1.34
+  }
+ ]
+}
