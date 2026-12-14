@@ -1,0 +1,2460 @@
+{
+ "schema": "paper-e2c/1",
+ "commit": "bdc36cc2",
+ "host": "single",
+ "systems": [
+  "layerfs_sqlite",
+  "layerfs_pg",
+  "rsync",
+  "nfs",
+  "btrfs",
+  "git"
+ ],
+ "reps": 2,
+ "states": [
+  "none",
+  "identical_parent",
+  "older_ancestor"
+ ],
+ "workloads": {
+  "w1a": {
+   "name": "MultiLib-C (sqlite 3.47.2 + lua 5.4.7 + zlib 1.3.1)",
+   "tree_bytes": 44098982,
+   "tar_bytes": 44236800,
+   "clean_build_s": 49.8,
+   "warm_build_s": 0.27
+  },
+  "w1b": {
+   "name": "Rust/Cargo (3 crates, 161 vendored packages)",
+   "tree_bytes": 676026894,
+   "tar_bytes": 676044800,
+   "clean_build_s": 16.7,
+   "warm_build_s": 2.3
+  }
+ },
+ "cells": [
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 0.7353,
+   "window2_s": 1.1082,
+   "teardown_s": 0.1362,
+   "ok": true,
+   "w1_parts": {
+    "init": 0.6559,
+    "fork": 0.022,
+    "mount": 0.0573
+   },
+   "w2_parts": {
+    "build": 1.1082
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": 12485885,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 0.7272,
+   "window2_s": 1.0938,
+   "teardown_s": 0.1368,
+   "ok": true,
+   "w1_parts": {
+    "init": 0.6465,
+    "fork": 0.0217,
+    "mount": 0.0589
+   },
+   "w2_parts": {
+    "build": 1.0938
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": 12514749,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.0848,
+   "window2_s": 1.1515,
+   "teardown_s": 0.1155,
+   "ok": true,
+   "w1_parts": {
+    "fork": 0.024,
+    "mount": 0.0606
+   },
+   "w2_parts": {
+    "build": 1.1515
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": null,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.036,
+   "window2_s": 0.8137,
+   "teardown_s": 0.0963,
+   "ok": true,
+   "w1_parts": {
+    "fork": 0.0101,
+    "mount": 0.0258
+   },
+   "w2_parts": {
+    "build": 0.8137
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": null,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.0517,
+   "window2_s": 0.81,
+   "teardown_s": 0.0998,
+   "ok": true,
+   "w1_parts": {
+    "merge": 0.0245,
+    "mount": 0.0271
+   },
+   "w2_parts": {
+    "build": 0.81
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": null,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.0565,
+   "window2_s": 0.8099,
+   "teardown_s": 0.0979,
+   "ok": true,
+   "w1_parts": {
+    "merge": 0.0278,
+    "mount": 0.0286
+   },
+   "w2_parts": {
+    "build": 0.8099
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": null,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 8.368,
+   "window2_s": 66.0976,
+   "teardown_s": 1.8152,
+   "ok": true,
+   "w1_parts": {
+    "init": 8.2915,
+    "fork": 0.0223,
+    "mount": 0.0541
+   },
+   "w2_parts": {
+    "build": 66.0976
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": 143886981,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 8.224,
+   "window2_s": 59.9476,
+   "teardown_s": 1.6623,
+   "ok": true,
+   "w1_parts": {
+    "init": 8.1574,
+    "fork": 0.0168,
+    "mount": 0.0496
+   },
+   "w2_parts": {
+    "build": 59.9476
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": 143845781,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.0561,
+   "window2_s": 57.5119,
+   "teardown_s": 1.4602,
+   "ok": true,
+   "w1_parts": {
+    "fork": 0.022,
+    "mount": 0.034
+   },
+   "w2_parts": {
+    "build": 57.5119
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": null,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.0362,
+   "window2_s": 59.3403,
+   "teardown_s": 1.5301,
+   "ok": true,
+   "w1_parts": {
+    "fork": 0.0094,
+    "mount": 0.0267
+   },
+   "w2_parts": {
+    "build": 59.3403
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": null,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.0621,
+   "window2_s": 56.5659,
+   "teardown_s": 1.2745,
+   "ok": true,
+   "w1_parts": {
+    "merge": 0.036,
+    "mount": 0.026
+   },
+   "w2_parts": {
+    "build": 56.5659
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": null,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_sqlite",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.069,
+   "window2_s": 58.8505,
+   "teardown_s": 1.1785,
+   "ok": true,
+   "w1_parts": {
+    "merge": 0.0425,
+    "mount": 0.0264
+   },
+   "w2_parts": {
+    "build": 58.8505
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": null,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 2.0076,
+   "window2_s": 1.0339,
+   "teardown_s": 0.4138,
+   "ok": true,
+   "w1_parts": {
+    "init": 1.3944,
+    "fork": 0.1954,
+    "mount": 0.4176
+   },
+   "w2_parts": {
+    "build": 1.0339
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": 22099635,
+    "wire_bytes": 13828381,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 1.8706,
+   "window2_s": 1.0206,
+   "teardown_s": 0.4284,
+   "ok": true,
+   "w1_parts": {
+    "init": 1.3846,
+    "fork": 0.0644,
+    "mount": 0.4214
+   },
+   "w2_parts": {
+    "build": 1.0206
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": 22099635,
+    "wire_bytes": 13828513,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.0954,
+   "window2_s": 1.077,
+   "teardown_s": 0.1895,
+   "ok": true,
+   "w1_parts": {
+    "fork": 0.0679,
+    "mount": 0.0274
+   },
+   "w2_parts": {
+    "build": 1.077
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": null,
+    "wire_bytes": 68231,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.0463,
+   "window2_s": 0.6631,
+   "teardown_s": 0.1346,
+   "ok": true,
+   "w1_parts": {
+    "fork": 0.0191,
+    "mount": 0.0271
+   },
+   "w2_parts": {
+    "build": 0.6631
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": null,
+    "wire_bytes": 12475,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.1385,
+   "window2_s": 0.6634,
+   "teardown_s": 0.1382,
+   "ok": true,
+   "w1_parts": {
+    "merge": 0.1056,
+    "mount": 0.0328
+   },
+   "w2_parts": {
+    "build": 0.6634
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": null,
+    "wire_bytes": 107138,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.1125,
+   "window2_s": 0.721,
+   "teardown_s": 0.131,
+   "ok": true,
+   "w1_parts": {
+    "merge": 0.0855,
+    "mount": 0.0269
+   },
+   "w2_parts": {
+    "build": 0.721
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "stored_bytes": null,
+    "wire_bytes": 86762,
+    "logical_tree_bytes": 44045734,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 16.6893,
+   "window2_s": 69.7576,
+   "teardown_s": 3.0128,
+   "ok": true,
+   "w1_parts": {
+    "init": 16.0315,
+    "fork": 0.2144,
+    "mount": 0.4432
+   },
+   "w2_parts": {
+    "build": 69.7576
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": 160003763,
+    "wire_bytes": 193777913,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 16.8679,
+   "window2_s": 67.0332,
+   "teardown_s": 2.8851,
+   "ok": true,
+   "w1_parts": {
+    "init": 16.2284,
+    "fork": 0.1963,
+    "mount": 0.4431
+   },
+   "w2_parts": {
+    "build": 67.0332
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": 159954611,
+    "wire_bytes": 193739721,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.2303,
+   "window2_s": 62.032,
+   "teardown_s": 1.6873,
+   "ok": true,
+   "w1_parts": {
+    "fork": 0.1959,
+    "mount": 0.0343
+   },
+   "w2_parts": {
+    "build": 62.032
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": null,
+    "wire_bytes": 69857,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.2388,
+   "window2_s": 60.7731,
+   "teardown_s": 1.6303,
+   "ok": true,
+   "w1_parts": {
+    "fork": 0.2131,
+    "mount": 0.0255
+   },
+   "w2_parts": {
+    "build": 60.7731
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": null,
+    "wire_bytes": 68028,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.3574,
+   "window2_s": 59.9765,
+   "teardown_s": 1.7439,
+   "ok": true,
+   "w1_parts": {
+    "merge": 0.3215,
+    "mount": 0.0358
+   },
+   "w2_parts": {
+    "build": 59.9765
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": null,
+    "wire_bytes": 280854,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "layerfs_pg",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.375,
+   "window2_s": 63.8927,
+   "teardown_s": 1.6678,
+   "ok": true,
+   "w1_parts": {
+    "merge": 0.336,
+    "mount": 0.0388
+   },
+   "w2_parts": {
+    "build": 63.8927
+   },
+   "tree_bytes": 807061716,
+   "bytes": {
+    "stored_bytes": null,
+    "wire_bytes": 280887,
+    "logical_tree_bytes": 800725204,
+    "stored_bytes_kind": "physical Store bytes (du of the sqlite Store / pg_database_size); null when the receiver already held the parent state"
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 0.1794,
+   "window2_s": 0.2581,
+   "teardown_s": 0.0267,
+   "prestate_s": 0.0,
+   "reset_s": 0.026,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.1794
+   },
+   "w2_parts": {
+    "build": 0.2581
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 44045734,
+    "bytes_sent": 44070833,
+    "bytes_received": 4446,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 0.157,
+   "window2_s": 0.3339,
+   "teardown_s": 0.0269,
+   "prestate_s": 0.0,
+   "reset_s": 0.0001,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.157
+   },
+   "w2_parts": {
+    "build": 0.3339
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 44045734,
+    "bytes_sent": 44070833,
+    "bytes_received": 4446,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.053,
+   "window2_s": 0.3056,
+   "teardown_s": 0.027,
+   "prestate_s": 0.0808,
+   "reset_s": 0.0809,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.053
+   },
+   "w2_parts": {
+    "build": 0.3056
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 0,
+    "bytes_sent": 4984,
+    "bytes_received": 31,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.0537,
+   "window2_s": 0.2496,
+   "teardown_s": 0.0259,
+   "prestate_s": 0.0799,
+   "reset_s": 0.08,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.0537
+   },
+   "w2_parts": {
+    "build": 0.2496
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 0,
+    "bytes_sent": 4984,
+    "bytes_received": 31,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.0602,
+   "window2_s": 0.268,
+   "teardown_s": 0.027,
+   "prestate_s": 0.0775,
+   "reset_s": 0.0776,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.0602
+   },
+   "w2_parts": {
+    "build": 0.268
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 1584160,
+    "bytes_sent": 1590334,
+    "bytes_received": 425,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.06,
+   "window2_s": 0.2411,
+   "teardown_s": 0.0271,
+   "prestate_s": 0.0757,
+   "reset_s": 0.0758,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.06
+   },
+   "w2_parts": {
+    "build": 0.2411
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 1584160,
+    "bytes_sent": 1590334,
+    "bytes_received": 425,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 2.9233,
+   "window2_s": 2.4645,
+   "teardown_s": 0.4154,
+   "prestate_s": 0.0,
+   "reset_s": 0.4976,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 2.9233
+   },
+   "w2_parts": {
+    "build": 2.4645
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 800753465,
+    "bytes_sent": 801502654,
+    "bytes_received": 147023,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 2.6381,
+   "window2_s": 2.4497,
+   "teardown_s": 0.3923,
+   "prestate_s": 0.0,
+   "reset_s": 0.0001,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 2.6381
+   },
+   "w2_parts": {
+    "build": 2.4497
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 800753465,
+    "bytes_sent": 801502654,
+    "bytes_received": 147071,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.2317,
+   "window2_s": 2.6428,
+   "teardown_s": 0.3766,
+   "prestate_s": 1.9595,
+   "reset_s": 1.9596,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.2317
+   },
+   "w2_parts": {
+    "build": 2.6428
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 0,
+    "bytes_sent": 247262,
+    "bytes_received": 1616,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.2112,
+   "window2_s": 2.451,
+   "teardown_s": 0.4094,
+   "prestate_s": 1.7894,
+   "reset_s": 1.7895,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.2112
+   },
+   "w2_parts": {
+    "build": 2.451
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 0,
+    "bytes_sent": 247262,
+    "bytes_received": 1616,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.3153,
+   "window2_s": 2.5054,
+   "teardown_s": 0.4097,
+   "prestate_s": 1.967,
+   "reset_s": 1.967,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.3153
+   },
+   "w2_parts": {
+    "build": 2.5054
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 1584160,
+    "bytes_sent": 1832580,
+    "bytes_received": 1978,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "rsync",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.3473,
+   "window2_s": 2.4523,
+   "teardown_s": 0.3848,
+   "prestate_s": 7.8033,
+   "reset_s": 7.8034,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.3473
+   },
+   "w2_parts": {
+    "build": 2.4523
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 1584160,
+    "bytes_sent": 1832580,
+    "bytes_received": 1978,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 0.2881,
+   "window2_s": 0.2514,
+   "teardown_s": 0.027,
+   "prestate_s": 0.0,
+   "reset_s": 0.0001,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.2881
+   },
+   "w2_parts": {
+    "build": 0.2514
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 44045734,
+    "bytes_sent": 44070833,
+    "bytes_received": 4450,
+    "wire_bytes": 44477488
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 0.2044,
+   "window2_s": 0.2493,
+   "teardown_s": 0.0265,
+   "prestate_s": 0.0,
+   "reset_s": 0.0001,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.2044
+   },
+   "w2_parts": {
+    "build": 0.2493
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 44045734,
+    "bytes_sent": 44070833,
+    "bytes_received": 4450,
+    "wire_bytes": 96756
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.0543,
+   "window2_s": 0.2499,
+   "teardown_s": 0.0272,
+   "prestate_s": 0.0803,
+   "reset_s": 0.0804,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.0543
+   },
+   "w2_parts": {
+    "build": 0.2499
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 0,
+    "bytes_sent": 4984,
+    "bytes_received": 31,
+    "wire_bytes": 0
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.0535,
+   "window2_s": 0.2489,
+   "teardown_s": 0.0269,
+   "prestate_s": 0.08,
+   "reset_s": 0.0801,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.0535
+   },
+   "w2_parts": {
+    "build": 0.2489
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 0,
+    "bytes_sent": 4984,
+    "bytes_received": 31,
+    "wire_bytes": 0
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.0603,
+   "window2_s": 0.2532,
+   "teardown_s": 0.0275,
+   "prestate_s": 0.0765,
+   "reset_s": 0.0766,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.0603
+   },
+   "w2_parts": {
+    "build": 0.2532
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 1584160,
+    "bytes_sent": 1590334,
+    "bytes_received": 425,
+    "wire_bytes": 0
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.0622,
+   "window2_s": 0.2549,
+   "teardown_s": 0.0281,
+   "prestate_s": 0.0778,
+   "reset_s": 0.0779,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.0622
+   },
+   "w2_parts": {
+    "build": 0.2549
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "files": 241,
+    "total_file_size": 44045734,
+    "transferred_file_size": 1584160,
+    "bytes_sent": 1590334,
+    "bytes_received": 425,
+    "wire_bytes": 0
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 6.1925,
+   "window2_s": 2.9286,
+   "teardown_s": 0.4096,
+   "prestate_s": 0.0,
+   "reset_s": 0.0001,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 6.1925
+   },
+   "w2_parts": {
+    "build": 2.9286
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 800753465,
+    "bytes_sent": 801502654,
+    "bytes_received": 147263,
+    "wire_bytes": 11939040
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 5.2861,
+   "window2_s": 2.81,
+   "teardown_s": 0.4327,
+   "prestate_s": 0.0,
+   "reset_s": 0.0001,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 5.2861
+   },
+   "w2_parts": {
+    "build": 2.81
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 800753465,
+    "bytes_sent": 801502654,
+    "bytes_received": 147227,
+    "wire_bytes": 8291716
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.2455,
+   "window2_s": 2.4042,
+   "teardown_s": 0.3887,
+   "prestate_s": 1.974,
+   "reset_s": 1.974,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.2455
+   },
+   "w2_parts": {
+    "build": 2.4042
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 0,
+    "bytes_sent": 247262,
+    "bytes_received": 1616,
+    "wire_bytes": 0
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.203,
+   "window2_s": 2.4334,
+   "teardown_s": 0.4353,
+   "prestate_s": 4.5219,
+   "reset_s": 4.5219,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.203
+   },
+   "w2_parts": {
+    "build": 2.4334
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 0,
+    "bytes_sent": 247262,
+    "bytes_received": 1616,
+    "wire_bytes": 0
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.3368,
+   "window2_s": 2.6563,
+   "teardown_s": 0.3896,
+   "prestate_s": 1.8959,
+   "reset_s": 1.896,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.3368
+   },
+   "w2_parts": {
+    "build": 2.6563
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 1584160,
+    "bytes_sent": 1832580,
+    "bytes_received": 1978,
+    "wire_bytes": 14504
+   }
+  },
+  {
+   "system": "nfs",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.3533,
+   "window2_s": 2.8014,
+   "teardown_s": 0.3993,
+   "prestate_s": 1.5791,
+   "reset_s": 1.5792,
+   "ok": true,
+   "w1_parts": {
+    "rsync": 0.3533
+   },
+   "w2_parts": {
+    "build": 2.8014
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "files": 8753,
+    "total_file_size": 800753465,
+    "transferred_file_size": 1584160,
+    "bytes_sent": 1832580,
+    "bytes_received": 1978,
+    "wire_bytes": 0
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 0.1602,
+   "window2_s": 0.2489,
+   "teardown_s": 0.0305,
+   "prestate_s": 0.0,
+   "reset_s": 0.025,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.1602
+   },
+   "w2_parts": {
+    "build": 0.2489
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "send_bytes": 44157614,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 0.1574,
+   "window2_s": 0.2558,
+   "teardown_s": 0.0303,
+   "prestate_s": 0.0,
+   "reset_s": 0.0001,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.1574
+   },
+   "w2_parts": {
+    "build": 0.2558
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "send_bytes": 44157614,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.0027,
+   "window2_s": 0.2663,
+   "teardown_s": 0.0323,
+   "prestate_s": 0.0101,
+   "reset_s": 0.0102,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.0027
+   },
+   "w2_parts": {
+    "build": 0.2663
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "send_bytes": 0,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.0027,
+   "window2_s": 0.2571,
+   "teardown_s": 0.0299,
+   "prestate_s": 0.0102,
+   "reset_s": 0.0103,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.0027
+   },
+   "w2_parts": {
+    "build": 0.2571
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "send_bytes": 0,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.0425,
+   "window2_s": 0.2598,
+   "teardown_s": 0.0313,
+   "prestate_s": 0.0084,
+   "reset_s": 0.0085,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.0425
+   },
+   "w2_parts": {
+    "build": 0.2598
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "send_bytes": 1590978,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.0352,
+   "window2_s": 0.2613,
+   "teardown_s": 0.0327,
+   "prestate_s": 0.0116,
+   "reset_s": 0.0117,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.0352
+   },
+   "w2_parts": {
+    "build": 0.2613
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "send_bytes": 1590978,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 8.1835,
+   "window2_s": 2.6885,
+   "teardown_s": 0.1016,
+   "prestate_s": 0.0,
+   "reset_s": 0.0001,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 8.1835
+   },
+   "w2_parts": {
+    "build": 2.6885
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "send_bytes": 674295419,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 4.1774,
+   "window2_s": 2.8193,
+   "teardown_s": 0.1007,
+   "prestate_s": 0.0,
+   "reset_s": 0.0001,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 4.1774
+   },
+   "w2_parts": {
+    "build": 2.8193
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "send_bytes": 674295419,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.0031,
+   "window2_s": 2.7808,
+   "teardown_s": 0.098,
+   "prestate_s": 0.0309,
+   "reset_s": 0.031,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.0031
+   },
+   "w2_parts": {
+    "build": 2.7808
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "send_bytes": 0,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.0024,
+   "window2_s": 3.0502,
+   "teardown_s": 0.1038,
+   "prestate_s": 0.0346,
+   "reset_s": 0.0347,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.0024
+   },
+   "w2_parts": {
+    "build": 3.0502
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "send_bytes": 0,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.0711,
+   "window2_s": 2.6471,
+   "teardown_s": 0.0955,
+   "prestate_s": 0.0353,
+   "reset_s": 0.0354,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.0711
+   },
+   "w2_parts": {
+    "build": 2.6471
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "send_bytes": 1591020,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "btrfs",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.0421,
+   "window2_s": 2.7083,
+   "teardown_s": 0.1037,
+   "prestate_s": 0.0402,
+   "reset_s": 0.0403,
+   "ok": true,
+   "w1_parts": {
+    "sendrecv": 0.0421
+   },
+   "w2_parts": {
+    "build": 2.7083
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "send_bytes": 1591020,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 1.7959,
+   "window2_s": 47.6334,
+   "teardown_s": 0.0292,
+   "prestate_s": 0.0,
+   "reset_s": 0.0101,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 1.7959
+   },
+   "w2_parts": {
+    "clean_build": 47.6334
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "git_dir_bytes": 3223122,
+    "size_pack": 3185664,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1a",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 1.7574,
+   "window2_s": 47.7191,
+   "teardown_s": 0.03,
+   "prestate_s": 0.0,
+   "reset_s": 0.0,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 1.7574
+   },
+   "w2_parts": {
+    "clean_build": 47.7191
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "git_dir_bytes": 3223122,
+    "size_pack": 3185664,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.1649,
+   "window2_s": 48.363,
+   "teardown_s": 0.0294,
+   "prestate_s": 1.791,
+   "reset_s": 1.791,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 0.1649
+   },
+   "w2_parts": {
+    "clean_build": 48.363
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "git_dir_bytes": 3223460,
+    "size_pack": 3185664,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1a",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.1645,
+   "window2_s": 48.6521,
+   "teardown_s": 0.0304,
+   "prestate_s": 1.5473,
+   "reset_s": 1.5473,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 0.1645
+   },
+   "w2_parts": {
+    "clean_build": 48.6521
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "git_dir_bytes": 3223460,
+    "size_pack": 3185664,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.1302,
+   "window2_s": 50.3319,
+   "teardown_s": 0.0296,
+   "prestate_s": 1.6002,
+   "reset_s": 1.6002,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 0.1302
+   },
+   "w2_parts": {
+    "clean_build": 50.3319
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "git_dir_bytes": 3223698,
+    "size_pack": 3185664,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1a",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.1521,
+   "window2_s": 48.9347,
+   "teardown_s": 0.0294,
+   "prestate_s": 1.6389,
+   "reset_s": 1.6389,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 0.1521
+   },
+   "w2_parts": {
+    "clean_build": 48.9347
+   },
+   "tree_bytes": 44098982,
+   "bytes": {
+    "git_dir_bytes": 3223698,
+    "size_pack": 3185664,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 1,
+   "window1_s": 10.129,
+   "window2_s": 17.0572,
+   "teardown_s": 0.5688,
+   "prestate_s": 0.0,
+   "reset_s": 0.0,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 10.129
+   },
+   "w2_parts": {
+    "clean_build": 17.0572
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "git_dir_bytes": 20051277,
+    "size_pack": 19312640,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1b",
+   "state": "none",
+   "rep": 2,
+   "window1_s": 10.4517,
+   "window2_s": 17.5583,
+   "teardown_s": 0.4424,
+   "prestate_s": 0.0,
+   "reset_s": 0.0,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 10.4517
+   },
+   "w2_parts": {
+    "clean_build": 17.5583
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "git_dir_bytes": 20046493,
+    "size_pack": 19308544,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 1,
+   "window1_s": 0.3083,
+   "window2_s": 17.8994,
+   "teardown_s": 0.4934,
+   "prestate_s": 10.0095,
+   "reset_s": 10.0095,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 0.3083
+   },
+   "w2_parts": {
+    "clean_build": 17.8994
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "git_dir_bytes": 20047763,
+    "size_pack": 19309568,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1b",
+   "state": "identical_parent",
+   "rep": 2,
+   "window1_s": 0.959,
+   "window2_s": 16.6098,
+   "teardown_s": 0.4479,
+   "prestate_s": 9.6332,
+   "reset_s": 9.6333,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 0.959
+   },
+   "w2_parts": {
+    "clean_build": 16.6098
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "git_dir_bytes": 20049566,
+    "size_pack": 19310592,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 1,
+   "window1_s": 0.0599,
+   "window2_s": 17.1393,
+   "teardown_s": 0.4375,
+   "prestate_s": 11.5309,
+   "reset_s": 11.5309,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 0.0599
+   },
+   "w2_parts": {
+    "clean_build": 17.1393
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "git_dir_bytes": 20053480,
+    "size_pack": 19314688,
+    "wire_bytes": null
+   }
+  },
+  {
+   "system": "git",
+   "workload": "w1b",
+   "state": "older_ancestor",
+   "rep": 2,
+   "window1_s": 0.8971,
+   "window2_s": 17.511,
+   "teardown_s": 0.4337,
+   "prestate_s": 10.1247,
+   "reset_s": 10.1247,
+   "ok": true,
+   "w1_parts": {
+    "clone_or_fetch": 0.8971
+   },
+   "w2_parts": {
+    "clean_build": 17.511
+   },
+   "tree_bytes": 675902525,
+   "bytes": {
+    "git_dir_bytes": 20048835,
+    "size_pack": 19309568,
+    "wire_bytes": null
+   }
+  }
+ ],
+ "window1_s": {
+  "btrfs|w1a|identical_parent": {
+   "reps": [
+    0.0027,
+    0.0027
+   ],
+   "median": 0.0027
+  },
+  "btrfs|w1a|none": {
+   "reps": [
+    0.1602,
+    0.1574
+   ],
+   "median": 0.1588
+  },
+  "btrfs|w1a|older_ancestor": {
+   "reps": [
+    0.0425,
+    0.0352
+   ],
+   "median": 0.0389
+  },
+  "btrfs|w1b|identical_parent": {
+   "reps": [
+    0.0031,
+    0.0024
+   ],
+   "median": 0.0027
+  },
+  "btrfs|w1b|none": {
+   "reps": [
+    8.1835,
+    4.1774
+   ],
+   "median": 6.1805
+  },
+  "btrfs|w1b|older_ancestor": {
+   "reps": [
+    0.0711,
+    0.0421
+   ],
+   "median": 0.0566
+  },
+  "git|w1a|identical_parent": {
+   "reps": [
+    0.1649,
+    0.1645
+   ],
+   "median": 0.1647
+  },
+  "git|w1a|none": {
+   "reps": [
+    1.7959,
+    1.7574
+   ],
+   "median": 1.7767
+  },
+  "git|w1a|older_ancestor": {
+   "reps": [
+    0.1302,
+    0.1521
+   ],
+   "median": 0.1411
+  },
+  "git|w1b|identical_parent": {
+   "reps": [
+    0.3083,
+    0.959
+   ],
+   "median": 0.6337
+  },
+  "git|w1b|none": {
+   "reps": [
+    10.129,
+    10.4517
+   ],
+   "median": 10.2904
+  },
+  "git|w1b|older_ancestor": {
+   "reps": [
+    0.0599,
+    0.8971
+   ],
+   "median": 0.4785
+  },
+  "layerfs_pg|w1a|identical_parent": {
+   "reps": [
+    0.0954,
+    0.0463
+   ],
+   "median": 0.0708
+  },
+  "layerfs_pg|w1a|none": {
+   "reps": [
+    2.0076,
+    1.8706
+   ],
+   "median": 1.9391
+  },
+  "layerfs_pg|w1a|older_ancestor": {
+   "reps": [
+    0.1385,
+    0.1125
+   ],
+   "median": 0.1255
+  },
+  "layerfs_pg|w1b|identical_parent": {
+   "reps": [
+    0.2303,
+    0.2388
+   ],
+   "median": 0.2346
+  },
+  "layerfs_pg|w1b|none": {
+   "reps": [
+    16.6893,
+    16.8679
+   ],
+   "median": 16.7786
+  },
+  "layerfs_pg|w1b|older_ancestor": {
+   "reps": [
+    0.3574,
+    0.375
+   ],
+   "median": 0.3662
+  },
+  "layerfs_sqlite|w1a|identical_parent": {
+   "reps": [
+    0.0848,
+    0.036
+   ],
+   "median": 0.0604
+  },
+  "layerfs_sqlite|w1a|none": {
+   "reps": [
+    0.7353,
+    0.7272
+   ],
+   "median": 0.7312
+  },
+  "layerfs_sqlite|w1a|older_ancestor": {
+   "reps": [
+    0.0517,
+    0.0565
+   ],
+   "median": 0.0541
+  },
+  "layerfs_sqlite|w1b|identical_parent": {
+   "reps": [
+    0.0561,
+    0.0362
+   ],
+   "median": 0.0461
+  },
+  "layerfs_sqlite|w1b|none": {
+   "reps": [
+    8.368,
+    8.224
+   ],
+   "median": 8.296
+  },
+  "layerfs_sqlite|w1b|older_ancestor": {
+   "reps": [
+    0.0621,
+    0.069
+   ],
+   "median": 0.0655
+  },
+  "nfs|w1a|identical_parent": {
+   "reps": [
+    0.0543,
+    0.0535
+   ],
+   "median": 0.0539
+  },
+  "nfs|w1a|none": {
+   "reps": [
+    0.2881,
+    0.2044
+   ],
+   "median": 0.2463
+  },
+  "nfs|w1a|older_ancestor": {
+   "reps": [
+    0.0603,
+    0.0622
+   ],
+   "median": 0.0612
+  },
+  "nfs|w1b|identical_parent": {
+   "reps": [
+    0.2455,
+    0.203
+   ],
+   "median": 0.2243
+  },
+  "nfs|w1b|none": {
+   "reps": [
+    6.1925,
+    5.2861
+   ],
+   "median": 5.7393
+  },
+  "nfs|w1b|older_ancestor": {
+   "reps": [
+    0.3368,
+    0.3533
+   ],
+   "median": 0.345
+  },
+  "rsync|w1a|identical_parent": {
+   "reps": [
+    0.053,
+    0.0537
+   ],
+   "median": 0.0533
+  },
+  "rsync|w1a|none": {
+   "reps": [
+    0.1794,
+    0.157
+   ],
+   "median": 0.1682
+  },
+  "rsync|w1a|older_ancestor": {
+   "reps": [
+    0.0602,
+    0.06
+   ],
+   "median": 0.0601
+  },
+  "rsync|w1b|identical_parent": {
+   "reps": [
+    0.2317,
+    0.2112
+   ],
+   "median": 0.2214
+  },
+  "rsync|w1b|none": {
+   "reps": [
+    2.9233,
+    2.6381
+   ],
+   "median": 2.7807
+  },
+  "rsync|w1b|older_ancestor": {
+   "reps": [
+    0.3153,
+    0.3473
+   ],
+   "median": 0.3313
+  }
+ },
+ "window2_s": {
+  "btrfs|w1a|identical_parent": {
+   "reps": [
+    0.2663,
+    0.2571
+   ],
+   "median": 0.2617
+  },
+  "btrfs|w1a|none": {
+   "reps": [
+    0.2489,
+    0.2558
+   ],
+   "median": 0.2524
+  },
+  "btrfs|w1a|older_ancestor": {
+   "reps": [
+    0.2598,
+    0.2613
+   ],
+   "median": 0.2605
+  },
+  "btrfs|w1b|identical_parent": {
+   "reps": [
+    2.7808,
+    3.0502
+   ],
+   "median": 2.9155
+  },
+  "btrfs|w1b|none": {
+   "reps": [
+    2.6885,
+    2.8193
+   ],
+   "median": 2.7539
+  },
+  "btrfs|w1b|older_ancestor": {
+   "reps": [
+    2.6471,
+    2.7083
+   ],
+   "median": 2.6777
+  },
+  "git|w1a|identical_parent": {
+   "reps": [
+    48.363,
+    48.6521
+   ],
+   "median": 48.5075
+  },
+  "git|w1a|none": {
+   "reps": [
+    47.6334,
+    47.7191
+   ],
+   "median": 47.6762
+  },
+  "git|w1a|older_ancestor": {
+   "reps": [
+    50.3319,
+    48.9347
+   ],
+   "median": 49.6333
+  },
+  "git|w1b|identical_parent": {
+   "reps": [
+    17.8994,
+    16.6098
+   ],
+   "median": 17.2546
+  },
+  "git|w1b|none": {
+   "reps": [
+    17.0572,
+    17.5583
+   ],
+   "median": 17.3077
+  },
+  "git|w1b|older_ancestor": {
+   "reps": [
+    17.1393,
+    17.511
+   ],
+   "median": 17.3252
+  },
+  "layerfs_pg|w1a|identical_parent": {
+   "reps": [
+    1.077,
+    0.6631
+   ],
+   "median": 0.87
+  },
+  "layerfs_pg|w1a|none": {
+   "reps": [
+    1.0339,
+    1.0206
+   ],
+   "median": 1.0272
+  },
+  "layerfs_pg|w1a|older_ancestor": {
+   "reps": [
+    0.6634,
+    0.721
+   ],
+   "median": 0.6922
+  },
+  "layerfs_pg|w1b|identical_parent": {
+   "reps": [
+    62.032,
+    60.7731
+   ],
+   "median": 61.4025
+  },
+  "layerfs_pg|w1b|none": {
+   "reps": [
+    69.7576,
+    67.0332
+   ],
+   "median": 68.3954
+  },
+  "layerfs_pg|w1b|older_ancestor": {
+   "reps": [
+    59.9765,
+    63.8927
+   ],
+   "median": 61.9346
+  },
+  "layerfs_sqlite|w1a|identical_parent": {
+   "reps": [
+    1.1515,
+    0.8137
+   ],
+   "median": 0.9826
+  },
+  "layerfs_sqlite|w1a|none": {
+   "reps": [
+    1.1082,
+    1.0938
+   ],
+   "median": 1.101
+  },
+  "layerfs_sqlite|w1a|older_ancestor": {
+   "reps": [
+    0.81,
+    0.8099
+   ],
+   "median": 0.8099
+  },
+  "layerfs_sqlite|w1b|identical_parent": {
+   "reps": [
+    57.5119,
+    59.3403
+   ],
+   "median": 58.4261
+  },
+  "layerfs_sqlite|w1b|none": {
+   "reps": [
+    66.0976,
+    59.9476
+   ],
+   "median": 63.0226
+  },
+  "layerfs_sqlite|w1b|older_ancestor": {
+   "reps": [
+    56.5659,
+    58.8505
+   ],
+   "median": 57.7082
+  },
+  "nfs|w1a|identical_parent": {
+   "reps": [
+    0.2499,
+    0.2489
+   ],
+   "median": 0.2494
+  },
+  "nfs|w1a|none": {
+   "reps": [
+    0.2514,
+    0.2493
+   ],
+   "median": 0.2504
+  },
+  "nfs|w1a|older_ancestor": {
+   "reps": [
+    0.2532,
+    0.2549
+   ],
+   "median": 0.254
+  },
+  "nfs|w1b|identical_parent": {
+   "reps": [
+    2.4042,
+    2.4334
+   ],
+   "median": 2.4188
+  },
+  "nfs|w1b|none": {
+   "reps": [
+    2.9286,
+    2.81
+   ],
+   "median": 2.8693
+  },
+  "nfs|w1b|older_ancestor": {
+   "reps": [
+    2.6563,
+    2.8014
+   ],
+   "median": 2.7288
+  },
+  "rsync|w1a|identical_parent": {
+   "reps": [
+    0.3056,
+    0.2496
+   ],
+   "median": 0.2776
+  },
+  "rsync|w1a|none": {
+   "reps": [
+    0.2581,
+    0.3339
+   ],
+   "median": 0.296
+  },
+  "rsync|w1a|older_ancestor": {
+   "reps": [
+    0.268,
+    0.2411
+   ],
+   "median": 0.2545
+  },
+  "rsync|w1b|identical_parent": {
+   "reps": [
+    2.6428,
+    2.451
+   ],
+   "median": 2.5469
+  },
+  "rsync|w1b|none": {
+   "reps": [
+    2.4645,
+    2.4497
+   ],
+   "median": 2.4571
+  },
+  "rsync|w1b|older_ancestor": {
+   "reps": [
+    2.5054,
+    2.4523
+   ],
+   "median": 2.4788
+  }
+ },
+ "bytes": {
+  "layerfs_sqlite": {
+   "w1a": {
+    "stored_bytes": 12500317.0,
+    "logical_tree_bytes": 44045734.0
+   },
+   "w1b": {
+    "stored_bytes": 143866381.0,
+    "logical_tree_bytes": 800725204.0
+   }
+  },
+  "layerfs_pg": {
+   "w1a": {
+    "stored_bytes": 22099635.0,
+    "wire_bytes": 13828447.0,
+    "logical_tree_bytes": 44045734.0
+   },
+   "w1b": {
+    "stored_bytes": 159979187.0,
+    "wire_bytes": 193758817.0,
+    "logical_tree_bytes": 800725204.0
+   }
+  },
+  "rsync": {
+   "w1a": {
+    "files": 241.0,
+    "total_file_size": 44045734.0,
+    "transferred_file_size": 44045734.0,
+    "bytes_sent": 44070833.0,
+    "bytes_received": 4446.0
+   },
+   "w1b": {
+    "files": 8753.0,
+    "total_file_size": 800753465.0,
+    "transferred_file_size": 800753465.0,
+    "bytes_sent": 801502654.0,
+    "bytes_received": 147047.0
+   }
+  },
+  "nfs": {
+   "w1a": {
+    "files": 241.0,
+    "total_file_size": 44045734.0,
+    "transferred_file_size": 44045734.0,
+    "bytes_sent": 44070833.0,
+    "bytes_received": 4450.0,
+    "wire_bytes": 22287122.0
+   },
+   "w1b": {
+    "files": 8753.0,
+    "total_file_size": 800753465.0,
+    "transferred_file_size": 800753465.0,
+    "bytes_sent": 801502654.0,
+    "bytes_received": 147245.0,
+    "wire_bytes": 10115378.0
+   }
+  },
+  "btrfs": {
+   "w1a": {
+    "send_bytes": 44157614.0
+   },
+   "w1b": {
+    "send_bytes": 674295419.0
+   }
+  },
+  "git": {
+   "w1a": {
+    "git_dir_bytes": 3223122.0,
+    "size_pack": 3185664.0
+   },
+   "w1b": {
+    "git_dir_bytes": 20048885.0,
+    "size_pack": 19310592.0
+   }
+  }
+ },
+ "payload500": [
+  {
+   "system": "layerfs_sqlite",
+   "state": "none",
+   "window1_s": 5.7871,
+   "ok": true,
+   "stored_bytes": 530760446,
+   "tree_bytes": 524296000,
+   "tar_bytes": 524554240
+  },
+  {
+   "system": "layerfs_pg",
+   "state": "none",
+   "window1_s": 13.7494,
+   "ok": true,
+   "tree_bytes": 524296000,
+   "tar_bytes": 524554240,
+   "stored_bytes": 560174771
+  },
+  {
+   "system": "rsync",
+   "state": "none",
+   "window1_s": 1.5463,
+   "ok": true,
+   "tree_bytes": 524296000,
+   "tar_bytes": 524554240
+  },
+  {
+   "system": "nfs",
+   "state": "none",
+   "window1_s": 2.3057,
+   "ok": true,
+   "tree_bytes": 524296000,
+   "tar_bytes": 524554240
+  },
+  {
+   "system": "btrfs",
+   "state": "none",
+   "window1_s": 1.118,
+   "ok": true,
+   "send_bytes": 524817202,
+   "tree_bytes": 524296000,
+   "tar_bytes": 524554240
+  },
+  {
+   "system": "git",
+   "state": "none",
+   "window1_s": 38.5969,
+   "ok": true,
+   "git_dir_bytes": 524542071,
+   "tree_bytes": 524296000,
+   "tar_bytes": 524554240
+  }
+ ],
+ "notes": "SINGLE-HOST PILOT, N=2, NOT THE 730-RUN E2 MATRIX. No cross-host LayerFS is claimed: every system runs on one host (pilot host \"aluminium\": 88 cores, 125 GiB, Debian 12, kernel 7.0.0-44). PostgreSQL 17.12 is on 127.0.0.1:5432 (user postgres, database paper); NFSv4.2 is loopback 127.0.0.1:/ (export /home/dell/lfs-work/nfs-export, mounted /mnt/nfs-pilot); btrfs is a 20 GiB image on /dev/loop23 mounted /mnt/btrfs-pilot. Every receiving system materialises the target tree at the same path, /mnt/btrfs-pilot/e2c/run/<workload> (except LayerFS, which mounts a workspace in a sandbox at /layerfs/workspaces/ws-<workload>), so warm cargo fingerprints are not invalidated by the path change alone. All timings are wall clock from Python time.monotonic_ns around the commands; N=2 reps per cell; the 6 systems x 2 workloads x 3 parent states x 2 reps = 72 cells all completed (ok=true after re-runs; the receipt keeps the last successful rep per cell).\n\nWORKLOADS. W1a is the real MultiLib-C tree (sqlite 3.47.2 + lua 5.4.7 + zlib 1.3.1, 101 source files, 241 files in the built tree, 44.1 MB built tree, clean build 49.8 s). W1b is the real Rust/Cargo tree (3 crates, 161 vendored packages, 6,183 vendor files; built tree 676 MB by du / 800 MB apparent; clean build 16.7 s). No synthetic 500 MiB tree was added to the real cells: the Rust tree transfers ~676-800 MB, i.e. above the 500 MiB payload; MultiLib-C is the real 44 MB tree. A separate 500 MiB transfer calibration is reported under payload500 (500 files x 1 MiB of distinct os.urandom content, 524 MB apparent, 524,554,240 B tar): sqlite Store import 5.79 s (physical Store 530.8 MB, 1.01x), PostgreSQL 17 import 13.75 s (database 560.2 MB, 1.07x), rsync 1.55 s, NFSv4.2 read 2.31 s, btrfs send/recv 1.12 s (524.8 MB stream), git clone --no-local 38.60 s (.git 524.5 MB). Parent states: none = empty receiver; identical_parent = receiver already holds the exact target tree including build artifacts; older_ancestor = receiver holds the tree 20 commits earlier, where the 20 commits add 20 x 64 KiB note files (1.31 MB) that are not compiled, so the build artifacts are unchanged.\n\nWINDOW 1 (materialise target state and make the runner ready). LayerFS: sqlite/PG Store; for identical_parent the Store is preloaded with the parent (main = P) and the workspace forks the newer branch and mounts; for older_ancestor the Store holds P and a sender branch T (P + 20 commits) and Window 1 is branch merge main sender --into <new> + mount; for none a fresh Store (sqlite Store / PostgreSQL database created in setup) receives project init of the full target tree + fork + mount inside Window 1. The sandbox is created before the timed cells and reused, so its creation is setup, not Window 1. rsync: rsync -a --delete of the target tree into the receiver. NFSv4.2: the target is staged on the export before the timer; Window 1 is rsync -a --delete off the NFS mount into the receiver (the shared-storage model: the sender's data is already on the export). btrfs: btrfs send of a read-only snapshot + btrfs receive, then a writable snapshot at the receiver path; identical_parent sends nothing (receiver already holds T); older_ancestor sends with -p P and the receiver has P, so it is a real delta. git: clone --no-local (none) or fetch + reset --hard origin/main (identical/older) from a bare repository; Git cold carries only source, no build artifacts.\n\nWINDOW 2 (warm build + verify). W1a: touch app/probe_config.h, make -s -j8, run app/probe and require LFS_PROBE 9f53fbd9...; W1b: touch crates/shared/src/lib.rs, CARGO_HOME empty, CARGO_INCREMENTAL=0, cargo build --offline --locked -j88, run app-alpha and app-beta and require OUT=10_10 twice. Git's Window 2 is a clean build by construction (no target/ in a cold clone). LayerFS Window 2 also commits the workspace after the build (teardown is timed separately, not in window2_s).\n\nFINDINGS. (1) LayerFS Window 1 is flat across parent states: W1a 0.060 s (sqlite) / 0.071 s (PG) identical, 0.054/0.126 s older, 0.731/1.939 s none (full import); W1b 0.046/0.235 s identical, 0.066/0.366 s older, 8.296/16.779 s none. The transfer systems pay for the parent state: rsync W1b none 2.78 s / identical 0.22 s / older 0.33 s; NFSv4.2 none 5.74 / 0.22 / 0.35 s; btrfs none 3.4-6.2 / 0.003 / 0.05 s; git none 10.29 / 0.63 / 0.48 s. (2) Byte accounting is kept separate: rsync stats bytes (sent/received/transferred), nftables counters on loopback (tcp 5432 for PostgreSQL, 2049 for NFSv4.2, including TCP overhead), btrfs send stream bytes, git .git/size-pack, and LayerFS physical Store bytes (du of the sqlite Store / pg_database_size, measured after the run on the per-cell fresh stores) plus the logical project size. PostgreSQL wire bytes for a full W1b import are ~193.8 MB. The NFSv4.2 counters (loopback tcp dport/sport 2049) count only NFS RPC traffic, and the page cache serves most of the exported data: they read ~10-12 MB for an 800 MB rsync read, far below the tree size, so the NFS wire counter is not a proxy for payload bytes under a warm cache.\n\nCAVEATS AND FAILURES. (a) LayerFS W1b Window 2 is 58-68 s (full rebuild) while the identical tree built at the host receiver path takes 2.5-2.9 s: after a LayerFS remount, cargo logs stale dependency fingerprints (\"dependency on build_script_build is newer than we are\") and rebuilds the whole tree in the sandbox; the warm target/ does not survive the remount as an incremental build. This is a product finding, not a harness choice, and it dominates LayerFS's W1b total. (b) btrfs receive creates read-only subvolumes; the harness snapshots the received subvolume to a writable one before building (~5 ms, included in Window 1). (c) The first btrfs run failed for two reasons, both fixed and re-run: the receiver directory did not exist for the first none rep, and send -p P T was a full send until T was created as a btrfs snapshot of P (the final older_ancestor cells are real deltas, ~1.3 MB). (d) sandbox remove is still flaky (known from E2s); retried until ok. (e) Page cache is warm; no drop_caches and no netem/RTT or cross-host transfer. (f) PostgreSQL database \"paper\" also holds an unrelated project \"demo\" from another node; only the e2c-* projects and e2c_none_* databases this pilot created were removed; the database and the PG container were left as found. (g) The runs are sequential and the machine is shared; differences below ~50 ms are noise. (h) The 44 MB vs 676 MB trees make W1a a metadata/transfer-latency probe and W1b the real payload probe; no scaling sweep was attempted.\n\nNOT RUN (what the full E2c still needs): two hosts and a real cross-host LayerFS claim; MultiBranch (B in {1,4}); the RTT sweep (0.5/5/15/30 ms) with netem; read-ratio (2/10/30/70% of 500 MiB); edit-size (<10 KB vs 50 files/20 MiB); the page-cache cold/warm sub-sweep; N=5 reps; the full 146-cell / 730-run matrix; and a per-rep Clean Rebuild Oracle for every system (only the probe/OUT fingerprints were verified)."
+}

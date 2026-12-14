@@ -1,0 +1,1094 @@
+{
+ "schema": "paper-h4d/1",
+ "generated_at": "2026-12-12T00:00:00Z",
+ "mode": "measured-v5",
+ "prior_estimate": {
+  "path": "tools/paper/receipts/h4b-estimate.json",
+  "schema": "paper-h4b/1",
+  "nh": 279.23,
+  "wall_days": 15.58
+ },
+ "h4b_vs_h4d": {
+  "nh": {
+   "h4b": 279.23,
+   "h4d": 198.7,
+   "delta": -80.53
+  },
+  "nh_high": {
+   "h4b": 279.23,
+   "h4d": 199.24,
+   "delta": -79.99
+  },
+  "wall_days": {
+   "h4b": 15.58,
+   "h4d": 11.41,
+   "delta": -4.17
+  },
+  "per_experiment": [
+   {
+    "experiment": "E1",
+    "method": "modelled",
+    "h4b_nh": 162.36,
+    "h4d_nh": 162.36,
+    "h4d_nh_high": 162.36,
+    "delta_nh": 0.0,
+    "share_pct": 81.7
+   },
+   {
+    "experiment": "E2",
+    "method": "modelled",
+    "h4b_nh": 6.95,
+    "h4d_nh": 6.95,
+    "h4d_nh_high": 7.49,
+    "delta_nh": 0.0,
+    "share_pct": 3.5
+   },
+   {
+    "experiment": "E3",
+    "method": "measured-campaign",
+    "h4b_nh": 2.96,
+    "h4d_nh": 1.91,
+    "h4d_nh_high": 1.91,
+    "delta_nh": -1.05,
+    "share_pct": 1.0
+   },
+   {
+    "experiment": "E4",
+    "method": "measured-campaign",
+    "h4b_nh": 0.57,
+    "h4d_nh": 0.47,
+    "h4d_nh_high": 0.47,
+    "delta_nh": -0.1,
+    "share_pct": 0.2
+   },
+   {
+    "experiment": "E5",
+    "method": "measured-campaign",
+    "h4b_nh": 70.39,
+    "h4d_nh": 25.61,
+    "h4d_nh_high": 25.61,
+    "delta_nh": -44.78,
+    "share_pct": 12.9
+   },
+   {
+    "experiment": "E6",
+    "method": "measured-campaign",
+    "h4b_nh": 36.0,
+    "h4d_nh": 1.4,
+    "h4d_nh_high": 1.4,
+    "delta_nh": -34.6,
+    "share_pct": 0.7
+   }
+  ]
+ },
+ "matrix": {
+  "path": "tools/paper/matrix.json",
+  "schema": "paper-matrix/1",
+  "cells": 343
+ },
+ "measured_campaigns": {
+  "E3": {
+   "receipt": "tools/paper/receipts/e3c2-real.json",
+   "schema": "paper-e3c2/1",
+   "wall_s": 6880.315,
+   "runs": 90,
+   "nh": 1.91,
+   "per_run_s": 76.45,
+   "source": "receipt:e3c2-real.json wall.total = 6,880.315 s over 90 runs (wall.matrix_wall 6,901.607 s includes the 0.383 s setup and bookkeeping); plan section 12 E3c2 records 114.7 min and 90/90 pass, 0 stale, oracle 100% on the real W1a/W1b workloads",
+   "matrix_runs": 90
+  },
+  "E4": {
+   "receipt": "tools/paper/receipts/e4-full.json",
+   "schema": "paper-e4full/1",
+   "wall_s": 1706.464,
+   "runs": 75,
+   "nh": 0.47,
+   "per_run_s": 22.75,
+   "source": "receipt:e4-full.json wall_s = 1,706.464 s over 75 runs (3 systems x 5 workloads x N=5, 75/75); plan section 12 E4full records 1,706 s",
+   "matrix_runs": 125
+  },
+  "E5": {
+   "receipt": "tools/paper/receipts/e5-full.json, tools/paper/receipts/e5a-full.json",
+   "schema": "paper-e5full/1 + paper-e5a/1",
+   "wall_s": 92180.22,
+   "runs": 266,
+   "nh": 25.61,
+   "per_run_s": 346.54,
+   "source": "E5 full receipt:e5-full.json: 20/20 cells (2 patterns x 2 backends x N=5), every run wall_s 3,600.0001 s, sum 72,000.003 s = 20.0 host-hours; E5a receipt:e5a-full.json: 246 runs in 5 h 36 min 20.217 s (08:22:41.288Z-13:59:01.505Z) = 20,180.217 s = 5.61 host-hours; total 92,180.220 s = 25.61 host-hours",
+   "components": [
+    {
+     "id": "E5-full",
+     "receipt": "tools/paper/receipts/e5-full.json",
+     "wall_s": 72000.003,
+     "runs": 20,
+     "nh": 20.0,
+     "note": "20 runs x 3,600.0001 s; always-mounted pause 1,770.435-1,775.462 s (SQLite) / 1,821.301-1,825.774 s (PG 17) is INSIDE the fixed 60-min window; 0 failed cells, 0 refusals"
+    },
+    {
+     "id": "E5a",
+     "receipt": "tools/paper/receipts/e5a-full.json",
+     "wall_s": 20180.217,
+     "runs": 246,
+     "nh": 5.6056,
+     "note": "A1/A2 concurrency matrix 228 runs + 18 separate-home sharding runs = 246, 4,940,363 successful ops, 0 failures; 0 lost/duplicated/Busy"
+    }
+   ],
+   "pause_in_window_s": {
+    "sqlite": [
+     1770.435,
+     1775.462
+    ],
+    "pg17": [
+     1821.301,
+     1825.774
+    ]
+   },
+   "matrix_runs": 430
+  },
+  "E6": {
+   "receipt": "tools/paper/receipts/e6-full.json",
+   "schema": "paper-e6full/1",
+   "wall_s": 5040.0,
+   "runs": 480,
+   "nh": 1.4,
+   "per_run_s": 10.5,
+   "source": "E6 full campaign wall 84 min = 5,040 s (plan section 12 E6full); receipt:e6-full.json records 480 runs = 8 points x (30 faulted + 30 controls), 30/30 verified hits per point, and has no wall field",
+   "matrix_runs": 480
+  }
+ },
+ "parameters": {
+  "e1_live_s": {
+   "value": 1200.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] A3: 5-task live-agent run ~20 min"
+  },
+  "e1_lmax_s": {
+   "value": 1080.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] A1c: lambda-max calibration 12-18 min, 18 taken as the upper bound"
+  },
+  "e1_migration_s": {
+   "value": 1080.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] migration sweep at lambda85, 18 min per run"
+  },
+  "e1_track1_drain_s": {
+   "value": 180.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] 3-min drain after the Track 1 window"
+  },
+  "e1_track1_window_s": {
+   "value": 900.0,
+   "unit": "s",
+   "kind": "document",
+   "source": "#365 protocol: 15-min Track 1 window (the 3-min drain is A1)"
+  },
+  "e1_track2_drain_s": {
+   "value": 120.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] A1: 2-min drain after Track 2"
+  },
+  "e1_track2_window_s": {
+   "value": 600.0,
+   "unit": "s",
+   "kind": "document",
+   "source": "#365 protocol: 10-min Track 2 window (the 2-min drain is A1)"
+  },
+  "e2_build_layerfs_s": {
+   "value": 18.0,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:f1-cargo-fingerprint.json (commit bdc36cc2): mount_warm_s 18.554 (18.853 in notes, 3 units), workaround (a) restored_warm_s 18.045; workaround (b) source-edit 3 units 24.624 s. H4-1 quotes the LayerFS 3-unit floor as 18-24 s vs 2.419 s on non-FUSE /tmp; 2.573 s is the host path. Range 18.0-24.0 s; this scenario uses 18.0 s",
+   "range_s": [
+    18.0,
+    24.0
+   ]
+  },
+  "e2_build_s": {
+   "value": 2.7,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] the post-transfer warm continuation, bounded by the two measured warm builds: W1a C 0.265 s and W1b Rust 2.7 s; the larger is used for every workload, so the continuation wall is an upper bound [v3: applies to the five non-LayerFS E2 systems; the 27 LayerFS+PG17 cells (135 runs) use e2_build_layerfs_s]"
+  },
+  "e2_default_rtt_ms": {
+   "value": 0.5,
+   "unit": "ms",
+   "kind": "assumption",
+   "source": "[assumption] E2 cells outside the RTT sweep run at the 0.5 ms LAN point; #365 fixes the four RTT points only for the RTT sweep"
+  },
+  "e2_setup_s": {
+   "value": {
+    "LayerFS+PG17": 7.16,
+    "Btrfs+rsync": 0.11,
+    "NFSv4.2": 0.1,
+    "Btrfs send/recv": 0.1,
+    "Git cold": 0.5,
+    "tar/TCP": 0.1
+   },
+   "unit": "s",
+   "kind": "assumption",
+   "source": "LayerFS 7.16, rsync 0.11 and NFS 0.10 are e2s measured local floors (rsync/NFS window-2 warm make + teardown; their copy is charged as transfer); Btrfs send/recv, Git cold and tar/TCP are [assumption]. A <=0.2 s warm-make double count with e2_build_s is inside the noise [kind: assumption in H4d -- this table mixes measured and assumed cells, each named in the source]"
+  },
+  "e2_verify_s": {
+   "value": 5.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] oracle/hash compare, counters and timer checks after the continuation; e2s did no oracle verification and a whole toy E3 run was 4.34 s"
+  },
+  "e2_workload_mb": {
+   "value": {
+    "bulk-500MiB": 500.0,
+    "many-small-files": 500.0,
+    "history-60": 500.0
+   },
+   "unit": "MB",
+   "kind": "assumption",
+   "source": "[assumption] A5c names the three workloads but not their sizes; E2r/E2s measured a 500 MiB tree and the read-ratio sweep is 'of 500 MiB', so each workload carries 500 MiB (many-small-files by object count, history-60 by the checked-out tree at commit 60)"
+  },
+  "e2r_transfer_s": {
+   "value": {
+    "0.5": {
+     "LayerFS+PG17": 1.15,
+     "Btrfs+rsync": 1.0,
+     "Btrfs send/recv": 1.0,
+     "NFSv4.2": 1.3,
+     "Git cold": 1.5,
+     "tar/TCP": 0.187
+    },
+    "5": {
+     "LayerFS+PG17": 6.4,
+     "Btrfs+rsync": 8.5,
+     "Btrfs send/recv": 8.5,
+     "NFSv4.2": 4.3,
+     "Git cold": 12.75,
+     "tar/TCP": 1.067
+    },
+    "15": {
+     "LayerFS+PG17": 7.5,
+     "Btrfs+rsync": 3.4,
+     "Btrfs send/recv": 3.4,
+     "NFSv4.2": 11.6,
+     "Git cold": 5.1,
+     "tar/TCP": 2.174
+    },
+    "30": {
+     "LayerFS+PG17": 22.5,
+     "Btrfs+rsync": 21.6,
+     "Btrfs send/recv": 21.6,
+     "NFSv4.2": 23.4,
+     "Git cold": 32.4,
+     "tar/TCP": 6.864
+    }
+   },
+   "unit": "s",
+   "kind": "assumption",
+   "source": "receipt:e2r-netem.json per-RTT walls for a 500 MiB tree (rsync 1.0/8.5/3.4/21.6 s, NFS 1.3/4.3/11.6/23.4 s); LayerFS = mean(rsync, NFS) [emulated: two netns cannot run two LayerFS machine workers], Btrfs send/recv = rsync [emulated], Git cold = 1.5x rsync [emulated], tar/TCP = iperf3 TCP implied wall [measured network bound]. High end of the reps where the spread was several-fold [kind: assumption in H4d -- this table mixes measured and assumed cells, each named in the source]"
+  },
+  "e3_campaign_s": {
+   "value": 6880.315,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:e3c2-real.json wall.total = 6,880.315 s over 90 runs; plan section 12 E3c2: 90/90 pass, 0 stale, oracle 100%, 114.7 min"
+  },
+  "e3_run_s": {
+   "value": 76.448,
+   "unit": "s",
+   "kind": "measured",
+   "source": "measured: 6,880.315 s / 90 runs = 76.448 s/run (receipt wall.mean 76.448); C 71.1 s/run, Rust 81.8 s/run. Supersedes v3's per-run model (E3/c 97.102 s, E3/rust 67.3 s)"
+  },
+  "e4_campaign_s": {
+   "value": 1706.464,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:e4-full.json wall_s = 1,706.464 s over 75 runs (3 systems x 5 workloads x N=5, 75/75); plan section 12 E4full: 1,706 s"
+  },
+  "e4_run_s": {
+   "value": 22.753,
+   "unit": "s",
+   "kind": "measured",
+   "source": "measured: 1,706.464 s / 75 runs = 22.753 s/run, including import, 100 commits, churn, readback, compact and reset"
+  },
+  "e5_a_s": {
+   "value": 20180.217,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:e5a-full.json: 2026-12-12T08:22:41.288Z-13:59:01.505Z = 5 h 36 min 20.217 s; 246 runs (228 matrix + 18 separate-home sharding), 0 failures"
+  },
+  "e5_b_cadence_s": {
+   "value": 120.0,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:e5b2-pilot.json patterns.always-mounted.primary.config.compact_every_s=120 (duration_s=300, 2 cycles at t=120.15 and 240.16)"
+  },
+  "e5_b_cycles": {
+   "value": 30,
+   "unit": "cycles",
+   "kind": "assumption",
+   "source": "[assumption] 30 cycles per 60-min run = window 3600 s / the measured 120 s cadence (first at t=120 s, last at t=3600 s). This is a scaling of the E5b2 pilot's 2 cycles per 300 s window, not a measured 60-min count: the pilot is 300 s. One/two-cycle variants are in sensitivity."
+  },
+  "e5_b_pause_s": {
+   "value": 61.193686,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:e5b2-pilot.json patterns.always-mounted.primary.pause_ms: 61,112.328 and 61,275.043 ms (mean 61,193.686 ms; range 61.112-61.275 s); the pause is drain 39.999 s/40.574 s + daemon-idle wait 60,198.413/60,284.211 + compact 539.160/790.484 + remount 245.572/248.958 ms. At the 120 s cadence the mount is absent 122.4/301.28 = 40.6% of the pilot window (H4-5)",
+   "range_s": [
+    61.112,
+    61.275
+   ]
+  },
+  "e5_b_run_s": {
+   "value": 3600.0,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:e5-full.json: all 20 full runs wall_s = 3,600.0001 s; the always-mounted maintenance pause is inside the window (see e5_full_pause_in_window_s). Supersedes the H4b 5,435.811 s model"
+  },
+  "e5_b_v3_run_s": {
+   "value": 5435.811,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "superseded H4b model: 3,600 s window + 30 x 61.194 s pause = 5,435.811 s; kept only for the e5-pause-outside-window sensitivity"
+  },
+  "e5_b_window_s": {
+   "value": 3600.0,
+   "unit": "s",
+   "kind": "document",
+   "source": "#365 protocol: 60-min churn run (the 2x2 arrival/backend split is A10)"
+  },
+  "e5_campaign_runs": {
+   "value": 266,
+   "unit": "runs",
+   "kind": "measured",
+   "source": "20 E5 full runs + 246 E5a runs = 266 measured runs"
+  },
+  "e5_campaign_s": {
+   "value": 92180.22,
+   "unit": "s",
+   "kind": "measured",
+   "source": "derived: 72,000.003 s E5 full + 20,180.217 s E5a = 92,180.220 s = 25.61 host-hours"
+  },
+  "e5_full_pause_in_window_s": {
+   "value": {
+    "sqlite": [
+     1770.435,
+     1775.462
+    ],
+    "pg17": [
+     1821.301,
+     1825.774
+    ]
+   },
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:e5-full.json always-mounted pause_s: 1,770.435-1,775.462 s (SQLite) and 1,821.301-1,825.774 s (PG 17) inside the fixed 3,600 s window (wall_s 3,600.0001 s). This confirms H4b's sensitivity row e5-b-pause-in-window: the pause is INSIDE the 60-min wall, so the run is 3,600 s, not the 5,435.811 s pause-outside model",
+   "range_s": [
+    1770.435,
+    1825.774
+   ]
+  },
+  "e5_full_s": {
+   "value": 72000.003,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:e5-full.json: 20/20 cells, each wall_s 3,600.0001 s, sum 72,000.003 s = 20.0 host-hours; 0 failed cells, 0 refusals"
+  },
+  "e6_campaign_runs": {
+   "value": 480,
+   "unit": "runs",
+   "kind": "measured",
+   "source": "receipt:e6-full.json: 8 points x (30 verified hits + 30 controls) = 480 runs; F4 also counts 180 commit attempts over 30 six-branch bursts"
+  },
+  "e6_campaign_s": {
+   "value": 5040.0,
+   "unit": "s",
+   "kind": "measured",
+   "source": "E6 full campaign wall 84 min = 5,040 s (plan section 12 E6full); receipt:e6-full.json records 480 runs = 8 points x (30 faulted + 30 controls) but has no wall field"
+  },
+  "e6_run_s": {
+   "value": 10.5,
+   "unit": "s",
+   "kind": "measured",
+   "source": "measured: 5,040 s / 480 runs = 10.5 s/run; v3's 150 s/run prior is 14.3x the measured wall"
+  },
+  "e6_v3_run_s": {
+   "value": 150.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "superseded v3 prior (document E6: 2.5 min/run); kept only for the e6-v3-prior-150s sensitivity"
+  },
+  "measured_basis_nodes": {
+   "value": 1.0,
+   "unit": "nodes",
+   "kind": "measured",
+   "source": "each of E3-E6 is one campaign on one host, one run at a time (receipts e3c2-real, e4-full, e5-full/e5a-full, e6-full; plan section 12); the matrix's per-experiment nodes_wall values are planning reservations and are not charged"
+  },
+  "measured_basis_retry": {
+   "value": 1.0,
+   "unit": "x",
+   "kind": "assumption",
+   "source": "[assumption] the measured campaign walls already include the dropped/inconclusive runs that were re-run (E6 dropped-*.jsonl; E5 0 failures/refusals; E3 90/90 and E4 75/75): charging the matrix's 1.1-1.3 planning retry again would double count"
+  },
+  "measured_campaign_nh": {
+   "value": {
+    "E3": 1.9112,
+    "E4": 0.474,
+    "E5": 25.6056,
+    "E6": 1.4
+   },
+   "unit": "NH",
+   "kind": "measured",
+   "source": "wall_s / 3600 at one host: E3 1.9112, E4 0.4740, E5 25.6056, E6 1.4000",
+   "range_s": [
+    0.474,
+    25.6056
+   ]
+  },
+  "nodes_wall": {
+   "value": {
+    "E1": 2.0,
+    "E2": 2.0,
+    "E3": 1.2,
+    "E4": 1.0,
+    "E5": 1.6,
+    "E6": 1.5
+   },
+   "unit": "nodes",
+   "kind": "assumption",
+   "source": "[assumption] A11 / document §3 wall column: nodes reserved while an experiment runs; fractional where a run shares a host"
+  },
+  "productive_h_per_day": {
+   "value": 10.0,
+   "unit": "h",
+   "kind": "assumption",
+   "source": "[assumption] A11: 10 productive hours per node per day, 5 days/week"
+  },
+  "retry_factor": {
+   "value": {
+    "E1/lmax": 1.1,
+    "E1/track1": 1.1,
+    "E1/track2": 1.1,
+    "E1/migration": 1.1,
+    "E1/live": 1.1,
+    "E2/core": 1.2,
+    "E2/multi": 1.2,
+    "E2/rtt": 1.2,
+    "E2/readratio": 1.2,
+    "E2/editsize": 1.2,
+    "E2/pagecache": 1.2,
+    "E3/c": 1.2,
+    "E3/rust": 1.2,
+    "E4/ablation": 1.3,
+    "E5/a1": 1.1,
+    "E5/a2": 1.1,
+    "E5/a2-shard": 1.1,
+    "E5/b": 1.1667,
+    "E6/F1": 1.2,
+    "E6/F2": 1.2,
+    "E6/F3": 1.2,
+    "E6/F4": 1.2,
+    "E6/F5": 1.2
+   },
+   "unit": "x",
+   "kind": "assumption",
+   "source": "[assumption] A11: the document's 1.1-1.3 retry/fixture factor, already folded into each NH row; recovered per row so the document's own parameters reproduce its totals"
+  }
+ },
+ "totals": {
+  "cells": 343,
+  "runs": 2131,
+  "matrix_runs": 2131,
+  "measured_runs": 911,
+  "modelled_runs": 1006,
+  "measured_nh": 29.39,
+  "measured_share_pct": 14.8,
+  "nh": 198.7,
+  "nh_low": 198.7,
+  "nh_high": 199.24,
+  "nh_basis": "nh/nh_low = measured E3-E6 campaign walls (one host, retry 1.0) + the E1 v3 model + E2 at the 18 s LayerFS warm-build floor; nh_high = E2 at 24 s (F1 workaround (b) 24.624 s). E3-E6 do not move with the E2 range",
+  "wall_days": 11.41,
+  "wall_days_low": 11.41,
+  "wall_days_high": 11.43,
+  "wall_days_basis": "E3-E6: measured campaign NH / (1 node x 10 productive h/day); E1/E2: modelled NH / (nodes_wall x 10 h/day), nodes_wall 2.0",
+  "delta_nh_vs_h4b": -80.53,
+  "delta_nh_vs_h4b_high": -79.99,
+  "delta_wall_days_vs_h4b": -4.17,
+  "delta_wall_days_vs_h4b_high": -4.15
+ },
+ "experiments": {
+  "E1": {
+   "cells": 60,
+   "runs": 276,
+   "nh": 162.36,
+   "wall_days": 8.12,
+   "nodes": 2.0,
+   "groups": {
+    "E1/lmax": {
+     "cells": 2,
+     "runs": 6,
+     "nh": 3.96,
+     "wall_s": 1080.0,
+     "wall_s_min": 1080.0,
+     "wall_s_max": 1080.0
+    },
+    "E1/track1": {
+     "cells": 20,
+     "runs": 100,
+     "nh": 66.0,
+     "wall_s": 1080.0,
+     "wall_s_min": 1080.0,
+     "wall_s_max": 1080.0
+    },
+    "E1/track2": {
+     "cells": 20,
+     "runs": 100,
+     "nh": 44.0,
+     "wall_s": 720.0,
+     "wall_s_min": 720.0,
+     "wall_s_max": 720.0
+    },
+    "E1/migration": {
+     "cells": 8,
+     "runs": 40,
+     "nh": 26.4,
+     "wall_s": 1080.0,
+     "wall_s_min": 1080.0,
+     "wall_s_max": 1080.0
+    },
+    "E1/live": {
+     "cells": 10,
+     "runs": 30,
+     "nh": 22.0,
+     "wall_s": 1200.0,
+     "wall_s_min": 1200.0,
+     "wall_s_max": 1200.0
+    }
+   },
+   "method": "modelled",
+   "nh_high": 162.36,
+   "nh_h4b": 162.36,
+   "delta_nh_vs_h4b": 0.0,
+   "delta_nh_high_vs_h4b": 0.0,
+   "share_pct": 81.7,
+   "share_high_pct": 81.5
+  },
+  "E2": {
+   "cells": 146,
+   "runs": 730,
+   "nh": 6.95,
+   "wall_days": 0.35,
+   "nodes": 2.0,
+   "groups": {
+    "E2/core": {
+     "cells": 54,
+     "runs": 270,
+     "nh": 2.27,
+     "wall_s": 12.6,
+     "wall_s_min": 8.0,
+     "wall_s_max": 31.3
+    },
+    "E2/multi": {
+     "cells": 24,
+     "runs": 120,
+     "nh": 1.16,
+     "wall_s": 14.5,
+     "wall_s_min": 8.8,
+     "wall_s_max": 31.3
+    },
+    "E2/rtt": {
+     "cells": 24,
+     "runs": 120,
+     "nh": 1.62,
+     "wall_s": 20.3,
+     "wall_s_min": 8.0,
+     "wall_s_max": 52.7
+    },
+    "E2/readratio": {
+     "cells": 20,
+     "runs": 100,
+     "nh": 0.88,
+     "wall_s": 13.2,
+     "wall_s_min": 8.0,
+     "wall_s_max": 31.3
+    },
+    "E2/editsize": {
+     "cells": 12,
+     "runs": 60,
+     "nh": 0.5,
+     "wall_s": 12.6,
+     "wall_s_min": 8.0,
+     "wall_s_max": 31.3
+    },
+    "E2/pagecache": {
+     "cells": 12,
+     "runs": 60,
+     "nh": 0.5,
+     "wall_s": 12.6,
+     "wall_s_min": 8.0,
+     "wall_s_max": 31.3
+    }
+   },
+   "method": "modelled",
+   "nh_high": 7.49,
+   "nh_h4b": 6.95,
+   "delta_nh_vs_h4b": 0.0,
+   "delta_nh_high_vs_h4b": 0.54,
+   "share_pct": 3.5,
+   "share_high_pct": 3.8
+  },
+  "E3": {
+   "cells": 18,
+   "runs": 90,
+   "nh": 1.91,
+   "wall_days": 0.19,
+   "nodes": 1.0,
+   "nh_high": 1.91,
+   "method": "measured-campaign",
+   "measured": {
+    "receipt": "tools/paper/receipts/e3c2-real.json",
+    "schema": "paper-e3c2/1",
+    "wall_s": 6880.315,
+    "runs": 90,
+    "nh": 1.91,
+    "per_run_s": 76.45,
+    "source": "receipt:e3c2-real.json wall.total = 6,880.315 s over 90 runs (wall.matrix_wall 6,901.607 s includes the 0.383 s setup and bookkeeping); plan section 12 E3c2 records 114.7 min and 90/90 pass, 0 stale, oracle 100% on the real W1a/W1b workloads"
+   },
+   "wall_basis": "measured campaign: 6,880.315 s / 3,600 = 1.91 NH on one host, retry 1.0; the matrix's planning nodes/retry are not charged",
+   "nh_h4b": 2.96,
+   "delta_nh_vs_h4b": -1.05,
+   "delta_nh_high_vs_h4b": -1.05,
+   "share_pct": 1.0,
+   "share_high_pct": 1.0
+  },
+  "E4": {
+   "cells": 25,
+   "runs": 125,
+   "nh": 0.47,
+   "wall_days": 0.05,
+   "nodes": 1.0,
+   "nh_high": 0.47,
+   "method": "measured-campaign",
+   "measured": {
+    "receipt": "tools/paper/receipts/e4-full.json",
+    "schema": "paper-e4full/1",
+    "wall_s": 1706.464,
+    "runs": 75,
+    "nh": 0.47,
+    "per_run_s": 22.75,
+    "source": "receipt:e4-full.json wall_s = 1,706.464 s over 75 runs (3 systems x 5 workloads x N=5, 75/75); plan section 12 E4full records 1,706 s"
+   },
+   "wall_basis": "measured campaign: 1,706.464 s / 3,600 = 0.47 NH on one host, retry 1.0; the matrix's planning nodes/retry are not charged",
+   "nh_h4b": 0.57,
+   "delta_nh_vs_h4b": -0.1,
+   "delta_nh_high_vs_h4b": -0.1,
+   "share_pct": 0.2,
+   "share_high_pct": 0.2
+  },
+  "E5": {
+   "cells": 86,
+   "runs": 430,
+   "nh": 25.61,
+   "wall_days": 2.56,
+   "nodes": 1.0,
+   "nh_high": 25.61,
+   "method": "measured-campaign",
+   "measured": {
+    "receipt": "tools/paper/receipts/e5-full.json, tools/paper/receipts/e5a-full.json",
+    "schema": "paper-e5full/1 + paper-e5a/1",
+    "wall_s": 92180.22,
+    "runs": 266,
+    "nh": 25.61,
+    "per_run_s": 346.54,
+    "source": "E5 full receipt:e5-full.json: 20/20 cells (2 patterns x 2 backends x N=5), every run wall_s 3,600.0001 s, sum 72,000.003 s = 20.0 host-hours; E5a receipt:e5a-full.json: 246 runs in 5 h 36 min 20.217 s (08:22:41.288Z-13:59:01.505Z) = 20,180.217 s = 5.61 host-hours; total 92,180.220 s = 25.61 host-hours",
+    "components": [
+     {
+      "id": "E5-full",
+      "receipt": "tools/paper/receipts/e5-full.json",
+      "wall_s": 72000.003,
+      "runs": 20,
+      "nh": 20.0,
+      "note": "20 runs x 3,600.0001 s; always-mounted pause 1,770.435-1,775.462 s (SQLite) / 1,821.301-1,825.774 s (PG 17) is INSIDE the fixed 60-min window; 0 failed cells, 0 refusals"
+     },
+     {
+      "id": "E5a",
+      "receipt": "tools/paper/receipts/e5a-full.json",
+      "wall_s": 20180.217,
+      "runs": 246,
+      "nh": 5.6056,
+      "note": "A1/A2 concurrency matrix 228 runs + 18 separate-home sharding runs = 246, 4,940,363 successful ops, 0 failures; 0 lost/duplicated/Busy"
+     }
+    ],
+    "pause_in_window_s": {
+     "sqlite": [
+      1770.435,
+      1775.462
+     ],
+     "pg17": [
+      1821.301,
+      1825.774
+     ]
+    }
+   },
+   "wall_basis": "measured campaign: 92,180.220 s / 3,600 = 25.61 NH on one host, retry 1.0; the matrix's planning nodes/retry are not charged",
+   "nh_h4b": 70.39,
+   "delta_nh_vs_h4b": -44.78,
+   "delta_nh_high_vs_h4b": -44.78,
+   "share_pct": 12.9,
+   "share_high_pct": 12.9
+  },
+  "E6": {
+   "cells": 8,
+   "runs": 480,
+   "nh": 1.4,
+   "wall_days": 0.14,
+   "nodes": 1.0,
+   "nh_high": 1.4,
+   "method": "measured-campaign",
+   "measured": {
+    "receipt": "tools/paper/receipts/e6-full.json",
+    "schema": "paper-e6full/1",
+    "wall_s": 5040.0,
+    "runs": 480,
+    "nh": 1.4,
+    "per_run_s": 10.5,
+    "source": "E6 full campaign wall 84 min = 5,040 s (plan section 12 E6full); receipt:e6-full.json records 480 runs = 8 points x (30 faulted + 30 controls), 30/30 verified hits per point, and has no wall field"
+   },
+   "wall_basis": "measured campaign: 5,040 s / 3,600 = 1.40 NH on one host, retry 1.0; the matrix's planning nodes/retry are not charged",
+   "nh_h4b": 36.0,
+   "delta_nh_vs_h4b": -34.6,
+   "delta_nh_high_vs_h4b": -34.6,
+   "share_pct": 0.7,
+   "share_high_pct": 0.7
+  }
+ },
+ "deltas": {
+  "E1": "162.36 -> 162.36 NH (+0.00): unchanged; E1 was not run at full scale and keeps the v3 model -- protocol windows 91.67 NH [document] + non-window walls 70.69 NH [assumption: drains 18.33, migration 26.40, live 22.00, lambda-max 3.96]. E1 is now 81.7% of the total.",
+  "E2": "6.95 -> 6.95 NH (+0.00) at the 18 s floor; 7.49 at 24 s (3.50% of the low total). Unchanged: E2 was not run at full scale and keeps the v3 model (27 LayerFS+PG17 cells at 18-24 s, five baselines at 2.7 s). The 65-unit workaround (+3.73 NH) and 30 s verification (+12.16 NH) remain sensitivity rows.",
+  "E3": "2.96 -> 1.91 NH (-1.05): replaced by the measured E3c2 real-workload campaign -- 90/90 pass, 0 stale, oracle 100%, 6,880.315 s (114.67 min) over 90 runs on one host = 1.91 NH. The measured mean is 76.448 s/run (C 71.1, Rust 81.8); v3's 97.102 s E3/c and 67.3 s E3/rust component models are superseded.",
+  "E4": "0.57 -> 0.47 NH (-0.10): replaced by the measured E4 full campaign -- 75/75 runs (3 systems x 5 workloads x N=5) in 1,706.464 s on one host = 0.47 NH (22.753 s/run). v3's 18 ms-commit component model is superseded; the matrix's 125 runs planned five systems and the campaign ran three.",
+  "E5": "70.39 -> 25.61 NH (-44.78): replaced by the measured E5 campaign -- 20 full runs x 3,600.0001 s = 20.0 host-hours plus E5a's 246 runs in 5 h 36 min 20 s = 5.61 host-hours; 92,180.220 s = 25.61 NH on one host. The always-mounted pause (1,770-1,775 s SQLite / 1,821-1,826 s PG 17) is INSIDE the fixed 60-min window: H4b's 5,435.811 s/run pause-outside model and its 70.39 NH are superseded, and H4b's own e5-b-pause-in-window sensitivity row is the realized value.",
+  "E6": "36.00 -> 1.40 NH (-34.60): replaced by the measured E6 full campaign -- 480 runs (8 points x 30 faulted + 30 controls) in 84 min = 10.5 s/run = 1.40 NH on one host. v3's 150 s/run prior is 14.3x the measured per-run wall; E6 falls from 12.9% to 0.7% of the total.",
+  "total": "279.23 -> 198.70 NH (-80.53) at the 18 s E2 floor; 199.24 NH (-79.99) at 24 s. Wall days 15.58 -> 11.41 (18 s) / 11.43 (24 s). Shares: E1 81.7%, E5 12.9%, E2 3.5%, E3 1.0%, E6 0.7%, E4 0.2%. E1 is now about four NH in five and is the dominant remaining assumption."
+ },
+ "remaining_assumptions": [
+  {
+   "id": "e1-non-window-walls",
+   "nh": 70.69,
+   "share_pct": 35.6,
+   "kind": "assumption",
+   "components": {
+    "drains": 18.33,
+    "migration": 26.4,
+    "live": 22.0,
+    "lambda_max": 3.96
+   },
+   "impact": "e1-drains-0 -18.33 NH; e1-migration-12min -8.80 NH; e1-live-10min -11.00 NH; e1-lmax-12min -1.32 NH",
+   "source": "A1 3/2-min drains, migration sweep 18 min, live 5-task run 20 min and lambda-max 18 min are [assumption]; the 15/10-min windows are protocol (#365). E1 was not run at full scale."
+  },
+  {
+   "id": "e1-protocol-windows",
+   "nh": 91.67,
+   "share_pct": 46.1,
+   "kind": "document",
+   "impact": "e1-windows-10-6min -33.00 NH (a protocol change)",
+   "source": "#365 protocol: 15-min Track 1 + 10-min Track 2 per run; measured components (lambda-max, migration, live) sit outside the windows"
+  },
+  {
+   "id": "e2-modelled-not-run",
+   "nh": 6.95,
+   "share_pct": 3.5,
+   "kind": "assumption",
+   "impact": "6.95-7.49 NH range at 18-24 s; +3.73 NH at the 65-unit remount rebuild; +12.16 NH if verification is 30 s",
+   "source": "E2 has not been run at full scale. The LayerFS+PG17 warm build 18-24 s is measured (F1); the setup/transfer/verify terms and nodes=2 x retry=1.2 are the v2/v3 model."
+  },
+  {
+   "id": "measured-campaign-coverage",
+   "nh": 29.39,
+   "share_pct": 14.8,
+   "kind": "assumption",
+   "impact": "measured-campaigns-plus-20pct +5.88 NH; measured-planning-overlay +21.31 NH (double counts retries)",
+   "source": "The four measured campaigns charge their recorded wall as-is on one host with retry 1.0. They executed 911 runs; the matrix's E3-E6 rows plan 1,125 (E4 ran 3 of 5 systems, E5 ran 246 of 430 planned runs). Unrun cells are assumed to cost no more than the measured wall."
+  },
+  {
+   "id": "e6-campaign-validity",
+   "nh": 1.4,
+   "share_pct": 0.7,
+   "kind": "measured",
+   "impact": "cost is measured (1.40 NH), not assumed; the caveats are validity, not cost: F5 is a 128 MiB file-backed loop device and F4 is a PostgreSQL process crash, not a power loss",
+   "source": "receipt:e6-full.json; plan section 12 E6full. 30/30 verified fault injections per point, 0 mixed/duplicates/corruption."
+  }
+ ],
+ "sensitivity": [
+  {
+   "id": "e1-drains-0",
+   "what_if": "if both E1 drains were 0 s (the 3/2-min drains are assumptions; the 15/10-min windows are protocol)",
+   "nh": 180.37,
+   "delta_nh": -18.33,
+   "wall_days": 10.49,
+   "delta_wall_days": -0.92
+  },
+  {
+   "id": "e1-migration-12min",
+   "what_if": "if the E1 migration sweep were 12 min, not 18",
+   "nh": 189.9,
+   "delta_nh": -8.8,
+   "wall_days": 10.97,
+   "delta_wall_days": -0.44
+  },
+  {
+   "id": "e1-live-10min",
+   "what_if": "if the E1 5-task live run were 10 min, not 20",
+   "nh": 187.7,
+   "delta_nh": -11.0,
+   "wall_days": 10.86,
+   "delta_wall_days": -0.55
+  },
+  {
+   "id": "e1-lmax-12min",
+   "what_if": "if the E1 lambda-max calibration were 12 min, not 18",
+   "nh": 197.38,
+   "delta_nh": -1.32,
+   "wall_days": 11.34,
+   "delta_wall_days": -0.07
+  },
+  {
+   "id": "e1-windows-10-6min",
+   "what_if": "if the protocol windows were 10/6 min instead of 15/10 (a protocol change, not an assumption; it would remove 33.00 NH)",
+   "nh": 165.7,
+   "delta_nh": -33.0,
+   "wall_days": 9.76,
+   "delta_wall_days": -1.65
+  },
+  {
+   "id": "e2-layerfs-build-24",
+   "what_if": "if the E2 LayerFS warm build were 24 s (upper bound of the F1 18-24 s floor)",
+   "nh": 199.24,
+   "delta_nh": 0.54,
+   "wall_days": 11.43,
+   "delta_wall_days": 0.02
+  },
+  {
+   "id": "e2-layerfs-build-65unit",
+   "what_if": "if the mtime workaround were absent and every E2 LayerFS run paid the 65-unit remount rebuild (59.463 s; F1)",
+   "nh": 202.43,
+   "delta_nh": 3.73,
+   "wall_days": 11.59,
+   "delta_wall_days": 0.18
+  },
+  {
+   "id": "e2-verify-30s",
+   "what_if": "if E2 verification took 30 s instead of 5 s",
+   "nh": 210.86,
+   "delta_nh": 12.16,
+   "wall_days": 12.02,
+   "delta_wall_days": 0.61
+  },
+  {
+   "id": "e2-transfer-x5",
+   "what_if": "if every E2 cross-host transfer were 5x the E2r wall",
+   "nh": 203.15,
+   "delta_nh": 4.45,
+   "wall_days": 11.63,
+   "delta_wall_days": 0.22
+  },
+  {
+   "id": "e5-pause-outside-window",
+   "what_if": "if the E5 full runs had run 5,435.811 s (H4b's pause-outside model) instead of the measured 3,600 s; E5 would be E5a + 20 x 5,435.811 s",
+   "nh": 208.89,
+   "delta_nh": 10.19,
+   "wall_days": 12.43,
+   "delta_wall_days": 1.02
+  },
+  {
+   "id": "e5-h4b-pause-model",
+   "what_if": "if E5 kept the H4b model (70.39 NH: 30 maintenance cycles per 60-min run at nodes 1.6 x retry 1.1667)",
+   "nh": 243.48,
+   "delta_nh": 44.78,
+   "wall_days": 15.89,
+   "delta_wall_days": 4.48
+  },
+  {
+   "id": "e6-v3-prior-150s",
+   "what_if": "if E6 kept v3's 150 s/run prior and its planning overlay (36.00 NH)",
+   "nh": 233.3,
+   "delta_nh": 34.6,
+   "wall_days": 14.87,
+   "delta_wall_days": 3.46
+  },
+  {
+   "id": "e3-h4b-model",
+   "what_if": "if E3 kept the H4b per-run model (2.96 NH)",
+   "nh": 199.75,
+   "delta_nh": 1.05,
+   "wall_days": 11.52,
+   "delta_wall_days": 0.11
+  },
+  {
+   "id": "e4-h4b-model",
+   "what_if": "if E4 kept the H4b component model (0.57 NH)",
+   "nh": 198.8,
+   "delta_nh": 0.1,
+   "wall_days": 11.42,
+   "delta_wall_days": 0.01
+  },
+  {
+   "id": "measured-campaigns-plus-20pct",
+   "what_if": "if every measured campaign wall were 20% larger (re-runs, fixture setup and evidence loss outside the recorded windows)",
+   "nh": 204.58,
+   "delta_nh": 5.88,
+   "wall_days": 12.0,
+   "delta_wall_days": 0.59
+  },
+  {
+   "id": "measured-campaigns-minus-10pct",
+   "what_if": "if every measured campaign wall were 10% smaller (the recorded wall overlaps setup/teardown for other measurements)",
+   "nh": 195.77,
+   "delta_nh": -2.93,
+   "wall_days": 11.12,
+   "delta_wall_days": -0.29
+  },
+  {
+   "id": "measured-planning-overlay",
+   "what_if": "if the H1 planning overlay were charged on the measured campaigns (E6 nodes 1.5 x retry 1.2, E5 nodes 1.6 x retry 1.1-1.1667, E3 1.2 x 1.2, E4 1.0 x 1.3); this double counts the campaign's own retries",
+   "nh": 220.01,
+   "delta_nh": 21.31,
+   "wall_days": 13.54,
+   "delta_wall_days": 2.13
+  }
+ ],
+ "checks": {
+  "document_cells": 343,
+  "matrix_cells": 343,
+  "cells_match": true,
+  "document_runs": 2131,
+  "matrix_runs": 2131,
+  "runs_match": true,
+  "matrix_mapped_runs": {
+   "E3": 90,
+   "E4": 125,
+   "E5": 430,
+   "E6": 480
+  },
+  "measured_runs": 911,
+  "modelled_runs": 1006,
+  "measured_plus_modelled_runs": 1917,
+  "measured_nh": 29.39,
+  "measured_share_pct": 14.8,
+  "e5_campaign_components_s": 92180.22,
+  "e5_campaign_s": 92180.22,
+  "e5_campaign_matches": true,
+  "e5_campaign_nh": 25.6056,
+  "e3_campaign_nh": 1.9112,
+  "e4_campaign_nh": 0.474,
+  "e6_campaign_nh": 1.4,
+  "e1_components_nh": {
+   "total": 162.36,
+   "protocol_windows": 91.67,
+   "drains": 18.33,
+   "migration": 26.4,
+   "live": 22.0,
+   "lambda_max": 3.96,
+   "non_window": 70.69
+  },
+  "per_experiment": {
+   "E1": {
+    "cells": [
+     60,
+     60
+    ],
+    "runs": [
+     276,
+     276
+    ],
+    "nh_h4b": 162.36,
+    "nh_v5": 162.36,
+    "nh_v5_high": 162.36,
+    "method": "modelled"
+   },
+   "E2": {
+    "cells": [
+     146,
+     146
+    ],
+    "runs": [
+     730,
+     730
+    ],
+    "nh_h4b": 6.95,
+    "nh_v5": 6.95,
+    "nh_v5_high": 7.49,
+    "method": "modelled"
+   },
+   "E3": {
+    "cells": [
+     18,
+     18
+    ],
+    "runs": [
+     90,
+     90
+    ],
+    "nh_h4b": 2.96,
+    "nh_v5": 1.91,
+    "nh_v5_high": 1.91,
+    "method": "measured-campaign"
+   },
+   "E4": {
+    "cells": [
+     25,
+     25
+    ],
+    "runs": [
+     125,
+     125
+    ],
+    "nh_h4b": 0.57,
+    "nh_v5": 0.47,
+    "nh_v5_high": 0.47,
+    "method": "measured-campaign"
+   },
+   "E5": {
+    "cells": [
+     86,
+     86
+    ],
+    "runs": [
+     430,
+     430
+    ],
+    "nh_h4b": 70.39,
+    "nh_v5": 25.61,
+    "nh_v5_high": 25.61,
+    "method": "measured-campaign"
+   },
+   "E6": {
+    "cells": [
+     8,
+     8
+    ],
+    "runs": [
+     480,
+     480
+    ],
+    "nh_h4b": 36.0,
+    "nh_v5": 1.4,
+    "nh_v5_high": 1.4,
+    "method": "measured-campaign"
+   }
+  },
+  "shares_sum_pct": 100.0,
+  "h4b_nh": 279.23,
+  "h4b_wall_days": 15.58,
+  "v5_nh": 198.7,
+  "v5_nh_high": 199.24,
+  "v5_wall_days": 11.41,
+  "v5_wall_days_high": 11.43,
+  "nh_low_le_high": true,
+  "measured_nodes": 1.0,
+  "measured_retry": 1.0
+ },
+ "notes": "H4d = estimate v5: v3 (H4b) unchanged for E1 (162.36 NH) and E2 (6.95-7.49 NH), with the four campaigns that actually ran at full scale charged at their measured walls. (1) E3: 90/90 E3c2 real-workload runs, 0 stale, oracle 100%, wall.total 6,880.315 s (114.67 min) over 90 runs = 1.91 NH on one host (mean 76.448 s/run; C 71.1, Rust 81.8). (2) E4: 75/75 runs (3 systems x 5 workloads x N=5), wall_s 1,706.464 = 0.47 NH (22.753 s/run). (3) E5: 20 full runs x 3,600.0001 s = 20.0 host-hours plus E5a 246 runs in 5 h 36 min 20 s = 5.61 host-hours; 92,180.220 s = 25.61 NH. The always-mounted pause 1,770-1,775 s (SQLite) / 1,821-1,826 s (PG 17) is INSIDE the fixed 60-min window, so H4b's 5,435.811 s/run pause-outside model (70.39 NH) is superseded and its e5-b-pause-in-window sensitivity row is the realized value. (4) E6: 480 runs in 84 min = 10.5 s/run = 1.40 NH; v3's 150 s/run prior is 14.3x the measured wall and 12.9% -> 0.7% of the total. (5) BASIS: H1's nh = reps*wall/3600*nodes*retry was a planning model. The four measured campaigns are whole-campaign walls on one host, one run at a time, and already include the re-run attempts; v5 charges nodes=1 and retry=1.0 and keeps the planning overlay as measured-planning-overlay (+21.31 NH), so the methodological difference is explicit. The prior models are sensitivity rows (e5-h4b-pause-model +44.78, e6-v3-prior-150s +34.60, e3-h4b-model +1.05, e4-h4b-model +0.10). (6) TOTALS: 279.23 -> 198.70 NH (-80.53) at the 18 s E2 floor; 199.24 NH (-79.99) at 24 s; wall days 15.58 -> 11.41 (18 s) / 11.43 (24 s). E1 is 81.7% of the total (162.36 NH), E5 12.9% (25.61), E2 3.5% (6.95), E3 1.0%, E6 0.7%, E4 0.2%. (7) REMAINING ASSUMPTIONS: the top item is E1's non-window walls, 70.69 NH (35.6% of the total: drains 18.33, migration 26.40, live 22.00, lambda-max 3.96); E1's protocol windows are 91.67 NH (46.1%) and are document-defined, not assumed (H4b's note quoted 110.00 NH; the per-cell model gives 91.67 -- Track 2 is 10 min, not 15 -- and the E1 total 162.36 is unchanged). Then E2's unrun model (6.95-7.49 NH, 3.5%), the measured-campaign coverage (911 runs vs the matrix's 1,125 E3-E6 rows), and the E6 validity caveats (F5 loop device, F4 process crash, not power loss; its cost is measured and only 0.7%). Only 29.39 NH (14.8%) of the total is now measured campaign wall. Kinds: measured, document and assumption. Output is byte-identical for a fixed --generated-at (or SOURCE_DATE_EPOCH)."
+}

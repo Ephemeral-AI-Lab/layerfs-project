@@ -1,0 +1,26 @@
+{
+ "schema": "paper-build/1",
+ "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+ "dirty": false,
+ "binaries": {
+  "layerfs": {
+   "sha256": "f1a8b66b1491311c65307d683eb3e4db4c515b6f7b96e53257fe87bd7b63ef6a",
+   "path": "/home/dell/lfs-work/.layerfs/runtime/2.0.0-f1a8b66b1491/bin/layerfs",
+   "size_bytes": 39459680
+  },
+  "layerfs-daemon": {
+   "sha256": "9a74aaf76d582a7edbfa7d104f5f495980b98031f85e2eca831ad523de7f3e3b",
+   "path": "/home/dell/lfs-work/.layerfs/runtime/2.0.0-f1a8b66b1491/bin/layerfs-daemon",
+   "size_bytes": 21465816
+  },
+  "layerfs-sandbox-helper": {
+   "sha256": "d4cfc6a22ca299b5fd5689804a91f85c9209acd2c9f79719ad8fd68912aa43cd",
+   "path": "/home/dell/lfs-work/.layerfs/runtime/2.0.0-f1a8b66b1491/bundle/linux-x86_64/layerfs-sandbox-helper",
+   "size_bytes": 881896
+  }
+ },
+ "rustc": "1.85.1",
+ "gcc": "12.2.0",
+ "build_flags": ["--release", "--locked"],
+ "created_at": "2026-12-10T17:18:21Z"
+}

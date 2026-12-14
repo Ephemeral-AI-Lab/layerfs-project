@@ -1,0 +1,176 @@
+{
+ "schema": "paper-e2r/1",
+ "commit": "bdc36cc2",
+ "tree_bytes": 524288000,
+ "points": [
+  {
+   "rtt_ms": 0.5,
+   "ping_ms": 0.554,
+   "tcp": {
+    "iperf_mbps": [
+     22407.2,
+     22835.2,
+     22346.2
+    ],
+    "iperf_MBps": [
+     2800.9,
+     2854.4,
+     2793.3
+    ],
+    "median_MBps": 2800.9,
+    "implied_wall_s": 0.187
+   },
+   "rsync": {
+    "wall_s": [
+     0.774,
+     0.826,
+     1.045
+    ],
+    "mbps": [
+     677.0,
+     634.8,
+     501.6
+    ]
+   },
+   "nfs": {
+    "wall_s": [
+     1.365,
+     1.376,
+     1.328
+    ],
+    "mbps": [
+     384.0,
+     381.0,
+     394.8
+    ]
+   }
+  },
+  {
+   "rtt_ms": 5,
+   "ping_ms": 5.131,
+   "tcp": {
+    "iperf_mbps": [
+     3630.2,
+     3932.6,
+     5245.2
+    ],
+    "iperf_MBps": [
+     453.8,
+     491.6,
+     655.7
+    ],
+    "median_MBps": 491.6,
+    "implied_wall_s": 1.067
+   },
+   "rsync": {
+    "wall_s": [
+     8.539,
+     4.485,
+     1.258
+    ],
+    "mbps": [
+     61.4,
+     116.9,
+     416.8
+    ]
+   },
+   "nfs": {
+    "wall_s": [
+     4.298,
+     4.348,
+     4.39
+    ],
+    "mbps": [
+     122.0,
+     120.6,
+     119.4
+    ]
+   }
+  },
+  {
+   "rtt_ms": 15,
+   "ping_ms": 15.125,
+   "tcp": {
+    "iperf_mbps": [
+     1929.1,
+     1923.8,
+     1937.0
+    ],
+    "iperf_MBps": [
+     241.1,
+     240.5,
+     242.1
+    ],
+    "median_MBps": 241.1,
+    "implied_wall_s": 2.174
+   },
+   "rsync": {
+    "wall_s": [
+     3.397,
+     4.371,
+     3.412
+    ],
+    "mbps": [
+     154.3,
+     119.9,
+     153.7
+    ]
+   },
+   "nfs": {
+    "wall_s": [
+     11.66,
+     11.446,
+     11.552
+    ],
+    "mbps": [
+     45.0,
+     45.8,
+     45.4
+    ]
+   }
+  },
+  {
+   "rtt_ms": 30,
+   "ping_ms": 30.145,
+   "tcp": {
+    "iperf_mbps": [
+     726.4,
+     611.1,
+     338.4
+    ],
+    "iperf_MBps": [
+     90.8,
+     76.4,
+     42.3
+    ],
+    "median_MBps": 76.4,
+    "implied_wall_s": 6.864
+   },
+   "rsync": {
+    "wall_s": [
+     21.584,
+     10.557,
+     6.586
+    ],
+    "mbps": [
+     24.3,
+     49.7,
+     79.6
+    ]
+   },
+   "nfs": {
+    "wall_s": [
+     23.429,
+     22.819,
+     23.282
+    ],
+    "mbps": [
+     22.4,
+     23.0,
+     22.5
+    ]
+   }
+  }
+ ],
+ "notes": "Two network namespaces e2r-a (10.99.0.1/24) and e2r-b (10.99.0.2/24) joined by a veth pair; tc netem delay applied at both ends (250/2500/7500/15000 us, limit 100000), ping-verified RTT 0.554/5.131/15.125/30.145 ms. Page cache was not dropped between reps (host has 128 GiB RAM): the rsync source and NFS export are warm in the sender's cache, and copies land in the receiver's page cache (no fsync), so the walls are warm-cache transfer times. tree_bytes = 524288000 = 100 files x 5 MiB of /dev/urandom; MB/s uses 10^6 bytes/s. rsync: rsync daemon in e2r-a on tcp/8730 (module payload = the 524288000-byte tree), client in e2r-b runs `rsync -a --delete --no-whole-file` pulling to a local dir; the destination is deleted before each timed rep, so each rep moves the full 500 MiB. NFS: NFSv4.2 served from the HOST (init) netns, not from e2r-a. nfsd started inside e2r-a (its own nfsd filesystem mount in a private mount namespace) accepts RPC and answers NULL, but a real mount never completes EXCHANGE_ID, and after nfsdcld client tracking was fixed it stalls after CREATE_SESSION/SEQUENCE (`nfsd4_sequence` logged, no reply); the same client mounts the host-netns server instantly, so this is an nfsd-in-non-init-netns limitation on kernel 7.0.0-44, not a client issue. The NFS series therefore uses a second veth pair, host netns 10.99.1.1/24 <-> e2r-b 10.99.1.2/24, with the same netem per RTT; /home/dell/e2r-work/nfs-export (fsid=0, no_root_squash) is mounted with `-o vers=4.2` in e2r-b, and each rep mounts in a fresh `ip netns exec` mount namespace (client cache cold) then copies the 500 MiB tree to a local dir with `cp -a`; mount time is excluded from wall. UFW on the host blocked tcp/2049 on the new veth; a temporary narrow nft rule (`iifname e2rn0 tcp dport 2049 accept`) was added for the NFS series and deleted afterwards. TCP: iperf3 3.12 single stream, 8 s per rep, 3 reps; `tcp.median_MBps` is the median of the three and `tcp.implied_wall_s` = 524.288 MB / median MB/s. Noise: the host was shared; sibling experiments ran rustc builds (load 1-3) during parts of the sweeps, so run-to-run spread is large. NFS is tight (+/-2%); rsync at 5 and 30 ms varied several-fold (repeat sweeps gave 30 ms rsync walls of 6.6-45.9 s). The lists above are one complete sweep with the final configuration; treat medians and the spread accordingly. LayerFS cross-host is OUT OF SCOPE: two network namespaces cannot run two LayerFS machine workers, so no LayerFS cross-host number is claimed. At 0.5 ms the rsync transfer alone is ~0.8 s and NFS ~1.4 s; even at 30 ms the transfer is tens of seconds, so the 270 s (4.5 min) per-run prior is not explained by bulk transfer at LAN RTT - the gap must be setup/build/verification/cold-cache work that E2s and E2r do not cover. Cleanup: netns e2r-a/e2r-b, veths, netem qdiscs, NFS export and temporary nft rule removed; `ip netns list` empty; temp trees removed."
+}

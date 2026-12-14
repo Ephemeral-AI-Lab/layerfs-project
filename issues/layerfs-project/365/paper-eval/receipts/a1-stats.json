@@ -1,0 +1,6204 @@
+{
+  "analysis": "A1",
+  "baseline_commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+  "environment": {
+    "x1a-env-2026-12-11": {
+      "collected_at": "2026-12-10T17:29:52Z",
+      "cores": 88,
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2699C v4 @ 2.20GHz",
+      "host": "aluminium",
+      "iperf3_mbps": 14704.4,
+      "kernel": "7.0.0-44-generic",
+      "memory_bytes": 135033323520,
+      "ping_rtt_avg_ms": 0.069
+    },
+    "x1b-build-2026-12-11": {
+      "binaries": {
+        "layerfs": "f1a8b66b1491311c65307d683eb3e4db4c515b6f7b96e53257fe87bd7b63ef6a",
+        "layerfs-daemon": "9a74aaf76d582a7edbfa7d104f5f495980b98031f85e2eca831ad523de7f3e3b",
+        "layerfs-sandbox-helper": "d4cfc6a22ca299b5fd5689804a91f85c9209acd2c9f79719ad8fd68912aa43cd"
+      },
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "created_at": "2026-12-10T17:18:21Z",
+      "dirty": false,
+      "gcc": "12.2.0",
+      "rustc": "1.85.1"
+    }
+  },
+  "estimates": {
+    "h1-estimate": {
+      "assumptions": [
+        {
+          "name": "e1_live_s",
+          "source": "[assumption] A3: 5-task live-agent run ~20 min",
+          "unit": "s",
+          "value": 1200.0
+        },
+        {
+          "name": "e1_lmax_s",
+          "source": "[assumption] A1c: lambda-max calibration 12-18 min, 18 taken as the upper bound",
+          "unit": "s",
+          "value": 1080.0
+        },
+        {
+          "name": "e1_migration_s",
+          "source": "[assumption] migration sweep at lambda85, 18 min per run",
+          "unit": "s",
+          "value": 1080.0
+        },
+        {
+          "name": "e1_track1_drain_s",
+          "source": "[assumption] 3-min drain after the Track 1 window",
+          "unit": "s",
+          "value": 180.0
+        },
+        {
+          "name": "e1_track1_window_s",
+          "source": "[assumption] #365: 15-min window for Track 1 (SWE-30)",
+          "unit": "s",
+          "value": 900.0
+        },
+        {
+          "name": "e1_track2_drain_s",
+          "source": "[assumption] A1: 2-min drain after Track 2",
+          "unit": "s",
+          "value": 120.0
+        },
+        {
+          "name": "e1_track2_window_s",
+          "source": "[assumption] #365: 10-min window for Track 2 (Rust)",
+          "unit": "s",
+          "value": 600.0
+        },
+        {
+          "name": "e2_run_s",
+          "source": "[assumption] document E2: 4.5 min per run (two hosts, fixture reset, setup, measure, verify); not measured by any receipt",
+          "unit": "s",
+          "value": 270.0
+        },
+        {
+          "name": "e3_c_run_s",
+          "source": "[assumption] document E3: 3 min per C run (setup-dominated: the 39 KB tree builds in <1 s; e3s/e3a record pass/fail, not wall time)",
+          "unit": "s",
+          "value": 180.0
+        },
+        {
+          "name": "e3_rust_total_override_s",
+          "source": "[assumption] 0 = use the measured build split; the document published only a 600 s total, used by --baseline",
+          "unit": "s",
+          "value": 0.0
+        },
+        {
+          "name": "e3_setup_s",
+          "source": "[assumption] per E3 run outside the builds: fixture reset, sandbox/mount (4.2 s + 0.08 s measured), merge materialisation, oracle verification",
+          "unit": "s",
+          "value": 45.0
+        },
+        {
+          "name": "e4_churn_mb",
+          "source": "[assumption] bytes each sub-workload moves over 100 commits",
+          "unit": "MB",
+          "value": {
+            "append-4KiB": 0.4,
+            "delete-recreate": 100.0,
+            "mixed": 50.0,
+            "rename-1MiB": 1.0,
+            "rewrite-1MiB": 100.0
+          }
+        },
+        {
+          "name": "e4_read_mb_s",
+          "source": "[assumption] page-cache-warm readback of #1/#50/#100",
+          "unit": "MB/s",
+          "value": 1000.0
+        },
+        {
+          "name": "e4_reset_s",
+          "source": "[assumption] partition reset (blkdiscard of the 20 GiB partition) or rm -rf, document E4",
+          "unit": "s",
+          "value": {
+            "Btrfs send/recv": 2.0,
+            "Btrfs+rsync": 2.0,
+            "Git": 0.5,
+            "LayerFS+PG17": 2.0,
+            "NFSv4.2": 1.0
+          }
+        },
+        {
+          "name": "e4_total_override_s",
+          "source": "[assumption] 0 = use the measured component model; the document published only a 360 s total, used by --baseline",
+          "unit": "s",
+          "value": 0.0
+        },
+        {
+          "name": "e5_a_run_s",
+          "source": "[assumption] document E5: 70 s per A1/A2 run",
+          "unit": "s",
+          "value": 70.0
+        },
+        {
+          "name": "e5_b_run_s",
+          "source": "[assumption] document E5: 60-min churn run",
+          "unit": "s",
+          "value": 3600.0
+        },
+        {
+          "name": "e6_run_s",
+          "source": "[assumption] document E6: 2.5 min per run incl. restart/recovery",
+          "unit": "s",
+          "value": 150.0
+        },
+        {
+          "name": "nodes_wall",
+          "source": "[assumption] A11 / document §3 wall column: nodes reserved while an experiment runs; fractional where a run shares a host",
+          "unit": "nodes",
+          "value": {
+            "E1": 2.0,
+            "E2": 2.0,
+            "E3": 1.2,
+            "E4": 1.0,
+            "E5": 1.6,
+            "E6": 1.5
+          }
+        },
+        {
+          "name": "productive_h_per_day",
+          "source": "[assumption] A11: 10 productive hours per node per day, 5 days/week",
+          "unit": "h",
+          "value": 10.0
+        },
+        {
+          "name": "retry_factor",
+          "source": "[assumption] A11: the document's 1.1-1.3 retry/fixture factor, already folded into each NH row; recovered per row so the document's own parameters reproduce its totals",
+          "unit": "x",
+          "value": {
+            "E1/live": 1.1,
+            "E1/lmax": 1.1,
+            "E1/migration": 1.1,
+            "E1/track1": 1.1,
+            "E1/track2": 1.1,
+            "E2/core": 1.2,
+            "E2/editsize": 1.2,
+            "E2/multi": 1.2,
+            "E2/pagecache": 1.2,
+            "E2/readratio": 1.2,
+            "E2/rtt": 1.2,
+            "E3/c": 1.2,
+            "E3/rust": 1.2,
+            "E4/ablation": 1.3,
+            "E5/a1": 1.1,
+            "E5/a2": 1.1,
+            "E5/a2-shard": 1.1,
+            "E5/b": 1.1667,
+            "E6/F1": 1.2,
+            "E6/F2": 1.2,
+            "E6/F3": 1.2,
+            "E6/F4": 1.2,
+            "E6/F5": 1.2
+          }
+        },
+        {
+          "name": "rust_test_extra_s",
+          "source": "[assumption] E3's oracle is `cargo test`, the measured 148.9 s is `cargo build --release`: test compile + run added",
+          "unit": "s",
+          "value": 30.0
+        }
+      ],
+      "experiments": {
+        "E1": {
+          "cells": 60,
+          "nh": 162.36,
+          "nh_high": null,
+          "nodes": 2.0,
+          "runs": 276,
+          "wall_days": 8.12
+        },
+        "E2": {
+          "cells": 146,
+          "nh": 131.4,
+          "nh_high": null,
+          "nodes": 2.0,
+          "runs": 730,
+          "wall_days": 6.57
+        },
+        "E3": {
+          "cells": 18,
+          "nh": 8.73,
+          "nh_high": null,
+          "nodes": 1.2,
+          "runs": 90,
+          "wall_days": 0.73
+        },
+        "E4": {
+          "cells": 25,
+          "nh": 0.57,
+          "nh_high": null,
+          "nodes": 1.0,
+          "runs": 125,
+          "wall_days": 0.06
+        },
+        "E5": {
+          "cells": 86,
+          "nh": 52.54,
+          "nh_high": null,
+          "nodes": 1.6,
+          "runs": 430,
+          "wall_days": 3.28
+        },
+        "E6": {
+          "cells": 8,
+          "nh": 36.0,
+          "nh_high": null,
+          "nodes": 1.5,
+          "runs": 480,
+          "wall_days": 2.4
+        }
+      },
+      "mode": "measured",
+      "note": "model output over the run matrix; not a measurement",
+      "parameter_kinds": {
+        "assumption": 22,
+        "measured": 12,
+        "mixed": 4
+      },
+      "receipt": "tools/paper/receipts/h1-estimate.json",
+      "schema": "paper-h1/1",
+      "sensitivity_ids": [
+        "commit",
+        "compact",
+        "e2-run",
+        "e2-run-6min",
+        "rust-double"
+      ],
+      "totals": {
+        "cells": 343,
+        "nh": 391.6,
+        "runs": 2131,
+        "wall_days": 21.16
+      }
+    },
+    "h1b-estimate": {
+      "assumptions": [
+        {
+          "name": "e1_live_s",
+          "source": "[assumption] A3: 5-task live-agent run ~20 min",
+          "unit": "s",
+          "value": 1200.0
+        },
+        {
+          "name": "e1_lmax_s",
+          "source": "[assumption] A1c: lambda-max calibration 12-18 min, 18 taken as the upper bound",
+          "unit": "s",
+          "value": 1080.0
+        },
+        {
+          "name": "e1_migration_s",
+          "source": "[assumption] migration sweep at lambda85, 18 min per run",
+          "unit": "s",
+          "value": 1080.0
+        },
+        {
+          "name": "e1_track1_drain_s",
+          "source": "[assumption] 3-min drain after the Track 1 window",
+          "unit": "s",
+          "value": 180.0
+        },
+        {
+          "name": "e1_track2_drain_s",
+          "source": "[assumption] A1: 2-min drain after Track 2",
+          "unit": "s",
+          "value": 120.0
+        },
+        {
+          "name": "e2_build_s",
+          "source": "[assumption] the post-transfer warm continuation, bounded by the two measured warm builds: W1a C 0.265 s and W1b Rust 2.7 s; the larger is used for every workload, so the continuation wall is an upper bound",
+          "unit": "s",
+          "value": 2.7
+        },
+        {
+          "name": "e2_default_rtt_ms",
+          "source": "[assumption] E2 cells outside the RTT sweep run at the 0.5 ms LAN point; #365 fixes the four RTT points only for the RTT sweep",
+          "unit": "ms",
+          "value": 0.5
+        },
+        {
+          "name": "e2_verify_s",
+          "source": "[assumption] oracle/hash compare, counters and timer checks after the continuation; e2s did no oracle verification and a whole toy E3 run was 4.34 s",
+          "unit": "s",
+          "value": 5.0
+        },
+        {
+          "name": "e2_workload_mb",
+          "source": "[assumption] A5c names the three workloads but not their sizes; E2r/E2s measured a 500 MiB tree and the read-ratio sweep is 'of 500 MiB', so each workload carries 500 MiB (many-small-files by object count, history-60 by the checked-out tree at commit 60)",
+          "unit": "MB",
+          "value": {
+            "bulk-500MiB": 500.0,
+            "history-60": 500.0,
+            "many-small-files": 500.0
+          }
+        },
+        {
+          "name": "e3_c_run_s",
+          "source": "derived: setup 45.0 [assumption] + W1a warm 0.265 + W1a clean oracle 49.837 (measured) + checks 2.0 [assumption]; replaces the 180 s prior",
+          "unit": "s",
+          "value": 97.102
+        },
+        {
+          "name": "e3_checks_s",
+          "source": "[assumption] oracle compare, fingerprint/counter checks and teardown; a whole toy E3 run (setup + both builds + checks) took 4.34 s in e3c, so 2 s of checks alone is conservative",
+          "unit": "s",
+          "value": 2.0
+        },
+        {
+          "name": "e3_rust_total_override_s",
+          "source": "0 = use the measured split 45.0 + 2.7 + 17.6 + 2.0; the document's 600 s total is no longer used",
+          "unit": "s",
+          "value": 0.0
+        },
+        {
+          "name": "e3_setup_s",
+          "source": "[assumption] per E3 run outside both builds: fixture reset, sandbox create (4.2 s cold / 0.1 s warm), mount 0.056 s, import (40.5 MiB at 78 MB/s ~ 0.5 s), merge materialisation. The measured parts total ~5 s, so 45 s is conservative and unmeasured",
+          "unit": "s",
+          "value": 45.0
+        },
+        {
+          "name": "e4_churn_mb",
+          "source": "[assumption] bytes each sub-workload moves over 100 commits",
+          "unit": "MB",
+          "value": {
+            "append-4KiB": 0.4,
+            "delete-recreate": 100.0,
+            "mixed": 50.0,
+            "rename-1MiB": 1.0,
+            "rewrite-1MiB": 100.0
+          }
+        },
+        {
+          "name": "e4_read_mb_s",
+          "source": "[assumption] page-cache-warm readback of #1/#50/#100",
+          "unit": "MB/s",
+          "value": 1000.0
+        },
+        {
+          "name": "e4_reset_s",
+          "source": "[assumption] partition reset (blkdiscard of the 20 GiB partition) or rm -rf, document E4",
+          "unit": "s",
+          "value": {
+            "Btrfs send/recv": 2.0,
+            "Btrfs+rsync": 2.0,
+            "Git": 0.5,
+            "LayerFS+PG17": 2.0,
+            "NFSv4.2": 1.0
+          }
+        },
+        {
+          "name": "e4_total_override_s",
+          "source": "[assumption] 0 = use the measured component model; the document published only a 360 s total, used by --baseline",
+          "unit": "s",
+          "value": 0.0
+        },
+        {
+          "name": "e5_a_run_s",
+          "source": "[assumption] document E5: 70 s per A1/A2 run",
+          "unit": "s",
+          "value": 70.0
+        },
+        {
+          "name": "e6_run_s",
+          "source": "[assumption] document E6: 2.5 min per run incl. restart/recovery",
+          "unit": "s",
+          "value": 150.0
+        },
+        {
+          "name": "nodes_wall",
+          "source": "[assumption] A11 / document §3 wall column: nodes reserved while an experiment runs; fractional where a run shares a host",
+          "unit": "nodes",
+          "value": {
+            "E1": 2.0,
+            "E2": 2.0,
+            "E3": 1.2,
+            "E4": 1.0,
+            "E5": 1.6,
+            "E6": 1.5
+          }
+        },
+        {
+          "name": "productive_h_per_day",
+          "source": "[assumption] A11: 10 productive hours per node per day, 5 days/week",
+          "unit": "h",
+          "value": 10.0
+        },
+        {
+          "name": "retry_factor",
+          "source": "[assumption] A11: the document's 1.1-1.3 retry/fixture factor, already folded into each NH row; recovered per row so the document's own parameters reproduce its totals",
+          "unit": "x",
+          "value": {
+            "E1/live": 1.1,
+            "E1/lmax": 1.1,
+            "E1/migration": 1.1,
+            "E1/track1": 1.1,
+            "E1/track2": 1.1,
+            "E2/core": 1.2,
+            "E2/editsize": 1.2,
+            "E2/multi": 1.2,
+            "E2/pagecache": 1.2,
+            "E2/readratio": 1.2,
+            "E2/rtt": 1.2,
+            "E3/c": 1.2,
+            "E3/rust": 1.2,
+            "E4/ablation": 1.3,
+            "E5/a1": 1.1,
+            "E5/a2": 1.1,
+            "E5/a2-shard": 1.1,
+            "E5/b": 1.1667,
+            "E6/F1": 1.2,
+            "E6/F2": 1.2,
+            "E6/F3": 1.2,
+            "E6/F4": 1.2,
+            "E6/F5": 1.2
+          }
+        },
+        {
+          "name": "rust_test_extra_s",
+          "source": "not used in v2: the W1b clean build is the oracle, no separate cargo test term",
+          "unit": "s",
+          "value": 0.0
+        }
+      ],
+      "experiments": {
+        "E1": {
+          "cells": 60,
+          "nh": 162.36,
+          "nh_high": null,
+          "nodes": 2.0,
+          "runs": 276,
+          "wall_days": 8.12
+        },
+        "E2": {
+          "cells": 146,
+          "nh": 5.57,
+          "nh_high": null,
+          "nodes": 2.0,
+          "runs": 730,
+          "wall_days": 0.28
+        },
+        "E3": {
+          "cells": 18,
+          "nh": 2.96,
+          "nh_high": null,
+          "nodes": 1.2,
+          "runs": 90,
+          "wall_days": 0.25
+        },
+        "E4": {
+          "cells": 25,
+          "nh": 0.57,
+          "nh_high": null,
+          "nodes": 1.0,
+          "runs": 125,
+          "wall_days": 0.06
+        },
+        "E5": {
+          "cells": 86,
+          "nh": 52.54,
+          "nh_high": null,
+          "nodes": 1.6,
+          "runs": 430,
+          "wall_days": 3.28
+        },
+        "E6": {
+          "cells": 8,
+          "nh": 36.0,
+          "nh_high": null,
+          "nodes": 1.5,
+          "runs": 480,
+          "wall_days": 2.4
+        }
+      },
+      "mode": "measured-v2",
+      "note": "model output over the run matrix; not a measurement",
+      "parameter_kinds": {
+        "assumption": 23,
+        "document": 4,
+        "measured": 19,
+        "mixed": 6
+      },
+      "receipt": "tools/paper/receipts/h1b-estimate.json",
+      "schema": "paper-h1b/1",
+      "sensitivity_ids": [
+        "e6-run-3p5min",
+        "e6-run-5min",
+        "e6-run-1p5min",
+        "e2-verify-30s",
+        "e1-live-10min",
+        "e1-migration-12min",
+        "e3-setup-0",
+        "e5-a-50s",
+        "e2-transfer-x5",
+        "e2-layerfs-transfer-x3"
+      ],
+      "totals": {
+        "cells": 343,
+        "nh": 260.0,
+        "runs": 2131,
+        "wall_days": 14.39
+      }
+    },
+    "h4b-estimate": {
+      "assumptions": [
+        {
+          "name": "e1_live_s",
+          "source": "[assumption] A3: 5-task live-agent run ~20 min",
+          "unit": "s",
+          "value": 1200.0
+        },
+        {
+          "name": "e1_lmax_s",
+          "source": "[assumption] A1c: lambda-max calibration 12-18 min, 18 taken as the upper bound",
+          "unit": "s",
+          "value": 1080.0
+        },
+        {
+          "name": "e1_migration_s",
+          "source": "[assumption] migration sweep at lambda85, 18 min per run",
+          "unit": "s",
+          "value": 1080.0
+        },
+        {
+          "name": "e1_track1_drain_s",
+          "source": "[assumption] 3-min drain after the Track 1 window",
+          "unit": "s",
+          "value": 180.0
+        },
+        {
+          "name": "e1_track2_drain_s",
+          "source": "[assumption] A1: 2-min drain after Track 2",
+          "unit": "s",
+          "value": 120.0
+        },
+        {
+          "name": "e2_build_s",
+          "source": "[assumption] the post-transfer warm continuation, bounded by the two measured warm builds: W1a C 0.265 s and W1b Rust 2.7 s; the larger is used for every workload, so the continuation wall is an upper bound [v3: applies to the five non-LayerFS E2 systems; the 27 LayerFS+PG17 cells (135 runs) use e2_build_layerfs_s]",
+          "unit": "s",
+          "value": 2.7
+        },
+        {
+          "name": "e2_default_rtt_ms",
+          "source": "[assumption] E2 cells outside the RTT sweep run at the 0.5 ms LAN point; #365 fixes the four RTT points only for the RTT sweep",
+          "unit": "ms",
+          "value": 0.5
+        },
+        {
+          "name": "e2_verify_s",
+          "source": "[assumption] oracle/hash compare, counters and timer checks after the continuation; e2s did no oracle verification and a whole toy E3 run was 4.34 s",
+          "unit": "s",
+          "value": 5.0
+        },
+        {
+          "name": "e2_workload_mb",
+          "source": "[assumption] A5c names the three workloads but not their sizes; E2r/E2s measured a 500 MiB tree and the read-ratio sweep is 'of 500 MiB', so each workload carries 500 MiB (many-small-files by object count, history-60 by the checked-out tree at commit 60)",
+          "unit": "MB",
+          "value": {
+            "bulk-500MiB": 500.0,
+            "history-60": 500.0,
+            "many-small-files": 500.0
+          }
+        },
+        {
+          "name": "e3_c_run_s",
+          "source": "derived: setup 45.0 [assumption] + W1a warm 0.265 + W1a clean oracle 49.837 (measured) + checks 2.0 [assumption]; replaces the 180 s prior",
+          "unit": "s",
+          "value": 97.102
+        },
+        {
+          "name": "e3_checks_s",
+          "source": "[assumption] oracle compare, fingerprint/counter checks and teardown; a whole toy E3 run (setup + both builds + checks) took 4.34 s in e3c, so 2 s of checks alone is conservative",
+          "unit": "s",
+          "value": 2.0
+        },
+        {
+          "name": "e3_rust_total_override_s",
+          "source": "0 = use the measured split 45.0 + 2.7 + 17.6 + 2.0; the document's 600 s total is no longer used",
+          "unit": "s",
+          "value": 0.0
+        },
+        {
+          "name": "e3_setup_s",
+          "source": "[assumption] per E3 run outside both builds: fixture reset, sandbox create (4.2 s cold / 0.1 s warm), mount 0.056 s, import (40.5 MiB at 78 MB/s ~ 0.5 s), merge materialisation. The measured parts total ~5 s, so 45 s is conservative and unmeasured",
+          "unit": "s",
+          "value": 45.0
+        },
+        {
+          "name": "e4_churn_mb",
+          "source": "[assumption] bytes each sub-workload moves over 100 commits",
+          "unit": "MB",
+          "value": {
+            "append-4KiB": 0.4,
+            "delete-recreate": 100.0,
+            "mixed": 50.0,
+            "rename-1MiB": 1.0,
+            "rewrite-1MiB": 100.0
+          }
+        },
+        {
+          "name": "e4_read_mb_s",
+          "source": "[assumption] page-cache-warm readback of #1/#50/#100",
+          "unit": "MB/s",
+          "value": 1000.0
+        },
+        {
+          "name": "e4_reset_s",
+          "source": "[assumption] partition reset (blkdiscard of the 20 GiB partition) or rm -rf, document E4",
+          "unit": "s",
+          "value": {
+            "Btrfs send/recv": 2.0,
+            "Btrfs+rsync": 2.0,
+            "Git": 0.5,
+            "LayerFS+PG17": 2.0,
+            "NFSv4.2": 1.0
+          }
+        },
+        {
+          "name": "e4_total_override_s",
+          "source": "[assumption] 0 = use the measured component model; the document published only a 360 s total, used by --baseline",
+          "unit": "s",
+          "value": 0.0
+        },
+        {
+          "name": "e5_a_run_s",
+          "source": "[assumption] document E5: 70 s per A1/A2 run",
+          "unit": "s",
+          "value": 70.0
+        },
+        {
+          "name": "e5_b_cycles",
+          "source": "[assumption] 30 cycles per 60-min run = window 3600 s / the measured 120 s cadence (first at t=120 s, last at t=3600 s). This is a scaling of the E5b2 pilot's 2 cycles per 300 s window, not a measured 60-min count: the pilot is 300 s. One/two-cycle variants are in sensitivity.",
+          "unit": "cycles",
+          "value": 30
+        },
+        {
+          "name": "e5_b_run_s",
+          "source": "derived: window 3600 s [document] + 30 cycles [assumption] x 61.194 s pause [measured] = 5435.811 s. The alternative reading (the pause is inside the fixed 60-min wall, as the pilot's 301.279 s wall for a 300 s duration shows) is in sensitivity as e5-b-pause-in-window",
+          "unit": "s",
+          "value": 5435.811
+        },
+        {
+          "name": "e6_run_s",
+          "source": "[assumption] document E6: 2.5 min per run incl. restart/recovery",
+          "unit": "s",
+          "value": 150.0
+        },
+        {
+          "name": "nodes_wall",
+          "source": "[assumption] A11 / document §3 wall column: nodes reserved while an experiment runs; fractional where a run shares a host",
+          "unit": "nodes",
+          "value": {
+            "E1": 2.0,
+            "E2": 2.0,
+            "E3": 1.2,
+            "E4": 1.0,
+            "E5": 1.6,
+            "E6": 1.5
+          }
+        },
+        {
+          "name": "productive_h_per_day",
+          "source": "[assumption] A11: 10 productive hours per node per day, 5 days/week",
+          "unit": "h",
+          "value": 10.0
+        },
+        {
+          "name": "retry_factor",
+          "source": "[assumption] A11: the document's 1.1-1.3 retry/fixture factor, already folded into each NH row; recovered per row so the document's own parameters reproduce its totals",
+          "unit": "x",
+          "value": {
+            "E1/live": 1.1,
+            "E1/lmax": 1.1,
+            "E1/migration": 1.1,
+            "E1/track1": 1.1,
+            "E1/track2": 1.1,
+            "E2/core": 1.2,
+            "E2/editsize": 1.2,
+            "E2/multi": 1.2,
+            "E2/pagecache": 1.2,
+            "E2/readratio": 1.2,
+            "E2/rtt": 1.2,
+            "E3/c": 1.2,
+            "E3/rust": 1.2,
+            "E4/ablation": 1.3,
+            "E5/a1": 1.1,
+            "E5/a2": 1.1,
+            "E5/a2-shard": 1.1,
+            "E5/b": 1.1667,
+            "E6/F1": 1.2,
+            "E6/F2": 1.2,
+            "E6/F3": 1.2,
+            "E6/F4": 1.2,
+            "E6/F5": 1.2
+          }
+        },
+        {
+          "name": "rust_test_extra_s",
+          "source": "not used in v2: the W1b clean build is the oracle, no separate cargo test term",
+          "unit": "s",
+          "value": 0.0
+        }
+      ],
+      "experiments": {
+        "E1": {
+          "cells": 60,
+          "nh": 162.36,
+          "nh_high": 162.36,
+          "nodes": 2.0,
+          "runs": 276,
+          "wall_days": 8.12
+        },
+        "E2": {
+          "cells": 146,
+          "nh": 6.95,
+          "nh_high": 7.49,
+          "nodes": 2.0,
+          "runs": 730,
+          "wall_days": 0.35
+        },
+        "E3": {
+          "cells": 18,
+          "nh": 2.96,
+          "nh_high": 2.96,
+          "nodes": 1.2,
+          "runs": 90,
+          "wall_days": 0.25
+        },
+        "E4": {
+          "cells": 25,
+          "nh": 0.57,
+          "nh_high": 0.57,
+          "nodes": 1.0,
+          "runs": 125,
+          "wall_days": 0.06
+        },
+        "E5": {
+          "cells": 86,
+          "nh": 70.39,
+          "nh_high": 70.39,
+          "nodes": 1.6,
+          "runs": 430,
+          "wall_days": 4.4
+        },
+        "E6": {
+          "cells": 8,
+          "nh": 36.0,
+          "nh_high": 36.0,
+          "nodes": 1.5,
+          "runs": 480,
+          "wall_days": 2.4
+        }
+      },
+      "mode": "measured-v3",
+      "note": "model output over the run matrix; not a measurement",
+      "parameter_kinds": {
+        "assumption": 25,
+        "document": 4,
+        "measured": 23,
+        "mixed": 6
+      },
+      "receipt": "tools/paper/receipts/h4b-estimate.json",
+      "schema": "paper-h4b/1",
+      "sensitivity_ids": [
+        "e2-layerfs-build-24",
+        "e2-layerfs-build-65unit",
+        "e5-b-pause-in-window",
+        "e5-b-1-cycle",
+        "e5-b-2-cycles",
+        "e5-b-24-cycles",
+        "e5-b-daemon-detach",
+        "e2-verify-30s",
+        "e2-transfer-x5",
+        "e5-a-50s",
+        "e6-run-5min",
+        "e6-run-1p5min",
+        "e1-live-10min",
+        "e1-migration-12min",
+        "e1-drains-0",
+        "e3-setup-0"
+      ],
+      "totals": {
+        "cells": 343,
+        "delta_nh_vs_v2": 19.23,
+        "delta_nh_vs_v2_high": 19.77,
+        "delta_wall_days_vs_v2": 1.19,
+        "delta_wall_days_vs_v2_high": 1.21,
+        "nh": 279.23,
+        "nh_basis": "nh/nh_low = the E2 LayerFS warm build at 18 s (F1 mount_warm_s 18.554, restored_warm_s 18.045); nh_high = 24 s (F1 workaround (b) 24.624 s, the 18-24 s floor quoted by H4-1)",
+        "nh_high": 279.77,
+        "nh_low": 279.23,
+        "runs": 2131,
+        "wall_days": 15.58,
+        "wall_days_high": 15.6,
+        "wall_days_low": 15.58
+      }
+    }
+  },
+  "experiments": {
+    "e2c-pilot": {
+      "commit": "bdc36cc2",
+      "counts": {
+        "cells": 72,
+        "states": [
+          "identical_parent",
+          "none",
+          "older_ancestor"
+        ],
+        "systems": 6,
+        "workloads": [
+          "w1a",
+          "w1b"
+        ]
+      },
+      "metrics": {
+        "btrfs/w1a/window1_s": {
+          "ci95": [
+            0.01475,
+            0.11929
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.010825,
+            0.128675
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.1602,
+          "mean": 0.066783,
+          "median": 0.03885,
+          "min": 0.0027,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "btrfs/w1a/window2_s": {
+          "ci95": [
+            0.253863,
+            0.262383
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.256125,
+            0.260925
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.2663,
+          "mean": 0.2582,
+          "median": 0.25845,
+          "min": 0.2489,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "btrfs/w1b/window1_s": {
+          "ci95": [
+            0.020814,
+            4.800236
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.01285,
+            3.150825
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 8.1835,
+          "mean": 2.079933,
+          "median": 0.0566,
+          "min": 0.0024,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "btrfs/w1b/window2_s": {
+          "ci95": [
+            2.693371,
+            2.897797
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            2.69345,
+            2.809675
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 3.0502,
+          "mean": 2.782367,
+          "median": 2.74455,
+          "min": 2.6471,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "git/w1a/window1_s": {
+          "ci95": [
+            0.149067,
+            1.246383
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.1552,
+            1.359275
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.7959,
+          "mean": 0.694167,
+          "median": 0.1647,
+          "min": 0.1302,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "git/w1a/window2_s": {
+          "ci95": [
+            47.971777,
+            49.369317
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            47.880075,
+            48.86405
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 50.3319,
+          "mean": 48.6057,
+          "median": 48.50755,
+          "min": 47.6334,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "git/w1b/window1_s": {
+          "ci95": [
+            0.442142,
+            7.223367
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.4555,
+            7.8365
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 10.4517,
+          "mean": 3.800833,
+          "median": 0.92805,
+          "min": 0.0599,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "git/w1b/window2_s": {
+          "ci95": [
+            16.944383,
+            17.594283
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            17.077725,
+            17.546475
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 17.8994,
+          "mean": 17.295833,
+          "median": 17.32515,
+          "min": 16.6098,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "layerfs_pg/w1a/window1_s": {
+          "ci95": [
+            0.089067,
+            1.357508
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.099675,
+            1.437575
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 2.0076,
+          "mean": 0.711817,
+          "median": 0.1255,
+          "min": 0.0463,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "layerfs_pg/w1a/window2_s": {
+          "ci95": [
+            0.732381,
+            0.9939
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.6778,
+            1.030575
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.077,
+          "mean": 0.863167,
+          "median": 0.8708,
+          "min": 0.6631,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "layerfs_pg/w1b/window1_s": {
+          "ci95": [
+            0.281231,
+            11.343252
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.26845,
+            12.610725
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 16.8679,
+          "mean": 5.793117,
+          "median": 0.3662,
+          "min": 0.2303,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "layerfs_pg/w1b/window2_s": {
+          "ci95": [
+            61.269783,
+            66.584383
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            61.087825,
+            66.248075
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 69.7576,
+          "mean": 63.91085,
+          "median": 62.96235,
+          "min": 59.9765,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "layerfs_sqlite/w1a/window1_s": {
+          "ci95": [
+            0.052783,
+            0.5124
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0529,
+            0.5666
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.7353,
+          "mean": 0.281917,
+          "median": 0.07065,
+          "min": 0.036,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "layerfs_sqlite/w1a/window2_s": {
+          "ci95": [
+            0.8579,
+            1.078367
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.810925,
+            1.1046
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.1515,
+          "mean": 0.964517,
+          "median": 0.95375,
+          "min": 0.8099,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "layerfs_sqlite/w1b/window1_s": {
+          "ci95": [
+            0.053617,
+            5.576517
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0576,
+            6.18525
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 8.368,
+          "mean": 2.802567,
+          "median": 0.06555,
+          "min": 0.0362,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "layerfs_sqlite/w1b/window2_s": {
+          "ci95": [
+            57.7244,
+            62.4338
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            57.84655,
+            59.795775
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 66.0976,
+          "mean": 59.718967,
+          "median": 59.0954,
+          "min": 56.5659,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "nfs/w1a/window1_s": {
+          "ci95": [
+            0.056533,
+            0.198533
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0558,
+            0.16885
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.2881,
+          "mean": 0.120467,
+          "median": 0.06125,
+          "min": 0.0535,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "nfs/w1a/window2_s": {
+          "ci95": [
+            0.249683,
+            0.2531
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.24945,
+            0.25275
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.2549,
+          "mean": 0.251267,
+          "median": 0.25065,
+          "min": 0.2489,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "nfs/w1b/window1_s": {
+          "ci95": [
+            0.2716,
+            4.092352
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.268325,
+            4.0529
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 6.1925,
+          "mean": 2.102867,
+          "median": 0.34505,
+          "min": 0.203,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "nfs/w1b/window2_s": {
+          "ci95": [
+            2.5062,
+            2.825467
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            2.489125,
+            2.80785
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 2.9286,
+          "mean": 2.672317,
+          "median": 2.72885,
+          "min": 2.4042,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "rsync/w1a/window1_s": {
+          "ci95": [
+            0.055567,
+            0.139634
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.055275,
+            0.1328
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.1794,
+          "mean": 0.093883,
+          "median": 0.0601,
+          "min": 0.053,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "rsync/w1a/window2_s": {
+          "ci95": [
+            0.252433,
+            0.304052
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.251725,
+            0.2962
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.3339,
+          "mean": 0.27605,
+          "median": 0.26305,
+          "min": 0.2411,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "rsync/w1b/window1_s": {
+          "ci95": [
+            0.266813,
+            2.011767
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.2526,
+            2.0654
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 2.9233,
+          "mean": 1.11115,
+          "median": 0.3313,
+          "min": 0.2112,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        },
+        "rsync/w1b/window2_s": {
+          "ci95": [
+            2.45325,
+            2.555967
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            2.451325,
+            2.495175
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 2.6428,
+          "mean": 2.494283,
+          "median": 2.4584,
+          "min": 2.4497,
+          "n": 6,
+          "samples_kind": "one value per cell (3 parent states x 2 reps; values pooled across states)",
+          "unit": "s"
+        }
+      },
+      "n": 2,
+      "notes": [
+        "single-host, warm-cache pilot; N=2 reps per cell; no cross-host LayerFS claim",
+        "Window 1 and Window 2 values are wall-clock seconds from the receipt",
+        "paired diffs match cells on (workload, parent state, rep)",
+        "Window 2 for git is a clean build by construction (no target/ in a cold clone); window2 paired diffs mix continuation strategies and are descriptive only"
+      ],
+      "paired": {
+        "layerfs_pg - btrfs/w1a/window1_s": {
+          "ci95_diff": [
+            0.07175,
+            1.241233
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.08115,
+            1.3089
+          ],
+          "max_diff": 1.8474,
+          "mean_diff": 0.645033,
+          "median_diff": 0.09435,
+          "min_diff": 0.0436,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - btrfs/w1a/window2_s": {
+          "ci95_diff": [
+            0.47355,
+            0.735983
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.419425,
+            0.77995
+          ],
+          "max_diff": 0.8107,
+          "mean_diff": 0.604967,
+          "median_diff": 0.61225,
+          "min_diff": 0.4036,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - btrfs/w1b/window1_s": {
+          "ci95_diff": [
+            0.259817,
+            7.858511
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.248875,
+            6.462575
+          ],
+          "max_diff": 12.6905,
+          "mean_diff": 3.713183,
+          "median_diff": 0.3096,
+          "min_diff": 0.2272,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - btrfs/w1b/window2_s": {
+          "ci95_diff": [
+            58.48895,
+            64.018217
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            58.104975,
+            63.456525
+          ],
+          "max_diff": 67.0691,
+          "mean_diff": 61.128483,
+          "median_diff": 60.2178,
+          "min_diff": 57.3294,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - git/w1a/window1_s": {
+          "ci95_diff": [
+            -0.063431,
+            0.111517
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -0.062025,
+            0.086975
+          ],
+          "max_diff": 0.2117,
+          "mean_diff": 0.01765,
+          "median_diff": -0.01565,
+          "min_diff": -0.1182,
+          "n": 6,
+          "negative": 3,
+          "positive": 3,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - git/w1a/window2_s": {
+          "ci95_diff": [
+            -48.631935,
+            -46.9785
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -48.157525,
+            -46.845375
+          ],
+          "max_diff": -46.5995,
+          "mean_diff": -47.742533,
+          "median_diff": -47.6375,
+          "min_diff": -49.6685,
+          "n": 6,
+          "negative": 6,
+          "positive": 0,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - git/w1b/window1_s": {
+          "ci95_diff": [
+            -0.3445,
+            4.362083
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -0.411075,
+            4.886525
+          ],
+          "max_diff": 6.5603,
+          "mean_diff": 1.992283,
+          "median_diff": 0.10975,
+          "min_diff": -0.7202,
+          "n": 6,
+          "negative": 3,
+          "positive": 3,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - git/w1b/window2_s": {
+          "ci95_diff": [
+            44.085883,
+            49.629345
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            44.140275,
+            48.7016
+          ],
+          "max_diff": 52.7004,
+          "mean_diff": 46.615017,
+          "median_diff": 45.2725,
+          "min_diff": 42.8372,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - layerfs_sqlite/w1a/window1_s": {
+          "ci95_diff": [
+            0.033299,
+            0.864385
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.02195,
+            0.87925
+          ],
+          "max_diff": 1.2723,
+          "mean_diff": 0.4299,
+          "median_diff": 0.0714,
+          "min_diff": 0.0103,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - layerfs_sqlite/w1a/window2_s": {
+          "ci95_diff": [
+            -0.126967,
+            -0.0764
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -0.132175,
+            -0.07435
+          ],
+          "max_diff": -0.0732,
+          "mean_diff": -0.10135,
+          "median_diff": -0.0817,
+          "min_diff": -0.1506,
+          "n": 6,
+          "negative": 6,
+          "positive": 0,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - layerfs_sqlite/w1b/window1_s": {
+          "ci95_diff": [
+            0.239454,
+            5.810833
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.225775,
+            6.317475
+          ],
+          "max_diff": 8.6439,
+          "mean_diff": 2.99055,
+          "median_diff": 0.30065,
+          "min_diff": 0.1742,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - layerfs_sqlite/w1b/window2_s": {
+          "ci95_diff": [
+            2.878487,
+            5.5616
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            3.47295,
+            4.911675
+          ],
+          "max_diff": 7.0856,
+          "mean_diff": 4.191883,
+          "median_diff": 4.09005,
+          "min_diff": 1.4328,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - nfs/w1a/window1_s": {
+          "ci95_diff": [
+            0.037367,
+            1.163517
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.0434,
+            1.2692
+          ],
+          "max_diff": 1.7195,
+          "mean_diff": 0.59135,
+          "median_diff": 0.06425,
+          "min_diff": -0.0072,
+          "n": 6,
+          "negative": 1,
+          "positive": 5,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - nfs/w1a/window2_s": {
+          "ci95_diff": [
+            0.47357,
+            0.75088
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.427175,
+            0.7797
+          ],
+          "max_diff": 0.8271,
+          "mean_diff": 0.6119,
+          "median_diff": 0.6187,
+          "min_diff": 0.4102,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - nfs/w1b/window1_s": {
+          "ci95_diff": [
+            0.011567,
+            7.549767
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.020875,
+            7.88155
+          ],
+          "max_diff": 11.5818,
+          "mean_diff": 3.69025,
+          "median_diff": 0.02875,
+          "min_diff": -0.0152,
+          "n": 6,
+          "negative": 1,
+          "positive": 5,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - nfs/w1b/window2_s": {
+          "ci95_diff": [
+            58.67315,
+            63.9413
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            58.661725,
+            63.440225
+          ],
+          "max_diff": 66.829,
+          "mean_diff": 61.238533,
+          "median_diff": 60.35955,
+          "min_diff": 57.3202,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - rsync/w1a/window1_s": {
+          "ci95_diff": [
+            0.033467,
+            1.2258
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.044925,
+            1.304775
+          ],
+          "max_diff": 1.8282,
+          "mean_diff": 0.617933,
+          "median_diff": 0.0654,
+          "min_diff": -0.0074,
+          "n": 6,
+          "negative": 1,
+          "positive": 5,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - rsync/w1a/window2_s": {
+          "ci95_diff": [
+            0.464067,
+            0.712483
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.4301,
+            0.750225
+          ],
+          "max_diff": 0.7758,
+          "mean_diff": 0.587117,
+          "median_diff": 0.5833,
+          "min_diff": 0.3954,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - rsync/w1b/window1_s": {
+          "ci95_diff": [
+            0.020366,
+            9.423267
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.027625,
+            10.335025
+          ],
+          "max_diff": 14.2298,
+          "mean_diff": 4.681967,
+          "median_diff": 0.0349,
+          "min_diff": -0.0014,
+          "n": 6,
+          "negative": 1,
+          "positive": 5,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_pg - rsync/w1b/window2_s": {
+          "ci95_diff": [
+            58.736,
+            64.372586
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            58.588875,
+            63.797725
+          ],
+          "max_diff": 67.2931,
+          "mean_diff": 61.416567,
+          "median_diff": 60.4148,
+          "min_diff": 57.4711,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - btrfs/w1a/window1_s": {
+          "ci95_diff": [
+            0.0294,
+            0.400889
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.0243,
+            0.447875
+          ],
+          "max_diff": 0.5751,
+          "mean_diff": 0.215133,
+          "median_diff": 0.0577,
+          "min_diff": 0.0092,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - btrfs/w1a/window2_s": {
+          "ci95_diff": [
+            0.5987,
+            0.817191
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.5518,
+            0.853975
+          ],
+          "max_diff": 0.8852,
+          "mean_diff": 0.706317,
+          "median_diff": 0.6973,
+          "min_diff": 0.5486,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - btrfs/w1b/window1_s": {
+          "ci95_diff": [
+            0.020433,
+            2.063017
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.028625,
+            0.151625
+          ],
+          "max_diff": 4.0466,
+          "mean_diff": 0.722633,
+          "median_diff": 0.0434,
+          "min_diff": -0.009,
+          "n": 6,
+          "negative": 1,
+          "positive": 5,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - btrfs/w1b/window2_s": {
+          "ci95_diff": [
+            54.95535,
+            59.594083
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            55.083875,
+            56.91875
+          ],
+          "max_diff": 63.4091,
+          "mean_diff": 56.9366,
+          "median_diff": 56.21615,
+          "min_diff": 53.9188,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - git/w1a/window1_s": {
+          "ci95_diff": [
+            -0.739883,
+            -0.090217
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -0.804775,
+            -0.083975
+          ],
+          "max_diff": -0.0785,
+          "mean_diff": -0.41225,
+          "median_diff": -0.11205,
+          "min_diff": -1.0606,
+          "n": 6,
+          "negative": 6,
+          "positive": 0,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - git/w1a/window2_s": {
+          "ci95_diff": [
+            -48.542767,
+            -46.875133
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -48.0532,
+            -46.77185
+          ],
+          "max_diff": -46.5252,
+          "mean_diff": -47.641183,
+          "median_diff": -47.52495,
+          "min_diff": -49.5219,
+          "n": 6,
+          "negative": 6,
+          "positive": 0,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - git/w1b/window1_s": {
+          "ci95_diff": [
+            -1.63923,
+            -0.390933
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -1.55145,
+            -0.396175
+          ],
+          "max_diff": 0.0022,
+          "mean_diff": -0.998267,
+          "median_diff": -0.87545,
+          "min_diff": -2.2277,
+          "n": 6,
+          "negative": 5,
+          "positive": 1,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - git/w1b/window2_s": {
+          "ci95_diff": [
+            40.32705,
+            45.335553
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            40.04425,
+            42.6452
+          ],
+          "max_diff": 49.0404,
+          "mean_diff": 42.423133,
+          "median_diff": 41.8644,
+          "min_diff": 39.4266,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - nfs/w1a/window1_s": {
+          "ci95_diff": [
+            -0.0036,
+            0.34422
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -0.007875,
+            0.343025
+          ],
+          "max_diff": 0.5228,
+          "mean_diff": 0.16145,
+          "median_diff": 0.0124,
+          "min_diff": -0.0175,
+          "n": 6,
+          "negative": 3,
+          "positive": 3,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - nfs/w1a/window2_s": {
+          "ci95_diff": [
+            0.605183,
+            0.828483
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.5588,
+            0.853725
+          ],
+          "max_diff": 0.9016,
+          "mean_diff": 0.71325,
+          "median_diff": 0.70465,
+          "min_diff": 0.555,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - nfs/w1b/window1_s": {
+          "ci95_diff": [
+            -0.241933,
+            1.75639
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -0.253375,
+            1.589925
+          ],
+          "max_diff": 2.9379,
+          "mean_diff": 0.6997,
+          "median_diff": -0.1781,
+          "min_diff": -0.2843,
+          "n": 6,
+          "negative": 4,
+          "positive": 2,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - nfs/w1b/window2_s": {
+          "ci95_diff": [
+            55.046037,
+            59.609206
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            55.34305,
+            57.079925
+          ],
+          "max_diff": 63.169,
+          "mean_diff": 57.04665,
+          "median_diff": 56.478,
+          "min_diff": 53.9096,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - rsync/w1a/window1_s": {
+          "ci95_diff": [
+            -0.004017,
+            0.382467
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -0.00725,
+            0.424875
+          ],
+          "max_diff": 0.5702,
+          "mean_diff": 0.188033,
+          "median_diff": 0.01415,
+          "min_diff": -0.0177,
+          "n": 6,
+          "negative": 3,
+          "positive": 3,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - rsync/w1a/window2_s": {
+          "ci95_diff": [
+            0.59015,
+            0.797368
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            0.565275,
+            0.8244
+          ],
+          "max_diff": 0.8501,
+          "mean_diff": 0.688467,
+          "median_diff": 0.66435,
+          "min_diff": 0.542,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - rsync/w1b/window1_s": {
+          "ci95_diff": [
+            -0.235503,
+            3.629033
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            -0.2338,
+            4.039775
+          ],
+          "max_diff": 5.5859,
+          "mean_diff": 1.691417,
+          "median_diff": -0.1753,
+          "min_diff": -0.2783,
+          "n": 6,
+          "negative": 4,
+          "positive": 2,
+          "unit": "s",
+          "zero": 0
+        },
+        "layerfs_sqlite - rsync/w1b/window2_s": {
+          "ci95_diff": [
+            55.190283,
+            59.892
+          ],
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": [
+            55.251375,
+            57.34575
+          ],
+          "max_diff": 63.6331,
+          "mean_diff": 57.224683,
+          "median_diff": 56.64375,
+          "min_diff": 54.0605,
+          "n": 6,
+          "negative": 0,
+          "positive": 6,
+          "unit": "s",
+          "zero": 0
+        }
+      },
+      "receipt": "tools/paper/receipts/e2c-pilot.json",
+      "scale": "pilot",
+      "scale_basis": "reps per cell reported by the receipt",
+      "schema": "paper-e2c/1"
+    },
+    "e2r-netem": {
+      "commit": "bdc36cc2",
+      "counts": {
+        "rtt_points": 4,
+        "tree_bytes": 524288000
+      },
+      "metrics": {
+        "rtt_0.5/iperf_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 2854.4,
+          "mean": 2816.2,
+          "median": 2800.9,
+          "min": 2793.3,
+          "n": 3,
+          "samples_kind": "3 iperf3 reps, single stream, 8 s",
+          "unit": "MB/s"
+        },
+        "rtt_0.5/nfs_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 394.8,
+          "mean": 386.6,
+          "median": 384.0,
+          "min": 381.0,
+          "n": 3,
+          "samples_kind": "3 NFSv4.2 reps of the 500 MiB tree",
+          "unit": "MB/s"
+        },
+        "rtt_0.5/nfs_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 1.376,
+          "mean": 1.356333,
+          "median": 1.365,
+          "min": 1.328,
+          "n": 3,
+          "samples_kind": "3 NFSv4.2 reps of the 500 MiB tree",
+          "unit": "s"
+        },
+        "rtt_0.5/ping_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 0.554,
+          "mean": 0.554,
+          "median": 0.554,
+          "min": 0.554,
+          "n": 1,
+          "samples_kind": "single ping-verified RTT",
+          "unit": "ms"
+        },
+        "rtt_0.5/rsync_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 677.0,
+          "mean": 604.466667,
+          "median": 634.8,
+          "min": 501.6,
+          "n": 3,
+          "samples_kind": "3 rsync reps of the 500 MiB tree",
+          "unit": "MB/s"
+        },
+        "rtt_0.5/rsync_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 1.045,
+          "mean": 0.881667,
+          "median": 0.826,
+          "min": 0.774,
+          "n": 3,
+          "samples_kind": "3 rsync reps of the 500 MiB tree",
+          "unit": "s"
+        },
+        "rtt_15/iperf_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 242.1,
+          "mean": 241.233333,
+          "median": 241.1,
+          "min": 240.5,
+          "n": 3,
+          "samples_kind": "3 iperf3 reps, single stream, 8 s",
+          "unit": "MB/s"
+        },
+        "rtt_15/nfs_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 45.8,
+          "mean": 45.4,
+          "median": 45.4,
+          "min": 45.0,
+          "n": 3,
+          "samples_kind": "3 NFSv4.2 reps of the 500 MiB tree",
+          "unit": "MB/s"
+        },
+        "rtt_15/nfs_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 11.66,
+          "mean": 11.552667,
+          "median": 11.552,
+          "min": 11.446,
+          "n": 3,
+          "samples_kind": "3 NFSv4.2 reps of the 500 MiB tree",
+          "unit": "s"
+        },
+        "rtt_15/ping_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 15.125,
+          "mean": 15.125,
+          "median": 15.125,
+          "min": 15.125,
+          "n": 1,
+          "samples_kind": "single ping-verified RTT",
+          "unit": "ms"
+        },
+        "rtt_15/rsync_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 154.3,
+          "mean": 142.633333,
+          "median": 153.7,
+          "min": 119.9,
+          "n": 3,
+          "samples_kind": "3 rsync reps of the 500 MiB tree",
+          "unit": "MB/s"
+        },
+        "rtt_15/rsync_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 4.371,
+          "mean": 3.726667,
+          "median": 3.412,
+          "min": 3.397,
+          "n": 3,
+          "samples_kind": "3 rsync reps of the 500 MiB tree",
+          "unit": "s"
+        },
+        "rtt_30/iperf_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 90.8,
+          "mean": 69.833333,
+          "median": 76.4,
+          "min": 42.3,
+          "n": 3,
+          "samples_kind": "3 iperf3 reps, single stream, 8 s",
+          "unit": "MB/s"
+        },
+        "rtt_30/nfs_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 23.0,
+          "mean": 22.633333,
+          "median": 22.5,
+          "min": 22.4,
+          "n": 3,
+          "samples_kind": "3 NFSv4.2 reps of the 500 MiB tree",
+          "unit": "MB/s"
+        },
+        "rtt_30/nfs_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 23.429,
+          "mean": 23.176667,
+          "median": 23.282,
+          "min": 22.819,
+          "n": 3,
+          "samples_kind": "3 NFSv4.2 reps of the 500 MiB tree",
+          "unit": "s"
+        },
+        "rtt_30/ping_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 30.145,
+          "mean": 30.145,
+          "median": 30.145,
+          "min": 30.145,
+          "n": 1,
+          "samples_kind": "single ping-verified RTT",
+          "unit": "ms"
+        },
+        "rtt_30/rsync_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 79.6,
+          "mean": 51.2,
+          "median": 49.7,
+          "min": 24.3,
+          "n": 3,
+          "samples_kind": "3 rsync reps of the 500 MiB tree",
+          "unit": "MB/s"
+        },
+        "rtt_30/rsync_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 21.584,
+          "mean": 12.909,
+          "median": 10.557,
+          "min": 6.586,
+          "n": 3,
+          "samples_kind": "3 rsync reps of the 500 MiB tree",
+          "unit": "s"
+        },
+        "rtt_5/iperf_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 655.7,
+          "mean": 533.7,
+          "median": 491.6,
+          "min": 453.8,
+          "n": 3,
+          "samples_kind": "3 iperf3 reps, single stream, 8 s",
+          "unit": "MB/s"
+        },
+        "rtt_5/nfs_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 122.0,
+          "mean": 120.666667,
+          "median": 120.6,
+          "min": 119.4,
+          "n": 3,
+          "samples_kind": "3 NFSv4.2 reps of the 500 MiB tree",
+          "unit": "MB/s"
+        },
+        "rtt_5/nfs_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 4.39,
+          "mean": 4.345333,
+          "median": 4.348,
+          "min": 4.298,
+          "n": 3,
+          "samples_kind": "3 NFSv4.2 reps of the 500 MiB tree",
+          "unit": "s"
+        },
+        "rtt_5/ping_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 5.131,
+          "mean": 5.131,
+          "median": 5.131,
+          "min": 5.131,
+          "n": 1,
+          "samples_kind": "single ping-verified RTT",
+          "unit": "ms"
+        },
+        "rtt_5/rsync_MBps": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 416.8,
+          "mean": 198.366667,
+          "median": 116.9,
+          "min": 61.4,
+          "n": 3,
+          "samples_kind": "3 rsync reps of the 500 MiB tree",
+          "unit": "MB/s"
+        },
+        "rtt_5/rsync_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 8.539,
+          "mean": 4.760667,
+          "median": 4.485,
+          "min": 1.258,
+          "n": 3,
+          "samples_kind": "3 rsync reps of the 500 MiB tree",
+          "unit": "s"
+        }
+      },
+      "n": 3,
+      "notes": [
+        "veth+netns netem pilot; warm page cache; host shared with other experiments",
+        "LayerFS cross-host is out of scope: two netns cannot run two LayerFS machine workers"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/e2r-netem.json",
+      "scale": "pilot",
+      "scale_basis": "reps per RTT point",
+      "schema": "paper-e2r/1"
+    },
+    "e2s-smoke": {
+      "commit": "bdc36cc2",
+      "counts": {
+        "tree_bytes": 524308915
+      },
+      "metrics": {
+        "layerfs/build_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 0.146,
+          "mean": 0.140667,
+          "median": 0.145,
+          "min": 0.131,
+          "n": 3,
+          "samples_kind": "3 warm makes",
+          "unit": "s"
+        },
+        "layerfs/commit_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 28.2,
+          "mean": 27.966667,
+          "median": 28.1,
+          "min": 27.6,
+          "n": 3,
+          "samples_kind": "3 workspace commits",
+          "unit": "ms"
+        },
+        "layerfs/estimated_window1_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 6.97,
+          "min": null,
+          "n": 1,
+          "samples_kind": "steady-state LayerFS median",
+          "summary_only": true,
+          "summary_reason": "the receipt reports one estimated window value, not per-run samples",
+          "unit": "s"
+        },
+        "layerfs/estimated_window2_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.19,
+          "min": null,
+          "n": 1,
+          "samples_kind": "steady-state LayerFS median",
+          "summary_only": true,
+          "summary_reason": "the receipt reports one estimated window value, not per-run samples",
+          "unit": "s"
+        },
+        "layerfs/fork_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 22.3,
+          "mean": 17.7,
+          "median": 20.1,
+          "min": 10.7,
+          "n": 3,
+          "samples_kind": "3 branch forks",
+          "unit": "ms"
+        },
+        "layerfs/import_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 7.022,
+          "mean": 6.860667,
+          "median": 6.784,
+          "min": 6.776,
+          "n": 3,
+          "samples_kind": "3 project-init imports of a 500 MiB tree",
+          "unit": "s"
+        },
+        "layerfs/mount_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 56.6,
+          "mean": 55.333333,
+          "median": 56.0,
+          "min": 53.4,
+          "n": 3,
+          "samples_kind": "3 workspace mounts",
+          "unit": "ms"
+        },
+        "layerfs/sandbox_create_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 4.259,
+          "mean": 1.486333,
+          "median": 0.106,
+          "min": 0.094,
+          "n": 3,
+          "samples_kind": "3 sandbox creates (first rep cold)",
+          "unit": "s"
+        },
+        "layerfs/unmount_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 20.5,
+          "mean": 20.1,
+          "median": 20.4,
+          "min": 19.4,
+          "n": 3,
+          "samples_kind": "3 workspace unmounts",
+          "unit": "ms"
+        },
+        "nfs/build_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 0.103,
+          "mean": 0.101,
+          "median": 0.1,
+          "min": 0.1,
+          "n": 3,
+          "samples_kind": "3 reps",
+          "unit": "s"
+        },
+        "nfs/copy_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 1.009,
+          "mean": 0.987667,
+          "median": 1.005,
+          "min": 0.949,
+          "n": 3,
+          "samples_kind": "3 reps",
+          "unit": "s"
+        },
+        "rsync/build_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 0.109,
+          "mean": 0.105,
+          "median": 0.105,
+          "min": 0.101,
+          "n": 3,
+          "samples_kind": "3 reps",
+          "unit": "s"
+        },
+        "rsync/copy_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 1.036,
+          "mean": 1.018333,
+          "median": 1.032,
+          "min": 0.987,
+          "n": 3,
+          "samples_kind": "3 reps",
+          "unit": "s"
+        }
+      },
+      "n": 3,
+      "notes": [
+        "single host, no cross-host transfer; NFS is loopback NFSv4.2",
+        "local components total ~7.16 s/run versus the 270 s per-run prior"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/e2s-smoke.json",
+      "scale": "pilot",
+      "scale_basis": "reps per component list",
+      "schema": "paper-e2s/1"
+    },
+    "e3a-cases": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "case_numbers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cases": 7,
+        "na": 0,
+        "passed": 7
+      },
+      "metrics": {
+        "case_pass_rate": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 7,
+          "rate": 1.0,
+          "samples_kind": "one execution per case",
+          "sum": 7,
+          "unit": "1 = pass, 0 = fail"
+        }
+      },
+      "n": 1,
+      "notes": [
+        "case suite, not a replicate matrix; summary: 7/7 passed"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/e3a-cases.json",
+      "scale": "pilot",
+      "scale_basis": "one execution per case (no repetitions, one merge order per case)",
+      "schema": "paper-e3a/1"
+    },
+    "e3c-full": {
+      "cells": [
+        {
+          "case": 1,
+          "cell": "c-case1-ab",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "A<-B",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 1.746,
+          "wall_mean_s": 1.683,
+          "wall_min_s": 1.65,
+          "wall_samples": false,
+          "wall_total_s": 8.416,
+          "workload": "toy"
+        },
+        {
+          "case": 1,
+          "cell": "c-case1-ba",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "B<-A",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 1.693,
+          "wall_mean_s": 1.679,
+          "wall_min_s": 1.663,
+          "wall_samples": false,
+          "wall_total_s": 8.393,
+          "workload": "toy"
+        },
+        {
+          "case": 2,
+          "cell": "c-case2",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 1.807,
+          "wall_mean_s": 1.77,
+          "wall_min_s": 1.746,
+          "wall_samples": false,
+          "wall_total_s": 8.849,
+          "workload": "toy"
+        },
+        {
+          "case": 3,
+          "cell": "c-case3",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 0.64,
+          "wall_mean_s": 0.62,
+          "wall_min_s": 0.611,
+          "wall_samples": false,
+          "wall_total_s": 3.102,
+          "workload": "toy"
+        },
+        {
+          "case": 4,
+          "cell": "c-case4",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 1.501,
+          "wall_mean_s": 1.475,
+          "wall_min_s": 1.456,
+          "wall_samples": false,
+          "wall_total_s": 7.376,
+          "workload": "toy"
+        },
+        {
+          "case": 5,
+          "cell": "c-case5",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 1.457,
+          "wall_mean_s": 1.434,
+          "wall_min_s": 1.404,
+          "wall_samples": false,
+          "wall_total_s": 7.168,
+          "workload": "toy"
+        },
+        {
+          "case": 6,
+          "cell": "c-case6",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 2.577,
+          "wall_mean_s": 2.526,
+          "wall_min_s": 2.5,
+          "wall_samples": false,
+          "wall_total_s": 12.631,
+          "workload": "toy"
+        },
+        {
+          "case": 7,
+          "cell": "c-case7",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 2.049,
+          "wall_mean_s": 2.034,
+          "wall_min_s": 2.018,
+          "wall_samples": false,
+          "wall_total_s": 10.172,
+          "workload": "toy"
+        },
+        {
+          "case": 8,
+          "cell": "c-case8",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 6.496,
+          "wall_mean_s": 6.462,
+          "wall_min_s": 6.423,
+          "wall_samples": false,
+          "wall_total_s": 32.311,
+          "workload": "toy"
+        },
+        {
+          "case": 1,
+          "cell": "rust-case1-ab",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "A<-B",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 5.989,
+          "wall_mean_s": 5.91,
+          "wall_min_s": 5.85,
+          "wall_samples": false,
+          "wall_total_s": 29.549,
+          "workload": "toy"
+        },
+        {
+          "case": 1,
+          "cell": "rust-case1-ba",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "B<-A",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 5.934,
+          "wall_mean_s": 5.9,
+          "wall_min_s": 5.859,
+          "wall_samples": false,
+          "wall_total_s": 29.501,
+          "workload": "toy"
+        },
+        {
+          "case": 2,
+          "cell": "rust-case2",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 5.02,
+          "wall_mean_s": 4.933,
+          "wall_min_s": 4.72,
+          "wall_samples": false,
+          "wall_total_s": 24.663,
+          "workload": "toy"
+        },
+        {
+          "case": 3,
+          "cell": "rust-case3",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 0.967,
+          "wall_mean_s": 0.947,
+          "wall_min_s": 0.927,
+          "wall_samples": false,
+          "wall_total_s": 4.733,
+          "workload": "toy"
+        },
+        {
+          "case": 4,
+          "cell": "rust-case4",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 4.15,
+          "wall_mean_s": 4.018,
+          "wall_min_s": 3.974,
+          "wall_samples": false,
+          "wall_total_s": 20.089,
+          "workload": "toy"
+        },
+        {
+          "case": 5,
+          "cell": "rust-case5",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 5.079,
+          "wall_mean_s": 5.038,
+          "wall_min_s": 4.998,
+          "wall_samples": false,
+          "wall_total_s": 25.189,
+          "workload": "toy"
+        },
+        {
+          "case": 6,
+          "cell": "rust-case6",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 6.576,
+          "wall_mean_s": 6.473,
+          "wall_min_s": 6.37,
+          "wall_samples": false,
+          "wall_total_s": 32.367,
+          "workload": "toy"
+        },
+        {
+          "case": 7,
+          "cell": "rust-case7",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 7.787,
+          "wall_mean_s": 7.718,
+          "wall_min_s": 7.641,
+          "wall_samples": false,
+          "wall_total_s": 38.591,
+          "workload": "toy"
+        },
+        {
+          "case": 8,
+          "cell": "rust-case8",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 17.654,
+          "wall_mean_s": 17.536,
+          "wall_min_s": 17.405,
+          "wall_samples": false,
+          "wall_total_s": 87.679,
+          "workload": "toy"
+        }
+      ],
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "cells": 18,
+        "oracle_match": 90,
+        "passed": 90,
+        "runs": 90,
+        "stale": 0,
+        "workload": "toy"
+      },
+      "metrics": {
+        "oracle_match_runs": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 90,
+          "rate": 1.0,
+          "samples_kind": "expanded from per-cell oracle_match counts and runs",
+          "sum": 90,
+          "unit": "1 = oracle match, 0 = mismatch"
+        },
+        "passed_runs": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 90,
+          "rate": 1.0,
+          "samples_kind": "expanded from per-cell passed counts and runs",
+          "sum": 90,
+          "unit": "1 = pass, 0 = fail"
+        },
+        "stale_artifact_runs": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 90,
+          "rate": 0.0,
+          "samples_kind": "expanded from per-cell stale counts and runs",
+          "sum": 0,
+          "unit": "1 = a run left a stale artifact, 0 = clean"
+        },
+        "wall_s_cell_mean": {
+          "ci95": [
+            2.815494,
+            6.433639
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.68,
+            5.9075
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 17.536,
+          "mean": 4.342,
+          "median": 3.272,
+          "min": 0.62,
+          "n": 18,
+          "samples_kind": "one per-cell mean of 5 runs; the receipt does not include the 5 raw walls",
+          "unit": "s"
+        },
+        "wall_s_cell_mean/c": {
+          "ci95": [
+            1.408444,
+            3.371678
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.475,
+            2.034
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 6.462,
+          "mean": 2.187,
+          "median": 1.683,
+          "min": 0.62,
+          "n": 9,
+          "samples_kind": "one per-cell mean of 5 runs",
+          "unit": "s"
+        },
+        "wall_s_cell_mean/rust": {
+          "ci95": [
+            4.241886,
+            9.779958
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            4.933,
+            6.473
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 17.536,
+          "mean": 6.497,
+          "median": 5.9,
+          "min": 0.947,
+          "n": 9,
+          "samples_kind": "one per-cell mean of 5 runs",
+          "unit": "s"
+        }
+      },
+      "n": 5,
+      "notes": [
+        "5 runs per cell; both case-1 merge orders",
+        "IQR/CI within a cell cannot be computed: the receipt keeps only total/mean/min/max per cell"
+      ],
+      "paired": {
+        "case1_A<-B - B<-A/c/wall_mean_s": {
+          "ci95_diff": null,
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": null,
+          "max_diff": 0.004,
+          "mean_diff": 0.004,
+          "median_diff": 0.004,
+          "min_diff": 0.004,
+          "n": 1,
+          "negative": 0,
+          "positive": 1,
+          "unit": "s",
+          "zero": 0
+        },
+        "case1_A<-B - B<-A/rust/wall_mean_s": {
+          "ci95_diff": null,
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": null,
+          "max_diff": 0.01,
+          "mean_diff": 0.01,
+          "median_diff": 0.01,
+          "min_diff": 0.01,
+          "n": 1,
+          "negative": 0,
+          "positive": 1,
+          "unit": "s",
+          "zero": 0
+        }
+      },
+      "receipt": "tools/paper/receipts/e3c-full.json",
+      "scale": "full",
+      "scale_basis": "runs per cell (9 case-instances x 2 ecosystems)",
+      "schema": "paper-e3c/1"
+    },
+    "e3c2-real": {
+      "cells": [
+        {
+          "case": 1,
+          "cell": "c-case1-ab",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "A<-B",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 56.301,
+          "wall_mean_s": 53.971,
+          "wall_min_s": 51.941,
+          "wall_samples": false,
+          "wall_total_s": 269.857,
+          "workload": "real"
+        },
+        {
+          "case": 1,
+          "cell": "c-case1-ba",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "B<-A",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 54.79,
+          "wall_mean_s": 52.859,
+          "wall_min_s": 52.027,
+          "wall_samples": false,
+          "wall_total_s": 264.293,
+          "workload": "real"
+        },
+        {
+          "case": 2,
+          "cell": "c-case2",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 53.617,
+          "wall_mean_s": 53.213,
+          "wall_min_s": 52.372,
+          "wall_samples": false,
+          "wall_total_s": 266.063,
+          "workload": "real"
+        },
+        {
+          "case": 3,
+          "cell": "c-case3",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 0.625,
+          "wall_mean_s": 0.582,
+          "wall_min_s": 0.568,
+          "wall_samples": false,
+          "wall_total_s": 2.908,
+          "workload": "real"
+        },
+        {
+          "case": 4,
+          "cell": "c-case4",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 53.461,
+          "wall_mean_s": 53.079,
+          "wall_min_s": 52.786,
+          "wall_samples": false,
+          "wall_total_s": 265.394,
+          "workload": "real"
+        },
+        {
+          "case": 5,
+          "cell": "c-case5",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 54.419,
+          "wall_mean_s": 53.624,
+          "wall_min_s": 52.699,
+          "wall_samples": false,
+          "wall_total_s": 268.118,
+          "workload": "real"
+        },
+        {
+          "case": 6,
+          "cell": "c-case6",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 105.194,
+          "wall_mean_s": 104.448,
+          "wall_min_s": 103.288,
+          "wall_samples": false,
+          "wall_total_s": 522.24,
+          "workload": "real"
+        },
+        {
+          "case": 7,
+          "cell": "c-case7",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 106.296,
+          "wall_mean_s": 105.376,
+          "wall_min_s": 104.477,
+          "wall_samples": false,
+          "wall_total_s": 526.881,
+          "workload": "real"
+        },
+        {
+          "case": 8,
+          "cell": "c-case8",
+          "ecosystem": "c",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 163.129,
+          "wall_mean_s": 162.452,
+          "wall_min_s": 161.199,
+          "wall_samples": false,
+          "wall_total_s": 812.262,
+          "workload": "real"
+        },
+        {
+          "case": 1,
+          "cell": "rust-case1-ab",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "A<-B",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 122.742,
+          "wall_mean_s": 115.124,
+          "wall_min_s": 111.661,
+          "wall_samples": false,
+          "wall_total_s": 575.619,
+          "workload": "real"
+        },
+        {
+          "case": 1,
+          "cell": "rust-case1-ba",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "B<-A",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 112.442,
+          "wall_mean_s": 111.424,
+          "wall_min_s": 109.478,
+          "wall_samples": false,
+          "wall_total_s": 557.118,
+          "workload": "real"
+        },
+        {
+          "case": 2,
+          "cell": "rust-case2",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 74.737,
+          "wall_mean_s": 74.1,
+          "wall_min_s": 73.775,
+          "wall_samples": false,
+          "wall_total_s": 370.499,
+          "workload": "real"
+        },
+        {
+          "case": 3,
+          "cell": "rust-case3",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 3.452,
+          "wall_mean_s": 3.416,
+          "wall_min_s": 3.357,
+          "wall_samples": false,
+          "wall_total_s": 17.078,
+          "workload": "real"
+        },
+        {
+          "case": 4,
+          "cell": "rust-case4",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 47.164,
+          "wall_mean_s": 46.168,
+          "wall_min_s": 45.629,
+          "wall_samples": false,
+          "wall_total_s": 230.842,
+          "workload": "real"
+        },
+        {
+          "case": 5,
+          "cell": "rust-case5",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 75.45,
+          "wall_mean_s": 74.267,
+          "wall_min_s": 73.253,
+          "wall_samples": false,
+          "wall_total_s": 371.336,
+          "workload": "real"
+        },
+        {
+          "case": 6,
+          "cell": "rust-case6",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 67.608,
+          "wall_mean_s": 66.66,
+          "wall_min_s": 66.213,
+          "wall_samples": false,
+          "wall_total_s": 333.299,
+          "workload": "real"
+        },
+        {
+          "case": 7,
+          "cell": "rust-case7",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 82.037,
+          "wall_mean_s": 81.7,
+          "wall_min_s": 81.369,
+          "wall_samples": false,
+          "wall_total_s": 408.501,
+          "workload": "real"
+        },
+        {
+          "case": 8,
+          "cell": "rust-case8",
+          "ecosystem": "rust",
+          "failed": 0,
+          "oracle_match": 5,
+          "order": "canonical",
+          "passed": 5,
+          "recompiled_ok": 5,
+          "runs": 5,
+          "stale": 0,
+          "wall_max_s": 164.568,
+          "wall_mean_s": 163.601,
+          "wall_min_s": 162.104,
+          "wall_samples": false,
+          "wall_total_s": 818.007,
+          "workload": "real"
+        }
+      ],
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "cells": 18,
+        "oracle_match": 90,
+        "passed": 90,
+        "runs": 90,
+        "stale": 0,
+        "workload": "real"
+      },
+      "metrics": {
+        "oracle_match_runs": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 90,
+          "rate": 1.0,
+          "samples_kind": "expanded from per-cell oracle_match counts and runs",
+          "sum": 90,
+          "unit": "1 = oracle match, 0 = mismatch"
+        },
+        "passed_runs": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 90,
+          "rate": 1.0,
+          "samples_kind": "expanded from per-cell passed counts and runs",
+          "sum": 90,
+          "unit": "1 = pass, 0 = fail"
+        },
+        "stale_artifact_runs": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 90,
+          "rate": 0.0,
+          "samples_kind": "expanded from per-cell stale counts and runs",
+          "sum": 0,
+          "unit": "1 = a run left a stale artifact, 0 = clean"
+        },
+        "wall_s_cell_mean": {
+          "ci95": [
+            55.936342,
+            97.660306
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            53.1125,
+            105.144
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 163.601,
+          "mean": 76.448,
+          "median": 70.38,
+          "min": 0.582,
+          "n": 18,
+          "samples_kind": "one per-cell mean of 5 runs; the receipt does not include the 5 raw walls",
+          "unit": "s"
+        },
+        "wall_s_cell_mean/c": {
+          "ci95": [
+            47.051483,
+            101.136217
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            53.079,
+            104.448
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 162.452,
+          "mean": 71.067111,
+          "median": 53.624,
+          "min": 0.582,
+          "n": 9,
+          "samples_kind": "one per-cell mean of 5 runs",
+          "unit": "s"
+        },
+        "wall_s_cell_mean/rust": {
+          "ci95": [
+            52.632989,
+            110.991633
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            66.66,
+            111.424
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 163.601,
+          "mean": 81.828889,
+          "median": 74.267,
+          "min": 3.416,
+          "n": 9,
+          "samples_kind": "one per-cell mean of 5 runs",
+          "unit": "s"
+        }
+      },
+      "n": 5,
+      "notes": [
+        "5 runs per cell; both case-1 merge orders",
+        "IQR/CI within a cell cannot be computed: the receipt keeps only total/mean/min/max per cell"
+      ],
+      "paired": {
+        "case1_A<-B - B<-A/c/wall_mean_s": {
+          "ci95_diff": null,
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": null,
+          "max_diff": 1.112,
+          "mean_diff": 1.112,
+          "median_diff": 1.112,
+          "min_diff": 1.112,
+          "n": 1,
+          "negative": 0,
+          "positive": 1,
+          "unit": "s",
+          "zero": 0
+        },
+        "case1_A<-B - B<-A/rust/wall_mean_s": {
+          "ci95_diff": null,
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": null,
+          "max_diff": 3.7,
+          "mean_diff": 3.7,
+          "median_diff": 3.7,
+          "min_diff": 3.7,
+          "n": 1,
+          "negative": 0,
+          "positive": 1,
+          "unit": "s",
+          "zero": 0
+        }
+      },
+      "receipt": "tools/paper/receipts/e3c2-real.json",
+      "scale": "full",
+      "scale_basis": "runs per cell (9 case-instances x 2 ecosystems)",
+      "schema": "paper-e3c2/1"
+    },
+    "e3r-cases": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "case_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cases": 8,
+        "na": 0,
+        "passed": 8
+      },
+      "metrics": {
+        "case_pass_rate": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 8,
+          "rate": 1.0,
+          "samples_kind": "one execution per case",
+          "sum": 8,
+          "unit": "1 = pass, 0 = fail"
+        }
+      },
+      "n": 1,
+      "notes": [
+        "case suite, not a replicate matrix; summary: 8/8 passed, 0 N/A"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/e3r-cases.json",
+      "scale": "pilot",
+      "scale_basis": "one execution per case (no repetitions, one merge order per case)",
+      "schema": "paper-e3r/1"
+    },
+    "e3s-host-smoke": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "case": "1",
+        "oracle": "pass",
+        "recompiled": [
+          "mod_1.o",
+          "mod_2.o"
+        ],
+        "stale_rejected": true
+      },
+      "metrics": {
+        "recompiled_files": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 2,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single smoke run",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "files"
+        }
+      },
+      "n": 1,
+      "notes": [
+        "one merge order; 31.7 ms mtime margin (H4-15)"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/e3s-host-smoke.json",
+      "scale": "pilot",
+      "scale_basis": "one smoke run of case 1 (C)",
+      "schema": "paper-e3s/1"
+    },
+    "e4b-ablation": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "churn_steps": 100,
+        "delta_modes": "none exposed by CLI 2.0.0: no Full/ParentPathOnly/NoDelta toggle (store create takes only --machine, no env var, store get --with format reports schema version only); LayerFS ran its default profile only",
+        "logical_payload_bytes": 410592,
+        "systems": [
+          "layerfs",
+          "btrfs",
+          "git"
+        ]
+      },
+      "metrics": {
+        "btrfs/commit_p50_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "commit_only_p50_ms": 4.285,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 7.013,
+          "mean": 4.711,
+          "median": 4.659,
+          "min": 3.58,
+          "n": 100,
+          "p95_ms": 5.599,
+          "samples_kind": "100 churn commits, aggregate only",
+          "summary_only": true,
+          "summary_reason": "the receipt reports n/p50/p95/min/max/mean but not the per-commit samples",
+          "unit": "ms"
+        },
+        "btrfs/footprint_after_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 530661376,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run; btrfs df used bytes on loop23",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "bytes"
+        },
+        "btrfs/footprint_before_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 526716928,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run; btrfs df used bytes on loop23",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "bytes"
+        },
+        "btrfs/footprint_reclaim_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 526716928,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run; btrfs df used bytes on loop23",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "bytes"
+        },
+        "btrfs/reclaim_freed_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "delete_snapshots_s": 0.2733,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 3944448,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one reclaim",
+          "subvolume_sync_s": 24.0226,
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "bytes"
+        },
+        "btrfs/reclaim_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 24.2959,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one reclaim",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "s"
+        },
+        "btrfs/wa_ratio": {
+          "ci95": null,
+          "ci_method": null,
+          "device": "/sys/block/loop23/stat sector 7 (sectors written) x 512",
+          "device_bytes_idle_subtracted": 41041920,
+          "device_bytes_written": 41041920,
+          "earlier_identical_run_wa_ratio": null,
+          "iqr": null,
+          "iqr_method": null,
+          "logical_payload_bytes": 410592,
+          "max": null,
+          "mean": null,
+          "median": 99.96,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run per system",
+          "summary_only": true,
+          "summary_reason": "one run per system; WA uses whole-host or loop-device counters",
+          "unit": "device bytes / logical payload bytes"
+        },
+        "git/commit_p50_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "commit_only_p50_ms": 19.761,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 26.572,
+          "mean": 20.688,
+          "median": 20.198,
+          "min": 18.49,
+          "n": 100,
+          "p95_ms": 23.629,
+          "samples_kind": "100 churn commits, aggregate only",
+          "summary_only": true,
+          "summary_reason": "the receipt reports n/p50/p95/min/max/mean but not the per-commit samples",
+          "unit": "ms"
+        },
+        "git/footprint_after_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 529113088,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run; git dir disk bytes",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "bytes"
+        },
+        "git/footprint_before_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 525680640,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run; git dir disk bytes",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "bytes"
+        },
+        "git/footprint_reclaim_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 525664256,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run; git dir disk bytes",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "bytes"
+        },
+        "git/reclaim_freed_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 3448832,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one gc",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "bytes"
+        },
+        "git/reclaim_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "gc_s": 4.4119,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 4.4187,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one gc",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "s"
+        },
+        "git/wa_ratio": {
+          "ci95": null,
+          "ci_method": null,
+          "device": "root cgroup io.stat wbytes for 8:0 (whole host disk, shared with dsh)",
+          "device_bytes_idle_subtracted": 4521984,
+          "device_bytes_written": 4550656,
+          "earlier_identical_run_wa_ratio": null,
+          "iqr": null,
+          "iqr_method": null,
+          "logical_payload_bytes": 410592,
+          "max": null,
+          "mean": null,
+          "median": 11.08,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run per system",
+          "summary_only": true,
+          "summary_reason": "one run per system; WA uses whole-host or loop-device counters",
+          "unit": "device bytes / logical payload bytes"
+        },
+        "layerfs/commit_p50_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "commit_only_p50_ms": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 62.319,
+          "mean": 24.547,
+          "median": 24.041,
+          "min": 21.117,
+          "n": 100,
+          "p95_ms": 26.572,
+          "samples_kind": "100 churn commits, aggregate only",
+          "summary_only": true,
+          "summary_reason": "the receipt reports n/p50/p95/min/max/mean but not the per-commit samples",
+          "unit": "ms"
+        },
+        "layerfs/footprint_after_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 535961600,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run; Store directory bytes (du)",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "bytes"
+        },
+        "layerfs/footprint_before_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 531628032,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run; Store directory bytes (du)",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "bytes"
+        },
+        "layerfs/footprint_reclaim_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 531767296,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run; Store directory bytes (du)",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "bytes"
+        },
+        "layerfs/reclaim_dead_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "dead_fraction_of_store": 8.056e-05,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 43172,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one compact after branch removal",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "bytes"
+        },
+        "layerfs/reclaim_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.3254,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one compact after branch removal",
+          "summary_only": true,
+          "summary_reason": "single observation; compact took the no-op path",
+          "unit": "s"
+        },
+        "layerfs/threshold_control_freed_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "dead_bytes": 105252254,
+          "dead_fraction_of_store": 0.16415618,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 106479616,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one supplementary threshold-control compact",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "bytes"
+        },
+        "layerfs/threshold_control_wall_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 3.5265,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one supplementary threshold-control compact",
+          "summary_only": true,
+          "summary_reason": "single observation at 16.4% dead bytes",
+          "unit": "s"
+        },
+        "layerfs/wa_ratio": {
+          "ci95": null,
+          "ci_method": null,
+          "device": "root cgroup io.stat wbytes for 8:0 (whole host disk, shared with dsh)",
+          "device_bytes_idle_subtracted": 41820160,
+          "device_bytes_written": 41832448,
+          "earlier_identical_run_wa_ratio": 35.07,
+          "iqr": null,
+          "iqr_method": null,
+          "logical_payload_bytes": 410592,
+          "max": null,
+          "mean": null,
+          "median": 101.88,
+          "min": null,
+          "n": 1,
+          "samples_kind": "one run per system",
+          "summary_only": true,
+          "summary_reason": "one run per system; WA uses whole-host or loop-device counters",
+          "unit": "device bytes / logical payload bytes"
+        },
+        "layerfs/wa_ratio_range": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 101.88,
+          "mean": 68.475,
+          "median": 68.475,
+          "min": 35.07,
+          "n": 2,
+          "samples_kind": "two identical LayerFS runs (35.07x and 101.88x)",
+          "unit": "device bytes / logical payload bytes"
+        }
+      },
+      "n": 1,
+      "notes": [
+        "one run per system; no paired cells",
+        "LayerFS WA is checkpoint-timing dependent: 35.07x and 101.88x on identical runs",
+        "LayerFS compact is a no-op on retained history (43,172 dead bytes, below the 10% gate)"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/e4b-ablation.json",
+      "scale": "pilot",
+      "scale_basis": "one run per system (the matrix asks N=5)",
+      "schema": "paper-e4b/1"
+    },
+    "e5b-pilot": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "part_a_cells": 9,
+        "part_b_duration_s": 300,
+        "part_b_in_window_compactions_ok": 0,
+        "part_b_in_window_cycles": 4,
+        "part_b_pause_ms_source": "post-window unmounted compact controls; every in-window drain+compact was refused InUse while the Workspace stayed mounted, so no sawtooth down-edge could be measured in-window"
+      },
+      "metrics": {
+        "distinct-branches/conflicts": {
+          "by_k": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "n": 3,
+          "samples_kind": "one count per K",
+          "summary_only": true,
+          "summary_reason": "counts per K are in the table; no distribution",
+          "unit": "count"
+        },
+        "distinct-branches/failure_rate": {
+          "by_k": {
+            "1": 0.0,
+            "4": 0.0,
+            "8": 0.0
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3,
+          "samples_kind": "one aggregate per K (median of reps; per-rep samples are not in the receipt)",
+          "unit": "fraction of attempted ops failing after the retry budget"
+        },
+        "distinct-branches/ops_per_s": {
+          "by_k": {
+            "1": 42.384,
+            "4": 123.482,
+            "8": 185.385
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 185.385,
+          "mean": 117.083667,
+          "median": 123.482,
+          "min": 42.384,
+          "n": 3,
+          "samples_kind": "one aggregate per K (median of reps; per-rep samples are not in the receipt)",
+          "unit": "ops/s"
+        },
+        "distinct-branches/p50_ms": {
+          "by_k": {
+            "1": 23.69,
+            "4": 31.238,
+            "8": 41.546
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 41.546,
+          "mean": 32.158,
+          "median": 31.238,
+          "min": 23.69,
+          "n": 3,
+          "samples_kind": "one aggregate per K (median of reps; per-rep samples are not in the receipt)",
+          "unit": "ms"
+        },
+        "distinct-branches/retries": {
+          "by_k": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "n": 3,
+          "samples_kind": "one count per K",
+          "summary_only": true,
+          "summary_reason": "counts per K are in the table; no distribution",
+          "unit": "count"
+        },
+        "part_b/in_window_compact_ok": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 4,
+          "samples_kind": "one per maintenance cycle",
+          "sum": 0,
+          "unit": "1 = compact sealed, 0 = refused"
+        },
+        "part_b/in_window_compact_pause_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": [
+            30.65575,
+            31.783
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 32.92,
+          "mean": 31.37875,
+          "median": 31.06,
+          "min": 30.475,
+          "n": 4,
+          "samples_kind": "one refused compact attempt per maintenance cycle",
+          "unit": "ms"
+        },
+        "part_b/in_window_drain_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": [
+            17.23025,
+            17.296
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 17.305,
+          "mean": 17.24025,
+          "median": 17.286,
+          "min": 17.084,
+          "n": 4,
+          "samples_kind": "one drain per maintenance cycle",
+          "unit": "ms"
+        },
+        "part_b/post_window_freed_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 319266816.0,
+          "mean": 227001685.333333,
+          "median": 319193088.0,
+          "min": 42545152.0,
+          "n": 3,
+          "samples_kind": "one post-window unmounted compact control each",
+          "unit": "bytes"
+        },
+        "part_b/post_window_pause_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 215.143,
+          "mean": 163.612333,
+          "median": 182.142,
+          "min": 93.552,
+          "n": 3,
+          "samples_kind": "one post-window unmounted compact control each",
+          "unit": "ms"
+        },
+        "same-branch-disjoint/conflicts": {
+          "by_k": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "n": 3,
+          "samples_kind": "one count per K",
+          "summary_only": true,
+          "summary_reason": "counts per K are in the table; no distribution",
+          "unit": "count"
+        },
+        "same-branch-disjoint/failure_rate": {
+          "by_k": {
+            "1": 0.0,
+            "4": 0.0,
+            "8": 0.0
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3,
+          "samples_kind": "one aggregate per K (median of reps; per-rep samples are not in the receipt)",
+          "unit": "fraction of attempted ops failing after the retry budget"
+        },
+        "same-branch-disjoint/ops_per_s": {
+          "by_k": {
+            "1": 42.482,
+            "4": 38.174,
+            "8": 40.853
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 42.482,
+          "mean": 40.503,
+          "median": 40.853,
+          "min": 38.174,
+          "n": 3,
+          "samples_kind": "one aggregate per K (median of reps; per-rep samples are not in the receipt)",
+          "unit": "ops/s"
+        },
+        "same-branch-disjoint/p50_ms": {
+          "by_k": {
+            "1": 23.619,
+            "4": 106.274,
+            "8": 205.061
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 205.061,
+          "mean": 111.651333,
+          "median": 106.274,
+          "min": 23.619,
+          "n": 3,
+          "samples_kind": "one aggregate per K (median of reps; per-rep samples are not in the receipt)",
+          "unit": "ms"
+        },
+        "same-branch-disjoint/retries": {
+          "by_k": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "n": 3,
+          "samples_kind": "one count per K",
+          "summary_only": true,
+          "summary_reason": "counts per K are in the table; no distribution",
+          "unit": "count"
+        },
+        "same-hot-file/conflicts": {
+          "by_k": {
+            "1": 0,
+            "4": 644,
+            "8": 1416
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "n": 3,
+          "samples_kind": "one count per K",
+          "summary_only": true,
+          "summary_reason": "counts per K are in the table; no distribution",
+          "unit": "count"
+        },
+        "same-hot-file/failure_rate": {
+          "by_k": {
+            "1": 0.0,
+            "4": 0.068584,
+            "8": 0.210332
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 0.210332,
+          "mean": 0.092972,
+          "median": 0.068584,
+          "min": 0.0,
+          "n": 3,
+          "samples_kind": "one aggregate per K (median of reps; per-rep samples are not in the receipt)",
+          "unit": "fraction of attempted ops failing after the retry budget"
+        },
+        "same-hot-file/ops_per_s": {
+          "by_k": {
+            "1": 40.436,
+            "4": 41.696,
+            "8": 42.011
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 42.011,
+          "mean": 41.381,
+          "median": 41.696,
+          "min": 40.436,
+          "n": 3,
+          "samples_kind": "one aggregate per K (median of reps; per-rep samples are not in the receipt)",
+          "unit": "ops/s"
+        },
+        "same-hot-file/p50_ms": {
+          "by_k": {
+            "1": 24.515,
+            "4": 67.487,
+            "8": 74.77
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 74.77,
+          "mean": 55.590667,
+          "median": 67.487,
+          "min": 24.515,
+          "n": 3,
+          "samples_kind": "one aggregate per K (median of reps; per-rep samples are not in the receipt)",
+          "unit": "ms"
+        },
+        "same-hot-file/retries": {
+          "by_k": {
+            "1": 0,
+            "4": 613,
+            "8": 1305
+          },
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "n": 3,
+          "samples_kind": "one count per K",
+          "summary_only": true,
+          "summary_reason": "counts per K are in the table; no distribution",
+          "unit": "count"
+        }
+      },
+      "n": 3,
+      "notes": [
+        "Part A: non-quiet host, N=3 reps, 10 s windows; failed ops are excluded from ops/s",
+        "Part B: all 4 in-window compacts refused InUse while mounted; no sawtooth down-edge in-window"
+      ],
+      "paired": {
+        "distinct-branches - same-branch-disjoint/ops_per_s": {
+          "ci95_diff": null,
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": null,
+          "max_diff": 144.532,
+          "mean_diff": 76.580667,
+          "median_diff": 85.308,
+          "min_diff": -0.098,
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "unit": "ops/s",
+          "zero": 0
+        },
+        "distinct-branches - same-hot-file/ops_per_s": {
+          "ci95_diff": null,
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": null,
+          "max_diff": 143.374,
+          "mean_diff": 75.702667,
+          "median_diff": 81.786,
+          "min_diff": 1.948,
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "unit": "ops/s",
+          "zero": 0
+        }
+      },
+      "receipt": "tools/paper/receipts/e5b-pilot.json",
+      "scale": "pilot",
+      "scale_basis": "reps per Part A cell (the receipt keeps only the aggregate)",
+      "schema": "paper-e5b/1"
+    },
+    "e5b2-pilot": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "always_mounted_cycles": 2,
+        "control_cycles": 2,
+        "idle_cycles": 4
+      },
+      "metrics": {
+        "always-mounted/control/compact": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 1247.923,
+          "mean": 908.6615,
+          "median": 908.6615,
+          "min": 569.4,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "always-mounted/control/drain": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 49.467,
+          "mean": 48.472,
+          "median": 48.472,
+          "min": 47.477,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "always-mounted/control/freed": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 87265280.0,
+          "mean": 86175744.0,
+          "median": 86175744.0,
+          "min": 85086208.0,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "bytes"
+        },
+        "always-mounted/control/pause": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 1561.788,
+          "mean": 1239.8625,
+          "median": 1239.8625,
+          "min": 917.937,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "always-mounted/control/remount": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 254.368,
+          "mean": 251.7795,
+          "median": 251.7795,
+          "min": 249.191,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "always-mounted/control/wait": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 44.702,
+          "mean": 30.9495,
+          "median": 30.9495,
+          "min": 17.197,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "always-mounted/primary/compact": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 790.484,
+          "mean": 664.822,
+          "median": 664.822,
+          "min": 539.16,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "always-mounted/primary/drain": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 40.574,
+          "mean": 40.2865,
+          "median": 40.2865,
+          "min": 39.999,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "always-mounted/primary/freed": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 129847296.0,
+          "mean": 107468800.0,
+          "median": 107468800.0,
+          "min": 85090304.0,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "bytes"
+        },
+        "always-mounted/primary/pause": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 61275.043,
+          "mean": 61193.6855,
+          "median": 61193.6855,
+          "min": 61112.328,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "always-mounted/primary/remount": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 248.958,
+          "mean": 247.265,
+          "median": 247.265,
+          "min": 245.572,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "always-mounted/primary/wait": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 60284.211,
+          "mean": 60241.312,
+          "median": 60241.312,
+          "min": 60198.413,
+          "n": 2,
+          "samples_kind": "one per maintenance cycle",
+          "unit": "ms"
+        },
+        "idle/compact_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": [
+            529.8985,
+            545.56225
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 555.397,
+          "mean": 538.55575,
+          "median": 536.905,
+          "min": 525.016,
+          "n": 4,
+          "samples_kind": "one per compaction cycle",
+          "unit": "ms"
+        },
+        "idle/freed_bytes": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": [
+            42556416.0,
+            43118592.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 44716032.0,
+          "mean": 43101184.0,
+          "median": 42573824.0,
+          "min": 42541056.0,
+          "n": 4,
+          "samples_kind": "one per compaction cycle",
+          "unit": "bytes"
+        },
+        "idle/pause_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": [
+            529.8985,
+            545.56225
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 555.397,
+          "mean": 538.55575,
+          "median": 536.905,
+          "min": 525.016,
+          "n": 4,
+          "samples_kind": "one per compaction cycle",
+          "unit": "ms"
+        }
+      },
+      "n": 2,
+      "notes": [
+        "always-mounted pause is dominated by the ~60.2 s daemon idle wait, not by compact (~0.54-0.79 s)",
+        "control is the operator daemon-detach path (0.9-1.6 s pause)"
+      ],
+      "paired": {
+        "always-mounted/primary - control/pause_ms": {
+          "ci95_diff": null,
+          "definition": "a - b over matched cells; positive means a is larger",
+          "iqr_diff": null,
+          "max_diff": 60357.106,
+          "mean_diff": 59953.823,
+          "median_diff": 59953.823,
+          "min_diff": 59550.54,
+          "n": 2,
+          "negative": 0,
+          "positive": 2,
+          "unit": "ms",
+          "zero": 0
+        }
+      },
+      "receipt": "tools/paper/receipts/e5b2-pilot.json",
+      "scale": "pilot",
+      "scale_basis": "maintenance cycles per always-mounted variant",
+      "schema": "paper-e5b2/1"
+    },
+    "e6b-pilot": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "points": 5,
+        "totals": {
+          "ack": 30,
+          "acked_but_lost": 9,
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": 0,
+          "mixed": 0,
+          "new": 21,
+          "old": 9,
+          "unknown": 0
+        }
+      },
+      "instrument": {
+        "F3": "post-ACK SIGKILL (0.07-0.14 ms after ACK)",
+        "F5": "dm-flakey drop_writes on a 128 MiB loop device"
+      },
+      "metrics": {
+        "F3/postgresql-17/pg17/ack_rate": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 6,
+          "samples_kind": "expanded from ACK and attempt counts",
+          "unit": "fraction of attempts ACKed"
+        },
+        "F3/postgresql-17/pg17/recovery_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.329,
+          "min": null,
+          "n": 1,
+          "samples_kind": "mean over the point's fault runs",
+          "summary_only": true,
+          "summary_reason": "the receipt reports a mean recovery, not per-run samples",
+          "unit": "s"
+        },
+        "F3/postgresql-17/pg17/unknown_rate": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from Unknown and attempt counts",
+          "unit": "fraction of attempts Unknown"
+        },
+        "F3/sqlite/sqlite-normal/ack_rate": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 6,
+          "samples_kind": "expanded from ACK and attempt counts",
+          "unit": "fraction of attempts ACKed"
+        },
+        "F3/sqlite/sqlite-normal/recovery_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.126,
+          "min": null,
+          "n": 1,
+          "samples_kind": "mean over the point's fault runs",
+          "summary_only": true,
+          "summary_reason": "the receipt reports a mean recovery, not per-run samples",
+          "unit": "s"
+        },
+        "F3/sqlite/sqlite-normal/unknown_rate": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from Unknown and attempt counts",
+          "unit": "fraction of attempts Unknown"
+        },
+        "F5/sqlite/layerfs-store-normal/ack_rate": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 6,
+          "samples_kind": "expanded from ACK and attempt counts",
+          "unit": "fraction of attempts ACKed"
+        },
+        "F5/sqlite/layerfs-store-normal/recovery_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.473,
+          "min": null,
+          "n": 1,
+          "samples_kind": "mean over the point's fault runs",
+          "summary_only": true,
+          "summary_reason": "the receipt reports a mean recovery, not per-run samples",
+          "unit": "s"
+        },
+        "F5/sqlite/layerfs-store-normal/unknown_rate": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from Unknown and attempt counts",
+          "unit": "fraction of attempts Unknown"
+        },
+        "F5/sqlite/sqlite-full/ack_rate": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 6,
+          "samples_kind": "expanded from ACK and attempt counts",
+          "unit": "fraction of attempts ACKed"
+        },
+        "F5/sqlite/sqlite-full/recovery_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.138,
+          "min": null,
+          "n": 1,
+          "samples_kind": "mean over the point's fault runs",
+          "summary_only": true,
+          "summary_reason": "the receipt reports a mean recovery, not per-run samples",
+          "unit": "s"
+        },
+        "F5/sqlite/sqlite-full/unknown_rate": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from Unknown and attempt counts",
+          "unit": "fraction of attempts Unknown"
+        },
+        "F5/sqlite/sqlite-normal/ack_rate": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 6,
+          "samples_kind": "expanded from ACK and attempt counts",
+          "unit": "fraction of attempts ACKed"
+        },
+        "F5/sqlite/sqlite-normal/recovery_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.221,
+          "min": null,
+          "n": 1,
+          "samples_kind": "mean over the point's fault runs",
+          "summary_only": true,
+          "summary_reason": "the receipt reports a mean recovery, not per-run samples",
+          "unit": "s"
+        },
+        "F5/sqlite/sqlite-normal/unknown_rate": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from Unknown and attempt counts",
+          "unit": "fraction of attempts Unknown"
+        }
+      },
+      "n": 3,
+      "notes": [
+        "pilot: 3 hits + 3 controls per point, not the 480-run E6 matrix",
+        "zero mixed, duplicate and corruption outcomes in every point"
+      ],
+      "paired": {},
+      "points": [
+        {
+          "ack": 6,
+          "acked_but_lost": 0,
+          "attempts": 6,
+          "backend": "sqlite",
+          "commit_attempts": null,
+          "config": "sqlite-normal",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": null,
+          "mixed": 0,
+          "new": 6,
+          "old": 0,
+          "recovery_max_s": 0.139,
+          "recovery_s": 0.126,
+          "scenario": "F3",
+          "unknown": 0,
+          "verified_hits": 3
+        },
+        {
+          "ack": 6,
+          "acked_but_lost": 0,
+          "attempts": 6,
+          "backend": "postgresql-17",
+          "commit_attempts": null,
+          "config": "pg17",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": null,
+          "mixed": 0,
+          "new": 6,
+          "old": 0,
+          "recovery_max_s": 0.343,
+          "recovery_s": 0.329,
+          "scenario": "F3",
+          "unknown": 0,
+          "verified_hits": 3
+        },
+        {
+          "ack": 6,
+          "acked_but_lost": 3,
+          "attempts": 6,
+          "backend": "sqlite",
+          "commit_attempts": null,
+          "config": "sqlite-normal",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": null,
+          "mixed": 0,
+          "new": 3,
+          "old": 3,
+          "recovery_max_s": 0.436,
+          "recovery_s": 0.221,
+          "scenario": "F5",
+          "unknown": 0,
+          "verified_hits": 3
+        },
+        {
+          "ack": 6,
+          "acked_but_lost": 3,
+          "attempts": 6,
+          "backend": "sqlite",
+          "commit_attempts": null,
+          "config": "sqlite-full",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": null,
+          "mixed": 0,
+          "new": 3,
+          "old": 3,
+          "recovery_max_s": 0.182,
+          "recovery_s": 0.138,
+          "scenario": "F5",
+          "unknown": 0,
+          "verified_hits": 3
+        },
+        {
+          "ack": 6,
+          "acked_but_lost": 3,
+          "attempts": 6,
+          "backend": "sqlite",
+          "commit_attempts": null,
+          "config": "layerfs-store-normal",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": null,
+          "mixed": 0,
+          "new": 3,
+          "old": 3,
+          "recovery_max_s": 0.679,
+          "recovery_s": 0.473,
+          "scenario": "F5",
+          "unknown": 0,
+          "verified_hits": 3
+        }
+      ],
+      "receipt": "tools/paper/receipts/e6b-pilot.json",
+      "scale": "pilot",
+      "scale_basis": "fault hits per point (3 hits + 3 controls)",
+      "schema": "paper-e6b/1"
+    },
+    "e6b2-pilot": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "points": 4,
+        "totals": {
+          "ack": 41,
+          "acked_but_lost": 0,
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": 0,
+          "mixed": 0,
+          "new": 44,
+          "old": 10,
+          "unknown": 13
+        }
+      },
+      "instrument": {
+        "F1-pg": "block-before-commit; publisher SIGKILL 1.2-1.3 ms after the held COMMIT",
+        "F1-sqlite": "pre-commit client SIGKILL (4.5-4.8 ms after start)",
+        "F2-pg": "drop-after-commit (second COMMIT); proxy RST",
+        "F4-pg": "PostgreSQL process crash (not power loss)"
+      },
+      "metrics": {
+        "F1/postgresql-17/pg17/ack_rate": {
+          "ci95": [
+            0.166667,
+            0.833333
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.5,
+          "median": 0.5,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from ACK and attempt counts",
+          "unit": "fraction of attempts ACKed"
+        },
+        "F1/postgresql-17/pg17/recovery_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 3.172,
+          "min": null,
+          "n": 1,
+          "samples_kind": "mean over the point's fault runs",
+          "summary_only": true,
+          "summary_reason": "the receipt reports a mean recovery, not per-run samples",
+          "unit": "s"
+        },
+        "F1/postgresql-17/pg17/unknown_rate": {
+          "ci95": [
+            0.166667,
+            0.833333
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.5,
+          "median": 0.5,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from Unknown and attempt counts",
+          "unit": "fraction of attempts Unknown"
+        },
+        "F1/sqlite/sqlite-normal/ack_rate": {
+          "ci95": [
+            0.166667,
+            0.833333
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.5,
+          "median": 0.5,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from ACK and attempt counts",
+          "unit": "fraction of attempts ACKed"
+        },
+        "F1/sqlite/sqlite-normal/recovery_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.368,
+          "min": null,
+          "n": 1,
+          "samples_kind": "mean over the point's fault runs",
+          "summary_only": true,
+          "summary_reason": "the receipt reports a mean recovery, not per-run samples",
+          "unit": "s"
+        },
+        "F1/sqlite/sqlite-normal/unknown_rate": {
+          "ci95": [
+            0.166667,
+            0.833333
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.5,
+          "median": 0.5,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from Unknown and attempt counts",
+          "unit": "fraction of attempts Unknown"
+        },
+        "F2/postgresql-17/pg17/ack_rate": {
+          "ci95": [
+            0.166667,
+            0.833333
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.5,
+          "median": 0.5,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from ACK and attempt counts",
+          "unit": "fraction of attempts ACKed"
+        },
+        "F2/postgresql-17/pg17/recovery_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 3.652,
+          "min": null,
+          "n": 1,
+          "samples_kind": "mean over the point's fault runs",
+          "summary_only": true,
+          "summary_reason": "the receipt reports a mean recovery, not per-run samples",
+          "unit": "s"
+        },
+        "F2/postgresql-17/pg17/unknown_rate": {
+          "ci95": [
+            0.166667,
+            0.833333
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.5,
+          "median": 0.5,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from Unknown and attempt counts",
+          "unit": "fraction of attempts Unknown"
+        },
+        "F4/postgresql-17/pg17/ack_rate": {
+          "ci95": [
+            0.777778,
+            0.972222
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.888889,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 36,
+          "samples_kind": "expanded from ACK and attempt counts",
+          "unit": "fraction of attempts ACKed"
+        },
+        "F4/postgresql-17/pg17/recovery_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.118,
+          "min": null,
+          "n": 1,
+          "samples_kind": "mean over the point's fault runs",
+          "summary_only": true,
+          "summary_reason": "the receipt reports a mean recovery, not per-run samples",
+          "unit": "s"
+        },
+        "F4/postgresql-17/pg17/unknown_rate": {
+          "ci95": [
+            0.027778,
+            0.222222
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.111111,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 36,
+          "samples_kind": "expanded from Unknown and attempt counts",
+          "unit": "fraction of attempts Unknown"
+        }
+      },
+      "n": 3,
+      "notes": [
+        "pilot: 3 hits + 3 controls per point, not the 480-run E6 matrix",
+        "zero mixed, duplicate and corruption outcomes in every point"
+      ],
+      "paired": {},
+      "points": [
+        {
+          "ack": 3,
+          "acked_but_lost": 0,
+          "attempts": 6,
+          "backend": "sqlite",
+          "commit_attempts": null,
+          "config": "sqlite-normal",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": null,
+          "mixed": 0,
+          "new": 3,
+          "old": 3,
+          "recovery_max_s": 0.587,
+          "recovery_s": 0.368,
+          "scenario": "F1",
+          "unknown": 3,
+          "verified_hits": 3
+        },
+        {
+          "ack": 3,
+          "acked_but_lost": 0,
+          "attempts": 6,
+          "backend": "postgresql-17",
+          "commit_attempts": null,
+          "config": "pg17",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": null,
+          "mixed": 0,
+          "new": 3,
+          "old": 3,
+          "recovery_max_s": 4.728,
+          "recovery_s": 3.172,
+          "scenario": "F1",
+          "unknown": 3,
+          "verified_hits": 3
+        },
+        {
+          "ack": 3,
+          "acked_but_lost": 0,
+          "attempts": 6,
+          "backend": "postgresql-17",
+          "commit_attempts": null,
+          "config": "pg17",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": null,
+          "mixed": 0,
+          "new": 6,
+          "old": 0,
+          "recovery_max_s": 5.725,
+          "recovery_s": 3.652,
+          "scenario": "F2",
+          "unknown": 3,
+          "verified_hits": 3
+        },
+        {
+          "ack": 32,
+          "acked_but_lost": 0,
+          "attempts": 6,
+          "backend": "postgresql-17",
+          "commit_attempts": 36,
+          "config": "pg17",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": null,
+          "mixed": 0,
+          "new": 32,
+          "old": 4,
+          "recovery_max_s": 0.121,
+          "recovery_s": 0.118,
+          "scenario": "F4",
+          "unknown": 4,
+          "verified_hits": 3
+        }
+      ],
+      "receipt": "tools/paper/receipts/e6b2-pilot.json",
+      "scale": "pilot",
+      "scale_basis": "fault hits per point (3 hits + 3 controls)",
+      "schema": "paper-e6b2/1"
+    },
+    "e6b3-f5-errorwrites": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "configs": 2,
+        "instrument": "error_writes",
+        "totals": {
+          "ack": 9,
+          "acked_but_lost": 3,
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": 3,
+          "mixed": 0,
+          "new": 6,
+          "old": 6,
+          "unknown": 0
+        }
+      },
+      "instrument": {
+        "F5": "error_writes"
+      },
+      "metrics": {
+        "F5/sqlite/FULL/ack_rate": {
+          "ci95": [
+            0.166667,
+            0.833333
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.5,
+          "median": 0.5,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from counts and attempts",
+          "unit": "fraction of attempts ack"
+        },
+        "F5/sqlite/FULL/error_rate": {
+          "ci95": [
+            0.166667,
+            0.833333
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 0.5,
+          "median": 0.5,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from counts and attempts",
+          "unit": "fraction of attempts error"
+        },
+        "F5/sqlite/FULL/unknown_rate": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from counts and attempts",
+          "unit": "fraction of attempts unknown"
+        },
+        "F5/sqlite/NORMAL/ack_rate": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            1.0,
+            1.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 6,
+          "samples_kind": "expanded from counts and attempts",
+          "unit": "fraction of attempts ack"
+        },
+        "F5/sqlite/NORMAL/error_rate": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from counts and attempts",
+          "unit": "fraction of attempts error"
+        },
+        "F5/sqlite/NORMAL/unknown_rate": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            0.0,
+            0.0
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 6,
+          "samples_kind": "expanded from counts and attempts",
+          "unit": "fraction of attempts unknown"
+        }
+      },
+      "n": 3,
+      "notes": [
+        "instrument comparison on a 128 MiB loop device; not the final qualifying block device",
+        "NORMAL still ACKs a commit it loses under error_writes; FULL returns disk I/O error"
+      ],
+      "paired": {},
+      "points": [
+        {
+          "ack": 6,
+          "acked_but_lost": 3,
+          "attempts": 6,
+          "backend": "sqlite",
+          "config": "NORMAL",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": 0,
+          "mixed": 0,
+          "new": 3,
+          "old": 3,
+          "recovery_s": 0.754,
+          "scenario": "F5",
+          "synchronous": "NORMAL",
+          "unknown": 0,
+          "verified_hits": 3
+        },
+        {
+          "ack": 3,
+          "acked_but_lost": 0,
+          "attempts": 6,
+          "backend": "sqlite",
+          "config": "FULL",
+          "corruptions": 0,
+          "duplicates": 0,
+          "error": 3,
+          "mixed": 0,
+          "new": 3,
+          "old": 3,
+          "recovery_s": 0.287,
+          "scenario": "F5",
+          "synchronous": "FULL",
+          "unknown": 0,
+          "verified_hits": 3
+        }
+      ],
+      "receipt": "tools/paper/receipts/e6b3-f5-errorwrites.json",
+      "scale": "pilot",
+      "scale_basis": "fault hits per synchronous config",
+      "schema": "paper-e6b3/1"
+    },
+    "f1-cargo-fingerprint": {
+      "commit": "bdc36cc2",
+      "counts": {
+        "remount_rebuild_note": "receipt field 59.463 s; notes report 63.699 s and 59.463 s, N=2",
+        "root_cause": "LayerFS stores a file's mtime with its content version, not as independent metadata. A write that leaves the bytes unchanged (touch, or Cargo rewriting a build-script output with identical bytes) creates no new content version, so 'workspace commit' publishes no mtime change (it answers unchanged:true) and the next mount restores the old committed mtime. Cargo's freshness check compares dependency and output mtimes. After the tree is built at the mount path, the compiled build-script binary has new content (debug info embeds the mount path) and a new committed mtime (anyhow 20:36:29.545), while the build-script run output is byte-identical to the host-imported version and keeps the old mtime (20:35:04.718); after a remount Cargo logs 'dependency on `build_script_build` is newer than we are' for 14 build-script packages and rebuilds their dependents (65 of 132 units). FUSE granularity is not the cause: project init + mount preserved 7199/7199 file mtimes to the nanosecond, and touch works live in the mount; only commit/remount drops mtime-only changes.",
+        "workaround": "post-mount uniform target mtime normalisation: touch /tmp/ref && find target -type f -exec touch -r /tmp/ref {} + (one timestamp); durable alternative: cargo clean -p the 14 build-script packages before the first commit"
+      },
+      "metrics": {
+        "baseline_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 2.573,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single measurement",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "s"
+        },
+        "mount_warm_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 18.554,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single measurement",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "s"
+        },
+        "remount_rebuild_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 59.463,
+          "mean": 59.463,
+          "median": 59.463,
+          "min": 59.463,
+          "n": 1,
+          "samples_kind": "one stored remount rebuild (the notes report N=2: 63.699 s and 59.463 s; 65 of 132 units)",
+          "unit": "s"
+        },
+        "restored_warm_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 18.045,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single workaround measurement",
+          "summary_only": true,
+          "summary_reason": "single observation, no distribution",
+          "unit": "s"
+        }
+      },
+      "n": 1,
+      "notes": [
+        "LayerFS mtime semantics: unchanged-bytes writes publish no version; cargo rebuilds 65 units"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/f1-cargo-fingerprint.json",
+      "scale": "pilot",
+      "scale_basis": "one stored remount rebuild value (the notes report N=2)",
+      "schema": "paper-f1/1"
+    },
+    "p4b-rust-builds": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "cores": 88,
+        "median_clean_s": 0.373716,
+        "median_incremental_s": 0.339819,
+        "rustc": "1.85.1",
+        "tree_bytes": 38900
+      },
+      "metrics": {
+        "clean_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 0.433262,
+          "mean": 0.39205,
+          "median": 0.373716,
+          "min": 0.369172,
+          "n": 3,
+          "samples_kind": "3 clean builds",
+          "unit": "s"
+        },
+        "incremental_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 0.363239,
+          "mean": 0.340037,
+          "median": 0.339819,
+          "min": 0.317052,
+          "n": 3,
+          "samples_kind": "3 incremental builds",
+          "unit": "s"
+        }
+      },
+      "n": 3,
+      "notes": [
+        "toy P1 fixture (39 KB tree); cannot calibrate E3's Rust cost"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/p4b-rust-builds.json",
+      "scale": "pilot",
+      "scale_basis": "clean and incremental builds",
+      "schema": "paper-p4b/1"
+    },
+    "p4b2-real-rust": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "cores": 88,
+        "median_incremental_s": 81.045754,
+        "rustc": "1.85.1",
+        "target_bytes": 709625662
+      },
+      "metrics": {
+        "clean_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 148.882661,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single clean build",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "s"
+        },
+        "incremental_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": 81.968978,
+          "mean": 81.045754,
+          "median": 81.045754,
+          "min": 80.12253,
+          "n": 2,
+          "samples_kind": "2 incremental builds",
+          "unit": "s"
+        }
+      },
+      "n": 2,
+      "notes": [
+        "real 23-package workspace, 175 units; clean 148.9 s, warm 81 s"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/p4b2-real-rust.json",
+      "scale": "pilot",
+      "scale_basis": "incremental rebuilds",
+      "schema": "paper-p4b2/1"
+    },
+    "p4c-random-commit": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "files": 31,
+        "freed_bytes": 0,
+        "hundred_commits_s": 2.144,
+        "tree_bytes": 525459456
+      },
+      "metrics": {
+        "commit_ms": {
+          "ci95": [
+            16.64,
+            25.08
+          ],
+          "ci_method": "percentile bootstrap of the mean, 2000 resamples, seed 20261211",
+          "iqr": [
+            17.8,
+            19.9
+          ],
+          "iqr_method": "inclusive quartiles of the samples (statistics.quantiles n=4)",
+          "max": 29.8,
+          "mean": 20.12,
+          "median": 18.0,
+          "min": 15.1,
+          "n": 5,
+          "samples_kind": "5 commits in one session",
+          "unit": "ms"
+        },
+        "compact_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.338,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single compact",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "s"
+        },
+        "fork_ms": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 20.8,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single fork",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "ms"
+        },
+        "import_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 6.725,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single import",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "s"
+        }
+      },
+      "n": 1,
+      "notes": [
+        "one run; commit list pages at 79 items even with --limit 1000"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/p4c-random-commit.json",
+      "scale": "pilot",
+      "scale_basis": "one health-check session (commit latency has 5 samples inside it)",
+      "schema": "paper-p4c/1"
+    },
+    "w1a-multilib": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "clean_s": 49.837,
+        "incremental_s": 0.265,
+        "objects": 51,
+        "tree_bytes": 42505958,
+        "versions": {
+          "lua": "5.4.7",
+          "sqlite": "3.47.2",
+          "zlib": "1.3.1"
+        }
+      },
+      "metrics": {
+        "clean_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 49.837,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single clean build",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "s"
+        },
+        "incremental_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 0.265,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single incremental build",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "s"
+        }
+      },
+      "n": 1,
+      "notes": [
+        "single build measurement; oracle and negative control pass"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/w1a-multilib.json",
+      "scale": "pilot",
+      "scale_basis": "one build measurement",
+      "schema": "paper-w1a/1"
+    },
+    "w1b-rust": {
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "counts": {
+        "clean_s": 17.578851,
+        "crates": [
+          "shared",
+          "app-alpha",
+          "app-beta"
+        ],
+        "incremental_s": 2.662365,
+        "target_bytes": 535991203,
+        "tree_bytes": 138256393
+      },
+      "metrics": {
+        "clean_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 17.578851,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single clean build",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "s"
+        },
+        "incremental_s": {
+          "ci95": null,
+          "ci_method": null,
+          "iqr": null,
+          "iqr_method": null,
+          "max": null,
+          "mean": null,
+          "median": 2.662365,
+          "min": null,
+          "n": 1,
+          "samples_kind": "single incremental build",
+          "summary_only": true,
+          "summary_reason": "single observation",
+          "unit": "s"
+        }
+      },
+      "n": 1,
+      "notes": [
+        "single build measurement; oracle and negative control pass"
+      ],
+      "paired": {},
+      "receipt": "tools/paper/receipts/w1b-rust.json",
+      "scale": "pilot",
+      "scale_basis": "one build measurement",
+      "schema": "paper-w1b/1"
+    }
+  },
+  "inputs": {
+    "e2c-pilot.json": {
+      "bytes": 53984,
+      "commit": "bdc36cc2",
+      "schema": "paper-e2c/1",
+      "sha256": "e5b8bbb68e7a99841d7f7c2b3d1fd9f77f776dc1f47ed4f669a83c0c5a41f8da"
+    },
+    "e2r-netem.json": {
+      "bytes": 5055,
+      "commit": "bdc36cc2",
+      "schema": "paper-e2r/1",
+      "sha256": "4e8981ef5567b1ab62c1513010a933371123fbd06738b33c418d7464b0c75cd8"
+    },
+    "e2s-smoke.json": {
+      "bytes": 3365,
+      "commit": "bdc36cc2",
+      "schema": "paper-e2s/1",
+      "sha256": "2841126e15e7f6d722fbd3ac41502589904d2e91f21cd383137a9005cc444d7b"
+    },
+    "e3a-cases.json": {
+      "bytes": 224226,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e3a/1",
+      "sha256": "769f655573ee5d2482d79189260d863f1b7524633a616fb7856b02684cdcdc3a"
+    },
+    "e3c-full.json": {
+      "bytes": 16039,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e3c/1",
+      "sha256": "dcad680661a90496d3a363b44c195c8a767c64023a1f89632159e5d679d01f91"
+    },
+    "e3c2-real.json": {
+      "bytes": 19667,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e3c2/1",
+      "sha256": "2560c90fab81b41e0a4fe6572a5d9d2f46fddf73119f62fb8a262c335a8fa417"
+    },
+    "e3r-cases.json": {
+      "bytes": 332948,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e3r/1",
+      "sha256": "0a5eca8a0c8174843137760614c17d29a7e9b590cd40422897adeadf55f46591"
+    },
+    "e3s-host-smoke.json": {
+      "bytes": 3030,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e3s/1",
+      "sha256": "26862e9853e53cf91dee0df23a0aa0839a77d935529ed069b5b460d0e6334528"
+    },
+    "e4b-ablation.json": {
+      "bytes": 10439,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e4b/1",
+      "sha256": "fd143b11fbd14267847be6e56417a0bed7803f04bd9b238dbacd5d014934dbe1"
+    },
+    "e5b-pilot.json": {
+      "bytes": 31098,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e5b/1",
+      "sha256": "d9e3c9bf7f4a881d57dc67abc3e991bc2f65a69fc94edac87cc53cad5dbe72b8"
+    },
+    "e5b2-pilot.json": {
+      "bytes": 36589,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e5b2/1",
+      "sha256": "cc78d360a37285ebc98c75aaa5ff2ee99f90bcb1c93e9398cc7d5f1e54415505"
+    },
+    "e6b-pilot.json": {
+      "bytes": 6096,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e6b/1",
+      "sha256": "42117dc8209868c5d7e816324b7e9ed5bc8d394dfbb080a5bfedce7942f4941f"
+    },
+    "e6b2-pilot.json": {
+      "bytes": 11782,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e6b2/1",
+      "sha256": "d33598d7c15003d11c5ae9810b5c7a4751c1e5ac73f593b74b6569b74a88a906"
+    },
+    "e6b3-f5-errorwrites.json": {
+      "bytes": 4086,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-e6b3/1",
+      "sha256": "620047c52d97a88917de1ef052960d974b94b9ff9d534f63fa8631be23af9114"
+    },
+    "f1-cargo-fingerprint.json": {
+      "bytes": 5103,
+      "commit": "bdc36cc2",
+      "schema": "paper-f1/1",
+      "sha256": "eabd780c0acab90b229333dc587bd3a3e787a334d5e9ce3fa8966699593eda7d"
+    },
+    "h1-estimate.json": {
+      "bytes": 20362,
+      "commit": null,
+      "schema": "paper-h1/1",
+      "sha256": "81efecdca84502c2b94013d5c61479bff3005fdfd1421463bb6ec961d2699447"
+    },
+    "h1b-estimate.json": {
+      "bytes": 23351,
+      "commit": null,
+      "schema": "paper-h1b/1",
+      "sha256": "6740b0ec095f556c65d07ddbff22d65ec7543949941886a7c2a806343c190857"
+    },
+    "h4b-estimate.json": {
+      "bytes": 30104,
+      "commit": null,
+      "schema": "paper-h4b/1",
+      "sha256": "ce6824fc729e73b05a3f7224255bd7dd33521aa211e9afe239dbdd81d57ba288"
+    },
+    "p4b-rust-builds.json": {
+      "bytes": 1289,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-p4b/1",
+      "sha256": "c30f361d95e8e397360976d2bf6c7b6e085e992a8e674ee2eac13ff2c710b982"
+    },
+    "p4b2-real-rust.json": {
+      "bytes": 2364,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-p4b2/1",
+      "sha256": "3fa8ead39d351f6c95c9292d84d078a0f763f83cc76744bc6620b37e35b696d4"
+    },
+    "p4c-random-commit.json": {
+      "bytes": 1727,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-p4c/1",
+      "sha256": "75c76179e4e5fa0bba769ea3eac1e2e91d5bc1f1da3dcc670c3c055aeb0f2a15"
+    },
+    "w1a-multilib.json": {
+      "bytes": 2477,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-w1a/1",
+      "sha256": "08e9c7e29a06bba746524abb3bb05a45b8e2cd1cd517fc6500bb5bec87477c01"
+    },
+    "w1b-rust.json": {
+      "bytes": 25827,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-w1b/1",
+      "sha256": "2a201c93941e39cc58dab96c88d3fb5c61d6f71a256f5640a11ae72ef425b7c2"
+    },
+    "x1a-env-2026-12-11.json": {
+      "bytes": 4819,
+      "commit": null,
+      "schema": "paper-env/1",
+      "sha256": "9ffd13ef6e3fa1c74f7b63c730c22009355cc0738a50038ee5beebdfda8c13c4"
+    },
+    "x1b-build-2026-12-11.json": {
+      "bytes": 926,
+      "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+      "schema": "paper-build/1",
+      "sha256": "39aad5918c6dd1e443af87e524508d1f74f18b233f0a7e977fc38818b0de3fc2"
+    }
+  },
+  "method": {
+    "bootstrap_ci95": "percentile bootstrap of the mean, 2000 resamples, seed 20261211, when n>=5",
+    "iqr": "inclusive quartiles (statistics.quantiles n=4) when n>=4, else null",
+    "median": "statistics.median",
+    "paired_diff": "a - b over matched cells; positive means a is larger",
+    "rounding": "6 decimal places",
+    "scale_rule": "pilot when the independent replication count n<5, full otherwise"
+  },
+  "not_computable": [
+    "E3: the receipts keep total/mean/min/max per cell, not the 5 raw walls, so a per-cell IQR/CI of wall time is not computable; the stats aggregate the per-cell means.",
+    "E4: the receipts keep n/p50/p95/min/max/mean per system, not the 100 raw commit latencies, so a per-commit IQR/CI is not computable.",
+    "E5: Part A keeps one aggregate per K and reps=3; per-rep ops/s samples are not in the receipt, so the paired diffs align on K, not on matched reps.",
+    "E6: counts and mean recoveries are reported per point; per-run outcome vectors exist only in the raw evidence files referenced by the receipts, not in the receipts themselves.",
+    "E2c: only the last successful rep per cell is kept; N=2 is a pilot replication, not the 730-run E2 matrix.",
+    "E1: not run; no receipt exists, so no E1 table or statistics are produced."
+  ],
+  "schema": "paper-a1-stats/1"
+}
