@@ -1,0 +1,54 @@
+# Sets Track and Goal on the project board from an issue's labels
+# (tools/board.py, README.md "Labels that set the board"). It reads label and
+# parent data only: no text of an issue reaches the shell.
+name: board
+
+on:
+  issues:
+    types: [opened, reopened, closed, labeled, unlabeled]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Issue number; empty for every open issue
+        type: number
+      dry_run:
+        description: Print what would change; change nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+# One run at a time for each issue. Each run reads the labels as they are when
+# it starts, so a waiting run that is replaced by a newer one loses nothing. A
+# dry run has a group of its own, so that it never takes a real run's place.
+concurrency:
+  group: board-${{ github.event.issue.number || inputs.number || 'all' }}${{ inputs.dry_run && '-dry' || '' }}
+  cancel-in-progress: false
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    # Holds BOARD_TOKEN, and only gives it to runs from main.
+    environment: board
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: tools/board.py
+          sparse-checkout-cone-mode: false
+      - name: Set Track and Goal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Can edit the organization's projects; github.token cannot.
+          BOARD_TOKEN: ${{ secrets.BOARD_TOKEN }}
+          NUMBER: ${{ github.event.issue.number || inputs.number }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -- --all
+          if [ -n "$NUMBER" ] && [ "$NUMBER" != 0 ]; then set -- --number "$NUMBER"; fi
+          if [ "$DRY_RUN" = true ]; then set -- "$@" --dry-run; fi
+          python3 tools/board.py "$@"
