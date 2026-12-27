@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="560" viewBox="0 0 1020 560" role="img">
+  <title>Cost model: node-hours per experiment, measured versus modelled</title>
+  <desc>198.7 node-hours total; E3-E6 measured (29.39 NH), E1 and E2 modelled (169.31 NH).</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="40.0" y="34.0" font-family="sans-serif" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="start">Cost model — node-hours per experiment, measured versus modelled</text>
+  <text x="40.0" y="56.0" font-family="sans-serif" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">H4d v5: 198.7 NH / 11.41 d total; 29.39 NH (14.8%) is measured campaign wall, the rest is modelled</text>
+  <line x1="120.0" y1="430.0" x2="720.0" y2="430.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="112.0" y="434.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">0</text>
+  <line x1="120.0" y1="366.0" x2="720.0" y2="366.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="112.0" y="370.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">40</text>
+  <line x1="120.0" y1="302.0" x2="720.0" y2="302.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="112.0" y="306.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">80</text>
+  <line x1="120.0" y1="238.0" x2="720.0" y2="238.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="112.0" y="242.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">120</text>
+  <line x1="120.0" y1="174.0" x2="720.0" y2="174.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="112.0" y="178.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">160</text>
+  <line x1="120.0" y1="110.0" x2="720.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="112.0" y="114.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">200</text>
+  <line x1="120.0" y1="110.0" x2="120.0" y2="430.0" stroke="#374151" stroke-width="1.4"/>
+  <line x1="120.0" y1="430.0" x2="720.0" y2="430.0" stroke="#374151" stroke-width="1.4"/>
+  <text x="66.0" y="270.0" font-family="sans-serif" font-size="11" fill="#374151" font-weight="normal" text-anchor="middle" transform="rotate(-90 66.0 270.0)">node-hours (NH)</text>
+  <rect x="138.0" y="170.2" width="64.0" height="259.8" fill="#a5b4fc" stroke="#6366f1" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="170.0" y="164.2" font-family="sans-serif" font-size="10" fill="#111827" font-weight="bold" text-anchor="middle">162.4</text>
+  <text x="170.0" y="452.0" font-family="sans-serif" font-size="12" fill="#111827" font-weight="normal" text-anchor="middle">E1</text>
+  <text x="170.0" y="468.0" font-family="sans-serif" font-size="9" fill="#6b7280" font-weight="normal" text-anchor="middle">81.7%</text>
+  <text x="170.0" y="482.0" font-family="sans-serif" font-size="9" fill="#6366f1" font-weight="normal" text-anchor="middle">modelled</text>
+  <rect x="238.0" y="418.9" width="64.0" height="11.1" fill="#a5b4fc" stroke="#6366f1" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="270.0" y="412.9" font-family="sans-serif" font-size="10" fill="#111827" font-weight="bold" text-anchor="middle">6.95</text>
+  <text x="270.0" y="452.0" font-family="sans-serif" font-size="12" fill="#111827" font-weight="normal" text-anchor="middle">E2</text>
+  <text x="270.0" y="468.0" font-family="sans-serif" font-size="9" fill="#6b7280" font-weight="normal" text-anchor="middle">3.5%</text>
+  <text x="270.0" y="482.0" font-family="sans-serif" font-size="9" fill="#6366f1" font-weight="normal" text-anchor="middle">modelled</text>
+  <rect x="338.0" y="426.9" width="64.0" height="3.1" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="370.0" y="420.9" font-family="sans-serif" font-size="10" fill="#111827" font-weight="bold" text-anchor="middle">1.91</text>
+  <text x="370.0" y="452.0" font-family="sans-serif" font-size="12" fill="#111827" font-weight="normal" text-anchor="middle">E3</text>
+  <text x="370.0" y="468.0" font-family="sans-serif" font-size="9" fill="#6b7280" font-weight="normal" text-anchor="middle">1.0%</text>
+  <text x="370.0" y="482.0" font-family="sans-serif" font-size="9" fill="#1d4ed8" font-weight="normal" text-anchor="middle">measured</text>
+  <rect x="438.0" y="429.2" width="64.0" height="0.8" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="470.0" y="423.2" font-family="sans-serif" font-size="10" fill="#111827" font-weight="bold" text-anchor="middle">0.47</text>
+  <text x="470.0" y="452.0" font-family="sans-serif" font-size="12" fill="#111827" font-weight="normal" text-anchor="middle">E4</text>
+  <text x="470.0" y="468.0" font-family="sans-serif" font-size="9" fill="#6b7280" font-weight="normal" text-anchor="middle">0.2%</text>
+  <text x="470.0" y="482.0" font-family="sans-serif" font-size="9" fill="#1d4ed8" font-weight="normal" text-anchor="middle">measured</text>
+  <rect x="538.0" y="389.0" width="64.0" height="41.0" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="570.0" y="383.0" font-family="sans-serif" font-size="10" fill="#111827" font-weight="bold" text-anchor="middle">25.6</text>
+  <text x="570.0" y="452.0" font-family="sans-serif" font-size="12" fill="#111827" font-weight="normal" text-anchor="middle">E5</text>
+  <text x="570.0" y="468.0" font-family="sans-serif" font-size="9" fill="#6b7280" font-weight="normal" text-anchor="middle">12.9%</text>
+  <text x="570.0" y="482.0" font-family="sans-serif" font-size="9" fill="#1d4ed8" font-weight="normal" text-anchor="middle">measured</text>
+  <rect x="638.0" y="427.8" width="64.0" height="2.2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="670.0" y="421.8" font-family="sans-serif" font-size="10" fill="#111827" font-weight="bold" text-anchor="middle">1.40</text>
+  <text x="670.0" y="452.0" font-family="sans-serif" font-size="12" fill="#111827" font-weight="normal" text-anchor="middle">E6</text>
+  <text x="670.0" y="468.0" font-family="sans-serif" font-size="9" fill="#6b7280" font-weight="normal" text-anchor="middle">0.7%</text>
+  <text x="670.0" y="482.0" font-family="sans-serif" font-size="9" fill="#1d4ed8" font-weight="normal" text-anchor="middle">measured</text>
+  <rect x="760.0" y="110.0" width="200.0" height="320.0" fill="#e0e7ff" stroke="none" stroke-width="0"/>
+  <rect x="760.0" y="382.7" width="200.0" height="47.3" fill="#2563eb" stroke="none" stroke-width="0"/>
+  <text x="860.0" y="96.0" font-family="sans-serif" font-size="12" fill="#111827" font-weight="normal" text-anchor="middle">total split</text>
+  <text x="860.0" y="374.7" font-family="sans-serif" font-size="10" fill="#1d4ed8" font-weight="normal" text-anchor="middle">measured 29.4 NH (14.8%)</text>
+  <text x="860.0" y="128.0" font-family="sans-serif" font-size="10" fill="#4338ca" font-weight="normal" text-anchor="middle">modelled 169.3 NH</text>
+  <rect x="40.0" y="506.0" width="13.0" height="13.0" fill="#2563eb" stroke="none" stroke-width="0"/>
+  <text x="58.0" y="517.0" font-family="sans-serif" font-size="11" fill="#374151" font-weight="normal" text-anchor="start">measured campaign wall</text>
+  <rect x="290.0" y="506.0" width="13.0" height="13.0" fill="#a5b4fc" stroke="none" stroke-width="0"/>
+  <text x="308.0" y="517.0" font-family="sans-serif" font-size="11" fill="#374151" font-weight="normal" text-anchor="start">modelled (E1, E2)</text>
+  <text x="40.0" y="542.0" font-family="sans-serif" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="start">E1 (162.36 NH, modelled) is 81.7% of the total and 96% of what is still modelled; E2 is 6.95-7.49 NH. E3-E6 are charged at their measured campaign wall.</text>
+</svg>

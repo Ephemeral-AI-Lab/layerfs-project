@@ -1,0 +1,861 @@
+{
+ "schema": "paper-w1b/1",
+ "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+ "crates": [
+  {
+   "name": "shared",
+   "version": "0.1.0",
+   "path": "crates/shared",
+   "deps": [
+    "serde",
+    "serde_json"
+   ]
+  },
+  {
+   "name": "app-alpha",
+   "version": "0.1.0",
+   "path": "crates/app-alpha",
+   "deps": [
+    "anyhow",
+    "clap",
+    "rand",
+    "rayon",
+    "regex",
+    "sha2",
+    "shared"
+   ]
+  },
+  {
+   "name": "app-beta",
+   "version": "0.1.0",
+   "path": "crates/app-beta",
+   "deps": [
+    "anyhow",
+    "base64",
+    "chrono",
+    "futures",
+    "indexmap",
+    "serde_json",
+    "shared",
+    "tokio",
+    "tokio-util",
+    "tracing",
+    "tracing-subscriber",
+    "url",
+    "uuid"
+   ]
+  }
+ ],
+ "vendored": [
+  {
+   "name": "addr2line",
+   "version": "0.24.2",
+   "sha256": "dfbe277e56a376000877090da837660b4427aad530e3028d44e0bffe4f89a1c1"
+  },
+  {
+   "name": "adler2",
+   "version": "2.0.0",
+   "sha256": "512761e0bb2578dd7380c6baaa0f4ce03e84f95e960231d1dec8bf4d7d6e2627"
+  },
+  {
+   "name": "aho-corasick",
+   "version": "1.1.3",
+   "sha256": "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"
+  },
+  {
+   "name": "android-tzdata",
+   "version": "0.1.1",
+   "sha256": "e999941b234f3131b00bc13c22d06e8c5ff726d1b6318ac7eb276997bbb4fef0"
+  },
+  {
+   "name": "android_system_properties",
+   "version": "0.1.5",
+   "sha256": "819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311"
+  },
+  {
+   "name": "anstream",
+   "version": "0.6.18",
+   "sha256": "8acc5369981196006228e28809f761875c0327210a891e941f4c683b3a99529b"
+  },
+  {
+   "name": "anstyle",
+   "version": "1.0.10",
+   "sha256": "55cc3b69f167a1ef2e161439aa98aed94e6028e5f9a59be9a6ffb47aef1651f9"
+  },
+  {
+   "name": "anstyle-parse",
+   "version": "0.2.6",
+   "sha256": "3b2d16507662817a6a20a9ea92df6652ee4f94f914589377d69f3b21bc5798a9"
+  },
+  {
+   "name": "anstyle-query",
+   "version": "1.1.2",
+   "sha256": "79947af37f4177cfead1110013d678905c37501914fba0efea834c3fe9a8d60c"
+  },
+  {
+   "name": "anstyle-wincon",
+   "version": "3.0.7",
+   "sha256": "ca3534e77181a9cc07539ad51f2141fe32f6c3ffd4df76db8ad92346b003ae4e"
+  },
+  {
+   "name": "anyhow",
+   "version": "1.0.98",
+   "sha256": "e16d2d3311acee920a9eb8d33b8cbc1787ce4a264e85f964c2404b969bdcd487"
+  },
+  {
+   "name": "autocfg",
+   "version": "1.5.1",
+   "sha256": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+  },
+  {
+   "name": "backtrace",
+   "version": "0.3.75",
+   "sha256": "6806a6321ec58106fea15becdad98371e28d92ccbc7c8f1b3b6dd724fe8f1002"
+  },
+  {
+   "name": "base64",
+   "version": "0.22.1",
+   "sha256": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+  },
+  {
+   "name": "block-buffer",
+   "version": "0.10.4",
+   "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+  },
+  {
+   "name": "bumpalo",
+   "version": "3.20.3",
+   "sha256": "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+  },
+  {
+   "name": "bytes",
+   "version": "1.12.1",
+   "sha256": "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
+  },
+  {
+   "name": "cc",
+   "version": "1.4.5",
+   "sha256": "005ec2760ca554fae18df7a11195552ec576cd665632a881bc011d5bb2fd4d80"
+  },
+  {
+   "name": "cfg-if",
+   "version": "1.0.4",
+   "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+  },
+  {
+   "name": "chrono",
+   "version": "0.4.41",
+   "sha256": "c469d952047f47f91b68d1cba3f10d63c11d73e4636f24f08daf0278abf01c4d"
+  },
+  {
+   "name": "clap",
+   "version": "4.5.38",
+   "sha256": "ed93b9805f8ba930df42c2590f05453d5ec36cbb85d018868a5b24d31f6ac000"
+  },
+  {
+   "name": "clap_builder",
+   "version": "4.5.38",
+   "sha256": "379026ff283facf611b0ea629334361c4211d1b12ee01024eec1591133b04120"
+  },
+  {
+   "name": "clap_derive",
+   "version": "4.5.32",
+   "sha256": "09176aae279615badda0765c0c0b3f6ed53f4709118af73cf4655d85d1530cd7"
+  },
+  {
+   "name": "clap_lex",
+   "version": "0.7.4",
+   "sha256": "f46ad14479a25103f283c0f10005961cf086d8dc42205bb44c46ac563475dca6"
+  },
+  {
+   "name": "colorchoice",
+   "version": "1.0.3",
+   "sha256": "5b63caa9aa9397e2d9480a9b13673856c78d8ac123288526c37d7839f2a86990"
+  },
+  {
+   "name": "core-foundation-sys",
+   "version": "0.8.7",
+   "sha256": "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
+  },
+  {
+   "name": "cpufeatures",
+   "version": "0.2.17",
+   "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+  },
+  {
+   "name": "crossbeam-deque",
+   "version": "0.8.6",
+   "sha256": "9dd111b7b7f7d55b72c0a6ae361660ee5853c9af73f70c3c2ef6858b950e2e51"
+  },
+  {
+   "name": "crossbeam-epoch",
+   "version": "0.9.18",
+   "sha256": "5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e"
+  },
+  {
+   "name": "crossbeam-utils",
+   "version": "0.8.21",
+   "sha256": "d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28"
+  },
+  {
+   "name": "crypto-common",
+   "version": "0.1.7",
+   "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+  },
+  {
+   "name": "digest",
+   "version": "0.10.7",
+   "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+  },
+  {
+   "name": "displaydoc",
+   "version": "0.2.5",
+   "sha256": "97369cbbc041bc366949bc74d34658d6cda5621039731c6310521892a3a20ae0"
+  },
+  {
+   "name": "either",
+   "version": "1.15.0",
+   "sha256": "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
+  },
+  {
+   "name": "equivalent",
+   "version": "1.0.2",
+   "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+  },
+  {
+   "name": "find-msvc-tools",
+   "version": "0.1.12",
+   "sha256": "3e0f1c7c3a72c66fd80abe965175f7523475c0489a87d3ff9d6e8c87d87a9d2d"
+  },
+  {
+   "name": "form_urlencoded",
+   "version": "1.2.1",
+   "sha256": "e13624c2627564efccf4934284bdd98cbaa14e79b0b5a141218e507b3a823456"
+  },
+  {
+   "name": "futures",
+   "version": "0.3.31",
+   "sha256": "65bc07b1a8bc7c85c5f2e110c476c7389b4554ba72af57d8445ea63a576b0876"
+  },
+  {
+   "name": "futures-channel",
+   "version": "0.3.34",
+   "sha256": "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
+  },
+  {
+   "name": "futures-core",
+   "version": "0.3.34",
+   "sha256": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
+  },
+  {
+   "name": "futures-executor",
+   "version": "0.3.31",
+   "sha256": "1e28d1d997f585e54aebc3f97d39e72338912123a67330d723fdbb564d646c9f"
+  },
+  {
+   "name": "futures-io",
+   "version": "0.3.31",
+   "sha256": "9e5c1b78ca4aae1ac06c48a526a655760685149f0d465d21f37abfe57ce075c6"
+  },
+  {
+   "name": "futures-macro",
+   "version": "0.3.31",
+   "sha256": "162ee34ebcb7c64a8abebc059ce0fee27c2262618d7b60ed8faf72fef13c3650"
+  },
+  {
+   "name": "futures-sink",
+   "version": "0.3.34",
+   "sha256": "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
+  },
+  {
+   "name": "futures-task",
+   "version": "0.3.34",
+   "sha256": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
+  },
+  {
+   "name": "futures-util",
+   "version": "0.3.31",
+   "sha256": "9fa08315bb612088cc391249efdc3bc77536f16c91f6cf495e6fbe85b20a4a81"
+  },
+  {
+   "name": "generic-array",
+   "version": "0.14.7",
+   "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+  },
+  {
+   "name": "getrandom",
+   "version": "0.2.17",
+   "sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+  },
+  {
+   "name": "getrandom",
+   "version": "0.3.3",
+   "sha256": "26145e563e54f2cadc477553f1ec5ee650b00862f0a58bcd12cbdc5f0ea2d2f4"
+  },
+  {
+   "name": "gimli",
+   "version": "0.31.1",
+   "sha256": "07e28edb80900c19c28f1072f2e8aeca7fa06b23cd4169cefe1af5aa3260783f"
+  },
+  {
+   "name": "hashbrown",
+   "version": "0.15.3",
+   "sha256": "84b26c544d002229e640969970a2e74021aadf6e2f96372b9c58eff97de08eb3"
+  },
+  {
+   "name": "heck",
+   "version": "0.5.0",
+   "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+  },
+  {
+   "name": "iana-time-zone",
+   "version": "0.1.63",
+   "sha256": "b0c919e5debc312ad217002b8048a17b7d83f80703865bbfcfebb0458b0b27d8"
+  },
+  {
+   "name": "iana-time-zone-haiku",
+   "version": "0.1.2",
+   "sha256": "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f"
+  },
+  {
+   "name": "icu_collections",
+   "version": "2.0.0",
+   "sha256": "200072f5d0e3614556f94a9930d5dc3e0662a652823904c3a75dc3b0af7fee47"
+  },
+  {
+   "name": "icu_locale_core",
+   "version": "2.0.0",
+   "sha256": "0cde2700ccaed3872079a65fb1a78f6c0a36c91570f28755dda67bc8f7d9f00a"
+  },
+  {
+   "name": "icu_normalizer",
+   "version": "2.0.0",
+   "sha256": "436880e8e18df4d7bbc06d58432329d6458cc84531f7ac5f024e93deadb37979"
+  },
+  {
+   "name": "icu_normalizer_data",
+   "version": "2.0.0",
+   "sha256": "00210d6893afc98edb752b664b8890f0ef174c8adbb8d0be9710fa66fbbf72d3"
+  },
+  {
+   "name": "icu_properties",
+   "version": "2.0.1",
+   "sha256": "016c619c1eeb94efb86809b015c58f479963de65bdb6253345c1a1276f22e32b"
+  },
+  {
+   "name": "icu_properties_data",
+   "version": "2.0.1",
+   "sha256": "298459143998310acd25ffe6810ed544932242d3f07083eee1084d83a71bd632"
+  },
+  {
+   "name": "icu_provider",
+   "version": "2.0.0",
+   "sha256": "03c80da27b5f4187909049ee2d72f276f0d9f99a42c306bd0131ecfe04d8e5af"
+  },
+  {
+   "name": "idna",
+   "version": "1.0.3",
+   "sha256": "686f825264d630750a544639377bae737628043f20d38bbc029e8f29ea968a7e"
+  },
+  {
+   "name": "idna_adapter",
+   "version": "1.2.1",
+   "sha256": "3acae9609540aa318d1bc588455225fb2085b9ed0c4f6bd0d9d5bcd86f1a0344"
+  },
+  {
+   "name": "indexmap",
+   "version": "2.9.0",
+   "sha256": "cea70ddb795996207ad57735b50c5982d8844f38ba9ee5f1aedcfb708a2aa11e"
+  },
+  {
+   "name": "is_terminal_polyfill",
+   "version": "1.70.1",
+   "sha256": "7943c866cc5cd64cbc25b2e01621d07fa8eb2a1a23160ee81ce38704e97b8ecf"
+  },
+  {
+   "name": "itoa",
+   "version": "1.0.15",
+   "sha256": "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
+  },
+  {
+   "name": "js-sys",
+   "version": "0.3.107",
+   "sha256": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a"
+  },
+  {
+   "name": "lazy_static",
+   "version": "1.5.0",
+   "sha256": "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
+  },
+  {
+   "name": "libc",
+   "version": "0.2.189",
+   "sha256": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
+  },
+  {
+   "name": "litemap",
+   "version": "0.8.0",
+   "sha256": "241eaef5fd12c88705a01fc1066c48c4b36e0dd4377dcdc7ec3942cea7a69956"
+  },
+  {
+   "name": "log",
+   "version": "0.4.34",
+   "sha256": "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
+  },
+  {
+   "name": "matchers",
+   "version": "0.1.0",
+   "sha256": "8263075bb86c5a1b1427b5ae862e8889656f126e9f77c484496e8b47cf5c5558"
+  },
+  {
+   "name": "memchr",
+   "version": "2.8.3",
+   "sha256": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+  },
+  {
+   "name": "miniz_oxide",
+   "version": "0.8.8",
+   "sha256": "3be647b768db090acb35d5ec5db2b0e1f1de11133ca123b9eacf5137868f892a"
+  },
+  {
+   "name": "num-traits",
+   "version": "0.2.19",
+   "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+  },
+  {
+   "name": "object",
+   "version": "0.36.7",
+   "sha256": "62948e14d923ea95ea2c7c86c71013138b66525b86bdc08d2dcc262bdb497b87"
+  },
+  {
+   "name": "once_cell",
+   "version": "1.21.4",
+   "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+  },
+  {
+   "name": "percent-encoding",
+   "version": "2.3.2",
+   "sha256": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+  },
+  {
+   "name": "pin-project-lite",
+   "version": "0.2.17",
+   "sha256": "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+  },
+  {
+   "name": "pin-utils",
+   "version": "0.1.0",
+   "sha256": "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
+  },
+  {
+   "name": "potential_utf",
+   "version": "0.1.2",
+   "sha256": "e5a7c30837279ca13e7c867e9e40053bc68740f988cb07f7ca6df43cc734b585"
+  },
+  {
+   "name": "ppv-lite86",
+   "version": "0.2.21",
+   "sha256": "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9"
+  },
+  {
+   "name": "proc-macro2",
+   "version": "1.0.107",
+   "sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+  },
+  {
+   "name": "quote",
+   "version": "1.0.47",
+   "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+  },
+  {
+   "name": "r-efi",
+   "version": "5.3.0",
+   "sha256": "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
+  },
+  {
+   "name": "rand",
+   "version": "0.8.5",
+   "sha256": "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
+  },
+  {
+   "name": "rand_chacha",
+   "version": "0.3.1",
+   "sha256": "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
+  },
+  {
+   "name": "rand_core",
+   "version": "0.6.4",
+   "sha256": "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+  },
+  {
+   "name": "rayon",
+   "version": "1.10.0",
+   "sha256": "b418a60154510ca1a002a752ca9714984e21e4241e804d32555251faf8b78ffa"
+  },
+  {
+   "name": "rayon-core",
+   "version": "1.12.1",
+   "sha256": "1465873a3dfdaa8ae7cb14b4383657caab0b3e8a0aa9ae8e04b044854c8dfce2"
+  },
+  {
+   "name": "regex",
+   "version": "1.11.1",
+   "sha256": "b544ef1b4eac5dc2db33ea63606ae9ffcfac26c1416a2806ae0bf5f56b201191"
+  },
+  {
+   "name": "regex-automata",
+   "version": "0.1.10",
+   "sha256": "6c230d73fb8d8c1b9c0b3135c5142a8acee3a0558fb8db5cf1cb65f8d7862132"
+  },
+  {
+   "name": "regex-automata",
+   "version": "0.4.9",
+   "sha256": "809e8dc61f6de73b46c85f4c96486310fe304c434cfa43669d7b40f711150908"
+  },
+  {
+   "name": "regex-syntax",
+   "version": "0.6.29",
+   "sha256": "f162c6dd7b008981e4d40210aca20b4bd0f9b60ca9271061b07f78537722f2e1"
+  },
+  {
+   "name": "regex-syntax",
+   "version": "0.8.5",
+   "sha256": "2b15c43186be67a4fd63bee50d0303afffcef381492ebe2c5d87f324e1b8815c"
+  },
+  {
+   "name": "rustc-demangle",
+   "version": "0.1.24",
+   "sha256": "719b953e2095829ee67db738b3bfa9fa368c94900df327b3f07fe6e794d2fe1f"
+  },
+  {
+   "name": "rustversion",
+   "version": "1.0.23",
+   "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+  },
+  {
+   "name": "ryu",
+   "version": "1.0.20",
+   "sha256": "28d3b2b1366ec20994f1fd18c3c594f05c5dd4bc44d8bb0c1c632c8d6829481f"
+  },
+  {
+   "name": "serde",
+   "version": "1.0.219",
+   "sha256": "5f0e2c6ed6606019b4e29e69dbaba95b11854410e5347d525002456dbbb786b6"
+  },
+  {
+   "name": "serde_derive",
+   "version": "1.0.219",
+   "sha256": "5b0276cf7f2c73365f7157c8123c21cd9a50fbbd844757af28ca1f5925fc2a00"
+  },
+  {
+   "name": "serde_json",
+   "version": "1.0.140",
+   "sha256": "20068b6e96dc6c9bd23e01df8827e6c7e1f2fddd43c21810382803c136b99373"
+  },
+  {
+   "name": "sha2",
+   "version": "0.10.9",
+   "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+  },
+  {
+   "name": "sharded-slab",
+   "version": "0.1.7",
+   "sha256": "f40ca3c46823713e0d4209592e8d6e826aa57e928f09752619fc696c499637f6"
+  },
+  {
+   "name": "shlex",
+   "version": "2.0.1",
+   "sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+  },
+  {
+   "name": "slab",
+   "version": "0.4.12",
+   "sha256": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+  },
+  {
+   "name": "smallvec",
+   "version": "1.16.0",
+   "sha256": "b9be42f50aa861c555654aa3a37f52f4b1074bacf4e48fe0ef7fa584e80f1f0f"
+  },
+  {
+   "name": "stable_deref_trait",
+   "version": "1.2.0",
+   "sha256": "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3"
+  },
+  {
+   "name": "strsim",
+   "version": "0.11.1",
+   "sha256": "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
+  },
+  {
+   "name": "syn",
+   "version": "2.0.119",
+   "sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+  },
+  {
+   "name": "syn",
+   "version": "3.0.5",
+   "sha256": "12df2e0110f65b775f769bb17ef989067a1d931b2eb822bd4346631eeada89f9"
+  },
+  {
+   "name": "synstructure",
+   "version": "0.13.2",
+   "sha256": "728a70f3dbaf5bab7f0c4b1ac8d7ae5ea60a4b5549c8a5914361c99147a709d2"
+  },
+  {
+   "name": "thread_local",
+   "version": "1.1.8",
+   "sha256": "8b9ef9bad013ada3808854ceac7b46812a6465ba368859a37e2100283d2d719c"
+  },
+  {
+   "name": "tinystr",
+   "version": "0.8.1",
+   "sha256": "5d4f6d1145dcb577acf783d4e601bc1d76a13337bb54e6233add580b07344c8b"
+  },
+  {
+   "name": "tokio",
+   "version": "1.45.0",
+   "sha256": "2513ca694ef9ede0fb23fe71a4ee4107cb102b9dc1930f6d0fd77aae068ae165"
+  },
+  {
+   "name": "tokio-macros",
+   "version": "2.5.0",
+   "sha256": "6e06d43f1345a3bcd39f6a56dbb7dcab2ba47e68e8ac134855e7e2bdbaf8cab8"
+  },
+  {
+   "name": "tokio-util",
+   "version": "0.7.15",
+   "sha256": "66a539a9ad6d5d281510d5bd368c973d636c02dbf8a67300bfb6b950696ad7df"
+  },
+  {
+   "name": "tracing",
+   "version": "0.1.41",
+   "sha256": "784e0ac535deb450455cbfa28a6f0df145ea1bb7ae51b821cf5e7927fdcfbdd0"
+  },
+  {
+   "name": "tracing-attributes",
+   "version": "0.1.28",
+   "sha256": "395ae124c09f9e6918a2310af6038fba074bcf474ac352496d5910dd59a2226d"
+  },
+  {
+   "name": "tracing-core",
+   "version": "0.1.33",
+   "sha256": "e672c95779cf947c5311f83787af4fa8fffd12fb27e4993211a84bdfd9610f9c"
+  },
+  {
+   "name": "tracing-subscriber",
+   "version": "0.3.19",
+   "sha256": "e8189decb5ac0fa7bc8b96b7cb9b2701d60d48805aca84a238004d665fcc4008"
+  },
+  {
+   "name": "typenum",
+   "version": "1.20.1",
+   "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+  },
+  {
+   "name": "unicode-ident",
+   "version": "1.0.24",
+   "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+  },
+  {
+   "name": "url",
+   "version": "2.5.4",
+   "sha256": "32f8b686cadd1473f4bd0117a5d28d36b1ade384ea9b5069a1c40aefed7fda60"
+  },
+  {
+   "name": "utf8_iter",
+   "version": "1.0.4",
+   "sha256": "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"
+  },
+  {
+   "name": "utf8parse",
+   "version": "0.2.2",
+   "sha256": "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+  },
+  {
+   "name": "uuid",
+   "version": "1.16.0",
+   "sha256": "458f7a779bf54acc9f347480ac654f68407d3aab21269a6e3c9f922acd9e2da9"
+  },
+  {
+   "name": "version_check",
+   "version": "0.9.5",
+   "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+  },
+  {
+   "name": "wasi",
+   "version": "0.11.1+wasi-snapshot-preview1",
+   "sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+  },
+  {
+   "name": "wasi",
+   "version": "0.14.7+wasi-0.2.4",
+   "sha256": "883478de20367e224c0090af9cf5f9fa85bed63a95c1abf3afc5c083ebc06e8c"
+  },
+  {
+   "name": "wasip2",
+   "version": "1.0.4+wasi-0.2.12",
+   "sha256": "b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487"
+  },
+  {
+   "name": "wasm-bindgen",
+   "version": "0.2.130",
+   "sha256": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c"
+  },
+  {
+   "name": "wasm-bindgen-macro",
+   "version": "0.2.130",
+   "sha256": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9"
+  },
+  {
+   "name": "wasm-bindgen-macro-support",
+   "version": "0.2.130",
+   "sha256": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a"
+  },
+  {
+   "name": "wasm-bindgen-shared",
+   "version": "0.2.130",
+   "sha256": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
+  },
+  {
+   "name": "windows-core",
+   "version": "0.61.2",
+   "sha256": "c0fdd3ddb90610c7638aa2b3a3ab2904fb9e5cdbecc643ddb3647212781c4ae3"
+  },
+  {
+   "name": "windows-implement",
+   "version": "0.60.0",
+   "sha256": "a47fddd13af08290e67f4acabf4b459f647552718f683a7b415d290ac744a836"
+  },
+  {
+   "name": "windows-interface",
+   "version": "0.59.1",
+   "sha256": "bd9211b69f8dcdfa817bfd14bf1c97c9188afa36f4750130fcdf3f400eca9fa8"
+  },
+  {
+   "name": "windows-link",
+   "version": "0.1.3",
+   "sha256": "5e6ad25900d524eaabdbbb96d20b4311e1e7ae1699af4fb28c17ae66c80d798a"
+  },
+  {
+   "name": "windows-result",
+   "version": "0.3.4",
+   "sha256": "56f42bd332cc6c8eac5af113fc0c1fd6a8fd2aa08a0119358686e5160d0586c6"
+  },
+  {
+   "name": "windows-strings",
+   "version": "0.4.2",
+   "sha256": "56e6c93f3a0c3b36176cb1327a4958a0353d5d166c2a35cb268ace15e91d3b57"
+  },
+  {
+   "name": "windows-sys",
+   "version": "0.59.0",
+   "sha256": "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
+  },
+  {
+   "name": "windows-targets",
+   "version": "0.52.6",
+   "sha256": "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
+  },
+  {
+   "name": "windows_aarch64_gnullvm",
+   "version": "0.52.6",
+   "sha256": "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
+  },
+  {
+   "name": "windows_aarch64_msvc",
+   "version": "0.52.6",
+   "sha256": "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
+  },
+  {
+   "name": "windows_i686_gnu",
+   "version": "0.52.6",
+   "sha256": "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
+  },
+  {
+   "name": "windows_i686_gnullvm",
+   "version": "0.52.6",
+   "sha256": "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
+  },
+  {
+   "name": "windows_i686_msvc",
+   "version": "0.52.6",
+   "sha256": "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
+  },
+  {
+   "name": "windows_x86_64_gnu",
+   "version": "0.52.6",
+   "sha256": "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
+  },
+  {
+   "name": "windows_x86_64_gnullvm",
+   "version": "0.52.6",
+   "sha256": "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
+  },
+  {
+   "name": "windows_x86_64_msvc",
+   "version": "0.52.6",
+   "sha256": "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+  },
+  {
+   "name": "wit-bindgen",
+   "version": "0.57.1",
+   "sha256": "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
+  },
+  {
+   "name": "writeable",
+   "version": "0.6.1",
+   "sha256": "ea2f10b9bb0928dfb1b42b65e1f9e36f7f54dbdf08457afefb38afcdec4fa2bb"
+  },
+  {
+   "name": "yoke",
+   "version": "0.8.0",
+   "sha256": "5f41bb01b8226ef4bfd589436a297c53d118f65921786300e427be8d487695cc"
+  },
+  {
+   "name": "yoke-derive",
+   "version": "0.8.0",
+   "sha256": "38da3c9736e16c5d3c8c597a9aaa5d1fa565d0532ae05e27c24aa62fb32c0ab6"
+  },
+  {
+   "name": "zerocopy",
+   "version": "0.8.57",
+   "sha256": "d35102a9f36d089ccae9e4c6802bc118be4487b80aaffc0ab4e0cf5ce92d2873"
+  },
+  {
+   "name": "zerocopy-derive",
+   "version": "0.8.57",
+   "sha256": "146c01f5ab44258da43cf276c74a2763db2ff3969c9c652c3f2de07041d0b2bc"
+  },
+  {
+   "name": "zerofrom",
+   "version": "0.1.6",
+   "sha256": "50cc42e0333e05660c3587f3bf9d0478688e15d870fab3346451ce7f8c9fbea5"
+  },
+  {
+   "name": "zerofrom-derive",
+   "version": "0.1.6",
+   "sha256": "d71e5d6e06ab090c67b5e44993ec16b72dcbaabc526db883a360057678b48502"
+  },
+  {
+   "name": "zerotrie",
+   "version": "0.2.2",
+   "sha256": "36f0bbd478583f79edad978b407914f61b2972f5af6fa089686016be8f9af595"
+  },
+  {
+   "name": "zerovec",
+   "version": "0.11.2",
+   "sha256": "4a05eb080e015ba39cc9e23bbe5e7fb04d5fb040350f99f34e338d5fdd294428"
+  },
+  {
+   "name": "zerovec-derive",
+   "version": "0.11.1",
+   "sha256": "5b96237efa0c878c64bd89c436f661be4e46b2f3eff1ebb976f7ef2321d2f58f"
+  }
+ ],
+ "tree_bytes": 138256393,
+ "target_bytes": 535991203,
+ "clean_s": 17.578851,
+ "incremental_s": 2.662365,
+ "notes": "Measured 2026-12-10 on the pilot host (88 cores, Debian 12, load average 2.9/88 at the end, page cache warm, no drop_caches), frozen baseline bdc36cc2. Workload generated in /tmp/w1b/rust-workload from tools/paper/workloads/rust/; tree = 3-crate Cargo workspace (shared, app-alpha, app-beta) with a 161-package vendored lock and a 511.2 MiB target/debug, CARGO_INCREMENTAL=0. Commands: python3 vendor.py /tmp/w1b/rust-workload --cargo-home /home/dell/.cargo (6.8 s; 161 locked crates, 161 dirs, 6183 files, 132,764,274 B of file data, 138,236,530 B du -sb; first run fetched 37 crates that a Linux-only cache lacks: Windows/WASI/wasm/Android/Haiku/EFI target crates plus tokio's optional backtrace; private CARGO_HOME /tmp/w1b/rust-workload/.cargo-home; rerun --offline 4.0 s, 0 fetched); python3 generate.py /tmp/w1b/rust-workload (1.56 s, copies vendor/; two runs byte-identical, diff -r --exclude=target exit 0); clean = rm -rf tree/target, CARGO_HOME empty, CARGO_NET_OFFLINE=true, cargo build --offline --locked -j 88, wall from python time.monotonic around the cargo process: 17.578851 s (cargo reported 17.48 s), target 535,991,203 B = 511.2 MiB, 1004 files, 108 .rlib, 107 .rmeta, 0 .o, binaries 32.7 MB and 40.9 MB, 132 compiler-artifact messages from 118 packages; incremental = edit pub const BASE 10 -> 20 in crates/shared/src/lib.rs, same warm target/CARGO_HOME, same cargo build: 2.662365 s (cargo 2.60 s), recompiles exactly shared + app-alpha + app-beta, output OUT=20_10; restore edit -> 10 rebuild 2.33 s; target bytes unchanged after both rebuilds. Oracle: bash oracle.sh tree OUT=10_10, fresh mktemp target + empty mktemp CARGO_HOME, PASS both binaries, 16,651 ms clean build (16.8 s wall incl. checks). Negative control: bash negative_control.sh tree, PASS in 53.4 s: copied tree builds offline (17.2 s), un-rebuilt stale app-alpha prints OUT=10_10 after BASE 10->20, oracle rejects OUT=10_10 and accepts OUT=20_10. E3 case-1 smoke: warm target at 10, generate.py --base 20 in place (keeps target/ and vendor/), warm build 2.35 s -> both binaries OUT=20_10, oracle PASS OUT=20_10. tree_bytes = tree excluding target/ (du -sb) = 138,256,393 B = 131.8 MiB. Caveats: single clean run and single incremental edit (no N); page cache warm, so the warm rebuild is a lower bound; -j 88; host shared with other delegated nodes but lightly loaded; the Rust E3 cost is now dominated by merge/mount work, not the 16.6 s clean oracle, unlike the 10 min/run matrix estimate derived from the toy fixture. No vendored crate source, target/ or generated tree is committed; /tmp/w1b was removed after this receipt."
+}

@@ -1,0 +1,740 @@
+{
+  "schema": "paper-e3c2/1",
+  "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+  "workloads": {
+    "c": "multilib sqlite 3.47.2 + lua 5.4.7 + zlib 1.3.1 (W1a tree, 42457862 B)",
+    "rust": "w1b 3-crate workspace over 161 vendored crates, Cargo.lock sha256 cb10304d3fded29c82f7208ceed6f288c6aef8e3b00298ae74c12525e69930d2 (W1b tree, 798998263 B)"
+  },
+  "cells": [
+    {
+      "cell": "c-case1-ab",
+      "ecosystem": "c",
+      "case": 1,
+      "order": "A<-B"
+    },
+    {
+      "cell": "c-case1-ba",
+      "ecosystem": "c",
+      "case": 1,
+      "order": "B<-A"
+    },
+    {
+      "cell": "c-case2",
+      "ecosystem": "c",
+      "case": 2,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case3",
+      "ecosystem": "c",
+      "case": 3,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case4",
+      "ecosystem": "c",
+      "case": 4,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case5",
+      "ecosystem": "c",
+      "case": 5,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case6",
+      "ecosystem": "c",
+      "case": 6,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case7",
+      "ecosystem": "c",
+      "case": 7,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case8",
+      "ecosystem": "c",
+      "case": 8,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case1-ab",
+      "ecosystem": "rust",
+      "case": 1,
+      "order": "A<-B"
+    },
+    {
+      "cell": "rust-case1-ba",
+      "ecosystem": "rust",
+      "case": 1,
+      "order": "B<-A"
+    },
+    {
+      "cell": "rust-case2",
+      "ecosystem": "rust",
+      "case": 2,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case3",
+      "ecosystem": "rust",
+      "case": 3,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case4",
+      "ecosystem": "rust",
+      "case": 4,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case5",
+      "ecosystem": "rust",
+      "case": 5,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case6",
+      "ecosystem": "rust",
+      "case": 6,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case7",
+      "ecosystem": "rust",
+      "case": 7,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case8",
+      "ecosystem": "rust",
+      "case": 8,
+      "order": "canonical"
+    }
+  ],
+  "runs": 90,
+  "passed": 90,
+  "failed": 0,
+  "stale_total": 0,
+  "oracle_match_rate": 1.0,
+  "wall": {
+    "total": 6880.315,
+    "matrix_wall": 6901.607,
+    "setup_wall": 0.383,
+    "mean": 76.448,
+    "min": 0.568,
+    "max": 164.568,
+    "workload_build_s": {
+      "c": 49.065,
+      "rust": 17.012
+    },
+    "by_ecosystem": {
+      "c": {
+        "runs": 45,
+        "total": 3198.016,
+        "mean": 71.067,
+        "min": 0.568,
+        "max": 163.129
+      },
+      "rust": {
+        "runs": 45,
+        "total": 3682.299,
+        "mean": 81.829,
+        "min": 3.357,
+        "max": 164.568
+      }
+    },
+    "by_ecosystem_case": {
+      "c/case1": {
+        "runs": 10,
+        "total": 534.15,
+        "mean": 53.415,
+        "min": 51.941,
+        "max": 56.301
+      },
+      "c/case2": {
+        "runs": 5,
+        "total": 266.063,
+        "mean": 53.213,
+        "min": 52.372,
+        "max": 53.617
+      },
+      "c/case3": {
+        "runs": 5,
+        "total": 2.908,
+        "mean": 0.582,
+        "min": 0.568,
+        "max": 0.625
+      },
+      "c/case4": {
+        "runs": 5,
+        "total": 265.394,
+        "mean": 53.079,
+        "min": 52.786,
+        "max": 53.461
+      },
+      "c/case5": {
+        "runs": 5,
+        "total": 268.118,
+        "mean": 53.624,
+        "min": 52.699,
+        "max": 54.419
+      },
+      "c/case6": {
+        "runs": 5,
+        "total": 522.24,
+        "mean": 104.448,
+        "min": 103.288,
+        "max": 105.194
+      },
+      "c/case7": {
+        "runs": 5,
+        "total": 526.881,
+        "mean": 105.376,
+        "min": 104.477,
+        "max": 106.296
+      },
+      "c/case8": {
+        "runs": 5,
+        "total": 812.262,
+        "mean": 162.452,
+        "min": 161.199,
+        "max": 163.129
+      },
+      "rust/case1": {
+        "runs": 10,
+        "total": 1132.737,
+        "mean": 113.274,
+        "min": 109.478,
+        "max": 122.742
+      },
+      "rust/case2": {
+        "runs": 5,
+        "total": 370.499,
+        "mean": 74.1,
+        "min": 73.775,
+        "max": 74.737
+      },
+      "rust/case3": {
+        "runs": 5,
+        "total": 17.078,
+        "mean": 3.416,
+        "min": 3.357,
+        "max": 3.452
+      },
+      "rust/case4": {
+        "runs": 5,
+        "total": 230.842,
+        "mean": 46.168,
+        "min": 45.629,
+        "max": 47.164
+      },
+      "rust/case5": {
+        "runs": 5,
+        "total": 371.336,
+        "mean": 74.267,
+        "min": 73.253,
+        "max": 75.45
+      },
+      "rust/case6": {
+        "runs": 5,
+        "total": 333.299,
+        "mean": 66.66,
+        "min": 66.213,
+        "max": 67.608
+      },
+      "rust/case7": {
+        "runs": 5,
+        "total": 408.501,
+        "mean": 81.7,
+        "min": 81.369,
+        "max": 82.037
+      },
+      "rust/case8": {
+        "runs": 5,
+        "total": 818.007,
+        "mean": 163.601,
+        "min": 162.104,
+        "max": 164.568
+      }
+    }
+  },
+  "per_cell": {
+    "c-case1-ab": {
+      "ecosystem": "c",
+      "case": 1,
+      "order": "A<-B",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "expected_recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 269.857,
+        "mean": 53.971,
+        "min": 51.941,
+        "max": 56.301
+      },
+      "failures": []
+    },
+    "c-case1-ba": {
+      "ecosystem": "c",
+      "case": 1,
+      "order": "B<-A",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "expected_recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 264.293,
+        "mean": 52.859,
+        "min": 52.027,
+        "max": 54.79
+      },
+      "failures": []
+    },
+    "c-case2": {
+      "ecosystem": "c",
+      "case": 2,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "expected_recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 266.063,
+        "mean": 53.213,
+        "min": 52.372,
+        "max": 53.617
+      },
+      "failures": []
+    },
+    "c-case3": {
+      "ecosystem": "c",
+      "case": 3,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [],
+      "expected_recompiled": [],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 2.908,
+        "mean": 0.582,
+        "min": 0.568,
+        "max": 0.625
+      },
+      "failures": []
+    },
+    "c-case4": {
+      "ecosystem": "c",
+      "case": 4,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "expected_recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 265.394,
+        "mean": 53.079,
+        "min": 52.786,
+        "max": 53.461
+      },
+      "failures": []
+    },
+    "c-case5": {
+      "ecosystem": "c",
+      "case": 5,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o",
+        "obj/zlib/adler32_v2.o"
+      ],
+      "expected_recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o",
+        "obj/zlib/adler32_v2.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 268.118,
+        "mean": 53.624,
+        "min": 52.699,
+        "max": 54.419
+      },
+      "failures": []
+    },
+    "c-case6": {
+      "ecosystem": "c",
+      "case": 6,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "expected_recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 522.24,
+        "mean": 104.448,
+        "min": 103.288,
+        "max": 105.194
+      },
+      "failures": []
+    },
+    "c-case7": {
+      "ecosystem": "c",
+      "case": 7,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "expected_recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 526.881,
+        "mean": 105.376,
+        "min": 104.477,
+        "max": 106.296
+      },
+      "failures": []
+    },
+    "c-case8": {
+      "ecosystem": "c",
+      "case": 8,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "expected_recompiled": [
+        "obj/app/probe.o",
+        "obj/app/probe_checks.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 812.262,
+        "mean": 162.452,
+        "min": 161.199,
+        "max": 163.129
+      },
+      "failures": []
+    },
+    "rust-case1-ab": {
+      "ecosystem": "rust",
+      "case": 1,
+      "order": "A<-B",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 575.619,
+        "mean": 115.124,
+        "min": 111.661,
+        "max": 122.742
+      },
+      "failures": []
+    },
+    "rust-case1-ba": {
+      "ecosystem": "rust",
+      "case": 1,
+      "order": "B<-A",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 557.118,
+        "mean": 111.424,
+        "min": 109.478,
+        "max": 112.442
+      },
+      "failures": []
+    },
+    "rust-case2": {
+      "ecosystem": "rust",
+      "case": 2,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 370.499,
+        "mean": 74.1,
+        "min": 73.775,
+        "max": 74.737
+      },
+      "failures": []
+    },
+    "rust-case3": {
+      "ecosystem": "rust",
+      "case": 3,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [],
+      "expected_recompiled": [],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 17.078,
+        "mean": 3.416,
+        "min": 3.357,
+        "max": 3.452
+      },
+      "failures": []
+    },
+    "rust-case4": {
+      "ecosystem": "rust",
+      "case": 4,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 230.842,
+        "mean": 46.168,
+        "min": 45.629,
+        "max": 47.164
+      },
+      "failures": []
+    },
+    "rust-case5": {
+      "ecosystem": "rust",
+      "case": 5,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-gamma",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-gamma",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 371.336,
+        "mean": 74.267,
+        "min": 73.253,
+        "max": 75.45
+      },
+      "failures": []
+    },
+    "rust-case6": {
+      "ecosystem": "rust",
+      "case": 6,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 333.299,
+        "mean": 66.66,
+        "min": 66.213,
+        "max": 67.608
+      },
+      "failures": []
+    },
+    "rust-case7": {
+      "ecosystem": "rust",
+      "case": 7,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 408.501,
+        "mean": 81.7,
+        "min": 81.369,
+        "max": 82.037
+      },
+      "failures": []
+    },
+    "rust-case8": {
+      "ecosystem": "rust",
+      "case": 8,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 818.007,
+        "mean": 163.601,
+        "min": 162.104,
+        "max": 164.568
+      },
+      "failures": []
+    }
+  },
+  "notes": "E3c2 -- E3 full matrix on the two real workloads, frozen build bdc36cc23261f841cdbff7482137b613e576e67d. C: tools/paper/workloads/multilib (W1a: multilib sqlite 3.47.2 + lua 5.4.7 + zlib 1.3.1 (W1a tree, 42457862 B)), fetched once (network) and built once (49.1 s); Rust: tools/paper/workloads/rust (W1b: w1b 3-crate workspace over 161 vendored crates, Cargo.lock sha256 cb10304d3fded29c82f7208ceed6f288c6aef8e3b00298ae74c12525e69930d2 (W1b tree, 798998263 B)), vendored once (network for the crates the host cache lacked) and built once (17.0 s). Each run materialises a copy of the prebuilt base in /tmp/e3c2/runs/<tag>-<eco>, imports it as one project in the dedicated home /home/dell/lfs-work/e3c2 (Store e3c2), plays the case with the same protocol as the toy E3c matrix, mounts the merged Branch in the reused Sandbox e3c2-box and measures on the host; the base trees were built once before the matrix (the one-time build walls are workload_build_s; the matrix's own setup reused them). Raw per-run JSON: /tmp/e3c2/runs.jsonl. Case 1 runs both merge orders; cases 2-8 keep the E3a/E3c shape adapted to each workload: the C workload edits PROBE_SALT/PROBE_REPEAT in app/probe_config.h and re-pins expected.probe, deletes/renames zlib units with Makefile edits, and puts //.lww on the generated tree.json; the Rust workload edits shared BASE / per-binary LOCAL, deletes the app-beta binary target, renames app-beta to app-gamma, and puts //.lww on Cargo.lock. Adaptations and caveats: (1) the C workload's oracle has no --no-build mode, so every per-case negative control applies the oracle's own rule without rebuilding (./app/probe's LFS_PROBE must differ from the pin in expected.probe); the full clean oracle (make clean && make) still runs for every measured tree. (2) The Rust workload is vendored, and cargo's fingerprint for a directory source embeds the vendor path, so a tree built at one path is a full rebuild at another: the Rust warm build therefore passes --config source.vendored-sources.directory=/tmp/e3c2/vendor-shared (one shared vendor directory, identical on the host and in the Sandbox, and the base tree is built with the same flag), which keeps the warm-build semantics the toy matrix measured; the workload's own oracle.sh is run unchanged and still builds from the tree's vendor/ with an empty CARGO_HOME. (3) A true Rust crate delete would force Cargo to re-resolve Cargo.lock against the vendored sources and invalidate every vendored fingerprint, so the Rust delete case removes the app-beta binary target (source + [lib] manifest edit) instead of the package. (4) stale_artifacts counts primary artefacts that the warm build left failing the expected fingerprint; the pre-build stale arrival and its rejection are recorded as arrived_stale. Case 3 (same-line conflict) has no artefact and no oracle, so both are vacuously 0/true. Workload script sha256: {\"multilib/Makefile\": \"286b05c09e14bb22c4a9cfef048d5ce5bc02514c29d28aabb18f33f0de6c6048\", \"multilib/app/probe.c\": \"7287994f232e45aa4febd008de6a148c96d0bbe784cdaa9215c122046718aa6c\", \"multilib/app/probe.h\": \"53c0a851a2e36d52a494d21296a62b77a37984e42a986475d9356eb11f9b0000\", \"multilib/app/probe_checks.c\": \"6ab0bb741973269c1876fd709d056faac269e25489291e9a53ceeb70d6d32d11\", \"multilib/app/probe_config.h\": \"781e68e16b31cfefad7bef24206f7f683190f1271d11bc6ce3ec1600c5abbb27\", \"multilib/app/sha256.c\": \"36abd6ce40e10da1cf587cfdc76f7d874bc80221e82560f321e1ea93a36a7d96\", \"multilib/app/sha256.h\": \"6988f0af553c6971ba481cc1f02c38d92025f7735a0150bcd36719d3f44baf96\", \"multilib/expected.probe\": \"9e0e80f05cfa4c15205925042ca97a9b4043d2cae467a282e342cd4ef79ed1ad\", \"multilib/fetch.py\": \"cdfa58e0456ead29b94b35f02173a33eea066c2332e67e1edc214fc507124458\", \"multilib/generate.py\": \"d6a3fc5e9fcd61c933056078e7a65150985d7a4e50d9c0547b2d9332a60c7eed\", \"multilib/oracle.sh\": \"c28a731b817ebe61a51feb39de8fa9c2f2b3302e52ff3d2ab431a0bcecaf46fc\", \"rust/Cargo.lock\": \"cb10304d3fded29c82f7208ceed6f288c6aef8e3b00298ae74c12525e69930d2\", \"rust/generate.py\": \"8dfe0484dc7c24238b0d0afcc8ca50ebdd1b2bb8e995ca4c22c5a568f3e770b7\", \"rust/negative_control.sh\": \"078018b65453697b4b7016da11c002c2daa3d24ccc87f5b8695679af4df65d30\", \"rust/oracle.sh\": \"b03ea646f6dd25cfbbb56688315c6162daea602bde4427e773c9e6e6a4d7741c\", \"rust/vendor.py\": \"e5ce885f23137df7291c54d1ce20a4d4fe00e17daa1c37f72eaf1d011e36dbf0\"}. CLI /home/dell/lfs-work/.layerfs/runtime/2.0.0-f1a8b66b1491/bin/layerfs sha256 f1a8b66b1491311c65307d683eb3e4db4c515b6f7b96e53257fe87bd7b63ef6a. Sandbox removed: True. Started 2026-12-10t20:43:22Z, finished 2026-12-10t22:38:29Z."
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "paper-e6b3/1",
+ "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+ "instrument": "error_writes",
+ "configs": [
+  {
+   "synchronous": "NORMAL",
+   "attempts": 6,
+   "verified_hits": 3,
+   "ack": 6,
+   "error": 0,
+   "unknown": 0,
+   "old": 3,
+   "new": 3,
+   "mixed": 0,
+   "acked_but_lost": 3,
+   "duplicates": 0,
+   "corruptions": 0,
+   "recovery_s": 0.754
+  },
+  {
+   "synchronous": "FULL",
+   "attempts": 6,
+   "verified_hits": 3,
+   "ack": 3,
+   "error": 3,
+   "unknown": 0,
+   "old": 3,
+   "new": 3,
+   "mixed": 0,
+   "acked_but_lost": 0,
+   "duplicates": 0,
+   "corruptions": 0,
+   "recovery_s": 0.287
+  }
+ ],
+ "notes": "PILOT E6b3 instrument comparison, not E6 F5: the 128 MiB file-backed loop device does not qualify as the final F5 block device (E6a: host page cache and filesystem change the failure); instrument comparison only. Dedicated home /home/dell/lfs-work/e6b3; /dev/loop24 262144 sectors; ext4 (mkfs default, errors=continue); dm map e6b3-f5. Exact tables: linear '0 262144 linear 7:24 0'; fault '0 262144 flakey 7:24 0 1 120 1 error_writes' (1 s up, 120 s down). Fixture: SQLite e6_state(key,value) on the device, journal_mode=wal, rows a,b = generation tokens; the commit sets both to 20 (atomic two-file contract); after recovery a.txt/b.txt are materialised from the recovered rows and judged by tools/paper/e6/observer.py (E6a), which ignores the client claim. Per run: fresh image/loop/linear map/mkfs.ext4/mount, baseline a=b=10 committed with synchronous=FULL + wal_checkpoint(TRUNCATE) + close + sync. Faulted run: the client opens the DB (WAL), commits one warm-up row so the WAL exists and is not reset, then waits; the map is reloaded to flakey error_writes and the client is released 1.25 s into the down interval; the counted commit (a,b:=20) runs 1.26-1.27 s after resume and the close runs inside the window; the map is restored with 'dmsetup suspend --noflush' -> reload linear -> resume (a plain suspend flushes the device and returns EIO), then umount, sync, drop_caches, mount, PRAGMA integrity_check, read, observer. Control: identical without the flakey reload. The persistent connection is deliberate: a client opened inside the down interval makes even NORMAL fail because the WAL is created there and the first commit after WAL creation syncs the WAL header regardless of synchronous; that harness artifact is not counted. RESULT (3 hits + 3 controls per config): NORMAL ACK 6/6 (3 fault + 3 control), error 0, Unknown 0, old 3, new 3, mixed 0, ACKed-but-lost 3, duplicates 0, corruptions 0, recovery 0.754 s (mean restore->verified read over the 3 faulted runs); the 3/3 faulted commits ACKed, the client close returned normally, and after restore+remount the same commits were 10_10 (observer fail, ack_but_not_new). FULL ACK 3/6 (the 3 controls), error 3/6, Unknown 0, old 3, new 3, mixed 0, ACKed-but-lost 0, duplicates 0, corruptions 0, recovery 0.287 s; the 3/3 faulted commits returned OperationalError: disk I/O error inside the window and the recovered state was 10_10 with integrity_check ok. So error_writes makes the FULL contract observable (no ACK was attached to a lost commit) and NORMAL still ACKs a commit it loses. Controls 6/6 ACK 20_20; PRAGMA integrity_check ok in all 12 runs; 0 mixed, 0 duplicates. The erroring writes produced no dmesg lines (dmesg_io_count 0); injection is confirmed by the down-window timing of the commit plus, for FULL, the SQLite disk I/O error. The F5 fixture here is the standalone SQLite e6_state DB with WAL (E6's F5 scope), not a LayerFS Store: the LayerFS sqlite Store profile is fixed to normal in CLI 2.0.0 (no profile/synchronous option), so a FULL Store cell cannot be produced. Evidence: tools/paper/e6/e6b3/ (harness_f5_errorwrites.py, f5_commit.py, setup_fs.sh, evidence/f5-runs.jsonl, evidence/f5-points*.json, evidence/observed-f5.jsonl, evidence/trees/). The dm map, loop device, mounts and the home were removed after the experiment; dsh and the PostgreSQL container were not touched. Kernel 7.0.0-44-generic, dm 4.50.0, Python sqlite3 3.40.1, 2026-12-11."
+}

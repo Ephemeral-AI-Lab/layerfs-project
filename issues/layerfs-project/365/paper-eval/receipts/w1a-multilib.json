@@ -1,0 +1,14 @@
+{
+  "schema": "paper-w1a/1",
+  "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+  "versions": {
+    "sqlite": "3.47.2",
+    "lua": "5.4.7",
+    "zlib": "1.3.1"
+  },
+  "tree_bytes": 42505958,
+  "clean_s": 49.837,
+  "incremental_s": 0.265,
+  "objects": 51,
+  "notes": "Measured 2026-12-10 on pilot host aluminium (88 cores, Debian 12, gcc 12.2.0, GNU Make 4.3), frozen baseline bdc36cc2. Workload built in /tmp/w1a from tools/paper/workloads/multilib. Network: python3 fetch.py /tmp/w1a (~9.9 s) downloaded sqlite-amalgamation-3470200.zip sha256 aa73d8748095808471deaa8e6f34aa700e37f2f787f4425744f53fdd15a89c40, lua-5.4.7.tar.gz sha256 9fbf5e28ef86c69858f6d3d34eccc32e911c1a28b4120ff3e84aaa70cfbf1e30, zlib-1.3.1.tar.gz sha256 9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23; a second independent fetch was byte-identical (cmp), and lua.org/ftp's published sha256 matches. python3 generate.py /tmp/w1a --force assembled 101 files (vendor sqlite/lua/zlib + app + Makefile + expected.probe); no source is committed and the build is offline (no build rule fetches anything). clean_s = median of three wall times for `make -C /tmp/w1a/tree -j8` after `make clean` (48.864, 50.546, 49.837 s; 50.532 s in the final oracle run), monotonic clock around subprocess, clean time excluded. incremental_s = median of three runs after appending a comment to app/probe_config.h (0.265, 0.252, 0.271 s): exactly 2 app objects recompiled (probe.o, probe_checks.o) and app/probe relinked, fingerprint unchanged; no-op make 0.027 s. objects=51 (sqlite 1, lua 32, zlib 15, app 3). Archives: libsqlite3.a 9204398 B, liblua.a 2417814 B, libz.a 445516 B. tree_bytes 42505958 B = 40.5 MiB with -O2 -g (larger than the ~34 MiB matrix estimate; -g retained, dropping it would shrink artifacts but not LFS_PROBE). Oracle passes: app/probe prints LFS_PROBE 9f53fbd91c25e6903613e0b227dc957db18455ca4994c2c4137a9def2bebbc30 matching expected.probe; probe sha256 e5272e5af00a31c60b403ea3cac789622662a957a03293d1e6c21d8cd525eda9; checks sqlite_rows=10, zlib_crc=b552a83f, zlib_deflated=62, lua_sum=5050.0; versions reported at runtime 3.47.2 / 5.4.7 / 1.3.1. Caveats: warm page cache, no drop_caches, shared host (clean spread 1.7 s), one compiler; app/probe hash is path-dependent because objects embed debug paths while LFS_PROBE is not; lua loslib tmpnam linker warning only. The fetched tree /tmp/w1a was removed after this receipt; fetch.py + generate.py + README.md reproduce it."
+}

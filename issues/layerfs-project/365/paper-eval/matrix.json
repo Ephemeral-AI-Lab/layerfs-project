@@ -1,0 +1,4497 @@
+{
+ "schema": "paper-matrix/1",
+ "experiments": {
+  "E1": [
+   {
+    "cell_id": "E1-lmax-track1",
+    "group": "E1/lmax",
+    "system": "reference",
+    "point": {
+     "track": "track1",
+     "rate": "lmax",
+     "note": "2 tracks x 1 reference baseline; 3 reps"
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_lmax_s"
+   },
+   {
+    "cell_id": "E1-lmax-track2",
+    "group": "E1/lmax",
+    "system": "reference",
+    "point": {
+     "track": "track2",
+     "rate": "lmax",
+     "note": "2 tracks x 1 reference baseline; 3 reps"
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_lmax_s"
+   },
+   {
+    "cell_id": "E1-track1-layerfs-pg17-r1",
+    "group": "E1/track1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "track": "track1",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-layerfs-pg17-r2",
+    "group": "E1/track1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "track": "track1",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-layerfs-pg17-r3",
+    "group": "E1/track1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "track": "track1",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-layerfs-pg17-r4",
+    "group": "E1/track1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "track": "track1",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-btrfs-rsync-r1",
+    "group": "E1/track1",
+    "system": "Btrfs+rsync",
+    "point": {
+     "track": "track1",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-btrfs-rsync-r2",
+    "group": "E1/track1",
+    "system": "Btrfs+rsync",
+    "point": {
+     "track": "track1",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-btrfs-rsync-r3",
+    "group": "E1/track1",
+    "system": "Btrfs+rsync",
+    "point": {
+     "track": "track1",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-btrfs-rsync-r4",
+    "group": "E1/track1",
+    "system": "Btrfs+rsync",
+    "point": {
+     "track": "track1",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-btrfs-sendrecv-r1",
+    "group": "E1/track1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "track": "track1",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-btrfs-sendrecv-r2",
+    "group": "E1/track1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "track": "track1",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-btrfs-sendrecv-r3",
+    "group": "E1/track1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "track": "track1",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-btrfs-sendrecv-r4",
+    "group": "E1/track1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "track": "track1",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-nfsv42-r1",
+    "group": "E1/track1",
+    "system": "NFSv4.2",
+    "point": {
+     "track": "track1",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-nfsv42-r2",
+    "group": "E1/track1",
+    "system": "NFSv4.2",
+    "point": {
+     "track": "track1",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-nfsv42-r3",
+    "group": "E1/track1",
+    "system": "NFSv4.2",
+    "point": {
+     "track": "track1",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-nfsv42-r4",
+    "group": "E1/track1",
+    "system": "NFSv4.2",
+    "point": {
+     "track": "track1",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-tar-tcp-r1",
+    "group": "E1/track1",
+    "system": "tar/TCP",
+    "point": {
+     "track": "track1",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-tar-tcp-r2",
+    "group": "E1/track1",
+    "system": "tar/TCP",
+    "point": {
+     "track": "track1",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-tar-tcp-r3",
+    "group": "E1/track1",
+    "system": "tar/TCP",
+    "point": {
+     "track": "track1",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track1-tar-tcp-r4",
+    "group": "E1/track1",
+    "system": "tar/TCP",
+    "point": {
+     "track": "track1",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-layerfs-pg17-r1",
+    "group": "E1/track2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "track": "track2",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-layerfs-pg17-r2",
+    "group": "E1/track2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "track": "track2",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-layerfs-pg17-r3",
+    "group": "E1/track2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "track": "track2",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-layerfs-pg17-r4",
+    "group": "E1/track2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "track": "track2",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-btrfs-rsync-r1",
+    "group": "E1/track2",
+    "system": "Btrfs+rsync",
+    "point": {
+     "track": "track2",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-btrfs-rsync-r2",
+    "group": "E1/track2",
+    "system": "Btrfs+rsync",
+    "point": {
+     "track": "track2",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-btrfs-rsync-r3",
+    "group": "E1/track2",
+    "system": "Btrfs+rsync",
+    "point": {
+     "track": "track2",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-btrfs-rsync-r4",
+    "group": "E1/track2",
+    "system": "Btrfs+rsync",
+    "point": {
+     "track": "track2",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-btrfs-sendrecv-r1",
+    "group": "E1/track2",
+    "system": "Btrfs send/recv",
+    "point": {
+     "track": "track2",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-btrfs-sendrecv-r2",
+    "group": "E1/track2",
+    "system": "Btrfs send/recv",
+    "point": {
+     "track": "track2",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-btrfs-sendrecv-r3",
+    "group": "E1/track2",
+    "system": "Btrfs send/recv",
+    "point": {
+     "track": "track2",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-btrfs-sendrecv-r4",
+    "group": "E1/track2",
+    "system": "Btrfs send/recv",
+    "point": {
+     "track": "track2",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-nfsv42-r1",
+    "group": "E1/track2",
+    "system": "NFSv4.2",
+    "point": {
+     "track": "track2",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-nfsv42-r2",
+    "group": "E1/track2",
+    "system": "NFSv4.2",
+    "point": {
+     "track": "track2",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-nfsv42-r3",
+    "group": "E1/track2",
+    "system": "NFSv4.2",
+    "point": {
+     "track": "track2",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-nfsv42-r4",
+    "group": "E1/track2",
+    "system": "NFSv4.2",
+    "point": {
+     "track": "track2",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-tar-tcp-r1",
+    "group": "E1/track2",
+    "system": "tar/TCP",
+    "point": {
+     "track": "track2",
+     "rate": "r1",
+     "rate_fraction_of_lmax": 0.55
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-tar-tcp-r2",
+    "group": "E1/track2",
+    "system": "tar/TCP",
+    "point": {
+     "track": "track2",
+     "rate": "r2",
+     "rate_fraction_of_lmax": 0.75
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-tar-tcp-r3",
+    "group": "E1/track2",
+    "system": "tar/TCP",
+    "point": {
+     "track": "track2",
+     "rate": "r3",
+     "rate_fraction_of_lmax": 0.85
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-track2-tar-tcp-r4",
+    "group": "E1/track2",
+    "system": "tar/TCP",
+    "point": {
+     "track": "track2",
+     "rate": "r4",
+     "rate_fraction_of_lmax": 1.0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "e1_track"
+   },
+   {
+    "cell_id": "E1-migration-pool-btrfs-sticky-0pct",
+    "group": "E1/migration",
+    "system": "Pool-Btrfs-Sticky",
+    "point": {
+     "rate": "lambda85",
+     "migration_pct": 0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_migration_s"
+   },
+   {
+    "cell_id": "E1-migration-pool-btrfs-sticky-25pct",
+    "group": "E1/migration",
+    "system": "Pool-Btrfs-Sticky",
+    "point": {
+     "rate": "lambda85",
+     "migration_pct": 25
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_migration_s"
+   },
+   {
+    "cell_id": "E1-migration-pool-btrfs-sticky-50pct",
+    "group": "E1/migration",
+    "system": "Pool-Btrfs-Sticky",
+    "point": {
+     "rate": "lambda85",
+     "migration_pct": 50
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_migration_s"
+   },
+   {
+    "cell_id": "E1-migration-pool-btrfs-sticky-100pct",
+    "group": "E1/migration",
+    "system": "Pool-Btrfs-Sticky",
+    "point": {
+     "rate": "lambda85",
+     "migration_pct": 100
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_migration_s"
+   },
+   {
+    "cell_id": "E1-migration-layerfs-dualpath-0pct",
+    "group": "E1/migration",
+    "system": "LayerFS-DualPath",
+    "point": {
+     "rate": "lambda85",
+     "migration_pct": 0
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_migration_s"
+   },
+   {
+    "cell_id": "E1-migration-layerfs-dualpath-25pct",
+    "group": "E1/migration",
+    "system": "LayerFS-DualPath",
+    "point": {
+     "rate": "lambda85",
+     "migration_pct": 25
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_migration_s"
+   },
+   {
+    "cell_id": "E1-migration-layerfs-dualpath-50pct",
+    "group": "E1/migration",
+    "system": "LayerFS-DualPath",
+    "point": {
+     "rate": "lambda85",
+     "migration_pct": 50
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_migration_s"
+   },
+   {
+    "cell_id": "E1-migration-layerfs-dualpath-100pct",
+    "group": "E1/migration",
+    "system": "LayerFS-DualPath",
+    "point": {
+     "rate": "lambda85",
+     "migration_pct": 100
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_migration_s"
+   },
+   {
+    "cell_id": "E1-live-layerfs-pg17-task1",
+    "group": "E1/live",
+    "system": "LayerFS+PG17",
+    "point": {
+     "task": 1,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   },
+   {
+    "cell_id": "E1-live-layerfs-pg17-task2",
+    "group": "E1/live",
+    "system": "LayerFS+PG17",
+    "point": {
+     "task": 2,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   },
+   {
+    "cell_id": "E1-live-layerfs-pg17-task3",
+    "group": "E1/live",
+    "system": "LayerFS+PG17",
+    "point": {
+     "task": 3,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   },
+   {
+    "cell_id": "E1-live-layerfs-pg17-task4",
+    "group": "E1/live",
+    "system": "LayerFS+PG17",
+    "point": {
+     "task": 4,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   },
+   {
+    "cell_id": "E1-live-layerfs-pg17-task5",
+    "group": "E1/live",
+    "system": "LayerFS+PG17",
+    "point": {
+     "task": 5,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   },
+   {
+    "cell_id": "E1-live-nfsv42-task1",
+    "group": "E1/live",
+    "system": "NFSv4.2",
+    "point": {
+     "task": 1,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   },
+   {
+    "cell_id": "E1-live-nfsv42-task2",
+    "group": "E1/live",
+    "system": "NFSv4.2",
+    "point": {
+     "task": 2,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   },
+   {
+    "cell_id": "E1-live-nfsv42-task3",
+    "group": "E1/live",
+    "system": "NFSv4.2",
+    "point": {
+     "task": 3,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   },
+   {
+    "cell_id": "E1-live-nfsv42-task4",
+    "group": "E1/live",
+    "system": "NFSv4.2",
+    "point": {
+     "task": 4,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   },
+   {
+    "cell_id": "E1-live-nfsv42-task5",
+    "group": "E1/live",
+    "system": "NFSv4.2",
+    "point": {
+     "task": 5,
+     "tasks": 5
+    },
+    "reps": 3,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e1_live_s"
+   }
+  ],
+  "E2": [
+   {
+    "cell_id": "E2-core-layerfs-pg17-bulk-500mib-on-parent",
+    "group": "E2/core",
+    "system": "LayerFS+PG17",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-layerfs-pg17-bulk-500mib-identical-parent",
+    "group": "E2/core",
+    "system": "LayerFS+PG17",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-layerfs-pg17-bulk-500mib-older-ancestor",
+    "group": "E2/core",
+    "system": "LayerFS+PG17",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-layerfs-pg17-many-small-files-on-parent",
+    "group": "E2/core",
+    "system": "LayerFS+PG17",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-layerfs-pg17-many-small-files-identical-parent",
+    "group": "E2/core",
+    "system": "LayerFS+PG17",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-layerfs-pg17-many-small-files-older-ancestor",
+    "group": "E2/core",
+    "system": "LayerFS+PG17",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-layerfs-pg17-history-60-on-parent",
+    "group": "E2/core",
+    "system": "LayerFS+PG17",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-layerfs-pg17-history-60-identical-parent",
+    "group": "E2/core",
+    "system": "LayerFS+PG17",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-layerfs-pg17-history-60-older-ancestor",
+    "group": "E2/core",
+    "system": "LayerFS+PG17",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-rsync-bulk-500mib-on-parent",
+    "group": "E2/core",
+    "system": "Btrfs+rsync",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-rsync-bulk-500mib-identical-parent",
+    "group": "E2/core",
+    "system": "Btrfs+rsync",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-rsync-bulk-500mib-older-ancestor",
+    "group": "E2/core",
+    "system": "Btrfs+rsync",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-rsync-many-small-files-on-parent",
+    "group": "E2/core",
+    "system": "Btrfs+rsync",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-rsync-many-small-files-identical-parent",
+    "group": "E2/core",
+    "system": "Btrfs+rsync",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-rsync-many-small-files-older-ancestor",
+    "group": "E2/core",
+    "system": "Btrfs+rsync",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-rsync-history-60-on-parent",
+    "group": "E2/core",
+    "system": "Btrfs+rsync",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-rsync-history-60-identical-parent",
+    "group": "E2/core",
+    "system": "Btrfs+rsync",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-rsync-history-60-older-ancestor",
+    "group": "E2/core",
+    "system": "Btrfs+rsync",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-sendrecv-bulk-500mib-on-parent",
+    "group": "E2/core",
+    "system": "Btrfs send/recv",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-sendrecv-bulk-500mib-identical-parent",
+    "group": "E2/core",
+    "system": "Btrfs send/recv",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-sendrecv-bulk-500mib-older-ancestor",
+    "group": "E2/core",
+    "system": "Btrfs send/recv",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-sendrecv-many-small-files-on-parent",
+    "group": "E2/core",
+    "system": "Btrfs send/recv",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-sendrecv-many-small-files-identical-parent",
+    "group": "E2/core",
+    "system": "Btrfs send/recv",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-sendrecv-many-small-files-older-ancestor",
+    "group": "E2/core",
+    "system": "Btrfs send/recv",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-sendrecv-history-60-on-parent",
+    "group": "E2/core",
+    "system": "Btrfs send/recv",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-sendrecv-history-60-identical-parent",
+    "group": "E2/core",
+    "system": "Btrfs send/recv",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-btrfs-sendrecv-history-60-older-ancestor",
+    "group": "E2/core",
+    "system": "Btrfs send/recv",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-nfsv42-bulk-500mib-on-parent",
+    "group": "E2/core",
+    "system": "NFSv4.2",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-nfsv42-bulk-500mib-identical-parent",
+    "group": "E2/core",
+    "system": "NFSv4.2",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-nfsv42-bulk-500mib-older-ancestor",
+    "group": "E2/core",
+    "system": "NFSv4.2",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-nfsv42-many-small-files-on-parent",
+    "group": "E2/core",
+    "system": "NFSv4.2",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-nfsv42-many-small-files-identical-parent",
+    "group": "E2/core",
+    "system": "NFSv4.2",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-nfsv42-many-small-files-older-ancestor",
+    "group": "E2/core",
+    "system": "NFSv4.2",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-nfsv42-history-60-on-parent",
+    "group": "E2/core",
+    "system": "NFSv4.2",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-nfsv42-history-60-identical-parent",
+    "group": "E2/core",
+    "system": "NFSv4.2",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-nfsv42-history-60-older-ancestor",
+    "group": "E2/core",
+    "system": "NFSv4.2",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-git-cold-bulk-500mib-on-parent",
+    "group": "E2/core",
+    "system": "Git cold",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-git-cold-bulk-500mib-identical-parent",
+    "group": "E2/core",
+    "system": "Git cold",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-git-cold-bulk-500mib-older-ancestor",
+    "group": "E2/core",
+    "system": "Git cold",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-git-cold-many-small-files-on-parent",
+    "group": "E2/core",
+    "system": "Git cold",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-git-cold-many-small-files-identical-parent",
+    "group": "E2/core",
+    "system": "Git cold",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-git-cold-many-small-files-older-ancestor",
+    "group": "E2/core",
+    "system": "Git cold",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-git-cold-history-60-on-parent",
+    "group": "E2/core",
+    "system": "Git cold",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-git-cold-history-60-identical-parent",
+    "group": "E2/core",
+    "system": "Git cold",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-git-cold-history-60-older-ancestor",
+    "group": "E2/core",
+    "system": "Git cold",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-tar-tcp-bulk-500mib-on-parent",
+    "group": "E2/core",
+    "system": "tar/TCP",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-tar-tcp-bulk-500mib-identical-parent",
+    "group": "E2/core",
+    "system": "tar/TCP",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-tar-tcp-bulk-500mib-older-ancestor",
+    "group": "E2/core",
+    "system": "tar/TCP",
+    "point": {
+     "workload": "bulk-500MiB",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-tar-tcp-many-small-files-on-parent",
+    "group": "E2/core",
+    "system": "tar/TCP",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-tar-tcp-many-small-files-identical-parent",
+    "group": "E2/core",
+    "system": "tar/TCP",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-tar-tcp-many-small-files-older-ancestor",
+    "group": "E2/core",
+    "system": "tar/TCP",
+    "point": {
+     "workload": "many-small-files",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-tar-tcp-history-60-on-parent",
+    "group": "E2/core",
+    "system": "tar/TCP",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "on_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-tar-tcp-history-60-identical-parent",
+    "group": "E2/core",
+    "system": "tar/TCP",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "identical_parent"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-core-tar-tcp-history-60-older-ancestor",
+    "group": "E2/core",
+    "system": "tar/TCP",
+    "point": {
+     "workload": "history-60",
+     "parent_state": "older_ancestor"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-layerfs-pg17-b1-bulk-500mib",
+    "group": "E2/multi",
+    "system": "LayerFS+PG17",
+    "point": {
+     "branches": 1,
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-layerfs-pg17-b1-many-small-files",
+    "group": "E2/multi",
+    "system": "LayerFS+PG17",
+    "point": {
+     "branches": 1,
+     "workload": "many-small-files"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-layerfs-pg17-b1-history-60",
+    "group": "E2/multi",
+    "system": "LayerFS+PG17",
+    "point": {
+     "branches": 1,
+     "workload": "history-60"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-layerfs-pg17-b4-bulk-500mib",
+    "group": "E2/multi",
+    "system": "LayerFS+PG17",
+    "point": {
+     "branches": 4,
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-layerfs-pg17-b4-many-small-files",
+    "group": "E2/multi",
+    "system": "LayerFS+PG17",
+    "point": {
+     "branches": 4,
+     "workload": "many-small-files"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-layerfs-pg17-b4-history-60",
+    "group": "E2/multi",
+    "system": "LayerFS+PG17",
+    "point": {
+     "branches": 4,
+     "workload": "history-60"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-rsync-b1-bulk-500mib",
+    "group": "E2/multi",
+    "system": "Btrfs+rsync",
+    "point": {
+     "branches": 1,
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-rsync-b1-many-small-files",
+    "group": "E2/multi",
+    "system": "Btrfs+rsync",
+    "point": {
+     "branches": 1,
+     "workload": "many-small-files"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-rsync-b1-history-60",
+    "group": "E2/multi",
+    "system": "Btrfs+rsync",
+    "point": {
+     "branches": 1,
+     "workload": "history-60"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-rsync-b4-bulk-500mib",
+    "group": "E2/multi",
+    "system": "Btrfs+rsync",
+    "point": {
+     "branches": 4,
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-rsync-b4-many-small-files",
+    "group": "E2/multi",
+    "system": "Btrfs+rsync",
+    "point": {
+     "branches": 4,
+     "workload": "many-small-files"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-rsync-b4-history-60",
+    "group": "E2/multi",
+    "system": "Btrfs+rsync",
+    "point": {
+     "branches": 4,
+     "workload": "history-60"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-sendrecv-b1-bulk-500mib",
+    "group": "E2/multi",
+    "system": "Btrfs send/recv",
+    "point": {
+     "branches": 1,
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-sendrecv-b1-many-small-files",
+    "group": "E2/multi",
+    "system": "Btrfs send/recv",
+    "point": {
+     "branches": 1,
+     "workload": "many-small-files"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-sendrecv-b1-history-60",
+    "group": "E2/multi",
+    "system": "Btrfs send/recv",
+    "point": {
+     "branches": 1,
+     "workload": "history-60"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-sendrecv-b4-bulk-500mib",
+    "group": "E2/multi",
+    "system": "Btrfs send/recv",
+    "point": {
+     "branches": 4,
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-sendrecv-b4-many-small-files",
+    "group": "E2/multi",
+    "system": "Btrfs send/recv",
+    "point": {
+     "branches": 4,
+     "workload": "many-small-files"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-btrfs-sendrecv-b4-history-60",
+    "group": "E2/multi",
+    "system": "Btrfs send/recv",
+    "point": {
+     "branches": 4,
+     "workload": "history-60"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-nfsv42-b1-bulk-500mib",
+    "group": "E2/multi",
+    "system": "NFSv4.2",
+    "point": {
+     "branches": 1,
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-nfsv42-b1-many-small-files",
+    "group": "E2/multi",
+    "system": "NFSv4.2",
+    "point": {
+     "branches": 1,
+     "workload": "many-small-files"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-nfsv42-b1-history-60",
+    "group": "E2/multi",
+    "system": "NFSv4.2",
+    "point": {
+     "branches": 1,
+     "workload": "history-60"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-nfsv42-b4-bulk-500mib",
+    "group": "E2/multi",
+    "system": "NFSv4.2",
+    "point": {
+     "branches": 4,
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-nfsv42-b4-many-small-files",
+    "group": "E2/multi",
+    "system": "NFSv4.2",
+    "point": {
+     "branches": 4,
+     "workload": "many-small-files"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-multi-nfsv42-b4-history-60",
+    "group": "E2/multi",
+    "system": "NFSv4.2",
+    "point": {
+     "branches": 4,
+     "workload": "history-60"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-layerfs-pg17-rtt0p5",
+    "group": "E2/rtt",
+    "system": "LayerFS+PG17",
+    "point": {
+     "rtt_ms": 0.5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-layerfs-pg17-rtt5",
+    "group": "E2/rtt",
+    "system": "LayerFS+PG17",
+    "point": {
+     "rtt_ms": 5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-layerfs-pg17-rtt15",
+    "group": "E2/rtt",
+    "system": "LayerFS+PG17",
+    "point": {
+     "rtt_ms": 15
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-layerfs-pg17-rtt30",
+    "group": "E2/rtt",
+    "system": "LayerFS+PG17",
+    "point": {
+     "rtt_ms": 30
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-btrfs-rsync-rtt0p5",
+    "group": "E2/rtt",
+    "system": "Btrfs+rsync",
+    "point": {
+     "rtt_ms": 0.5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-btrfs-rsync-rtt5",
+    "group": "E2/rtt",
+    "system": "Btrfs+rsync",
+    "point": {
+     "rtt_ms": 5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-btrfs-rsync-rtt15",
+    "group": "E2/rtt",
+    "system": "Btrfs+rsync",
+    "point": {
+     "rtt_ms": 15
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-btrfs-rsync-rtt30",
+    "group": "E2/rtt",
+    "system": "Btrfs+rsync",
+    "point": {
+     "rtt_ms": 30
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-btrfs-sendrecv-rtt0p5",
+    "group": "E2/rtt",
+    "system": "Btrfs send/recv",
+    "point": {
+     "rtt_ms": 0.5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-btrfs-sendrecv-rtt5",
+    "group": "E2/rtt",
+    "system": "Btrfs send/recv",
+    "point": {
+     "rtt_ms": 5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-btrfs-sendrecv-rtt15",
+    "group": "E2/rtt",
+    "system": "Btrfs send/recv",
+    "point": {
+     "rtt_ms": 15
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-btrfs-sendrecv-rtt30",
+    "group": "E2/rtt",
+    "system": "Btrfs send/recv",
+    "point": {
+     "rtt_ms": 30
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-nfsv42-rtt0p5",
+    "group": "E2/rtt",
+    "system": "NFSv4.2",
+    "point": {
+     "rtt_ms": 0.5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-nfsv42-rtt5",
+    "group": "E2/rtt",
+    "system": "NFSv4.2",
+    "point": {
+     "rtt_ms": 5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-nfsv42-rtt15",
+    "group": "E2/rtt",
+    "system": "NFSv4.2",
+    "point": {
+     "rtt_ms": 15
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-nfsv42-rtt30",
+    "group": "E2/rtt",
+    "system": "NFSv4.2",
+    "point": {
+     "rtt_ms": 30
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-git-cold-rtt0p5",
+    "group": "E2/rtt",
+    "system": "Git cold",
+    "point": {
+     "rtt_ms": 0.5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-git-cold-rtt5",
+    "group": "E2/rtt",
+    "system": "Git cold",
+    "point": {
+     "rtt_ms": 5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-git-cold-rtt15",
+    "group": "E2/rtt",
+    "system": "Git cold",
+    "point": {
+     "rtt_ms": 15
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-git-cold-rtt30",
+    "group": "E2/rtt",
+    "system": "Git cold",
+    "point": {
+     "rtt_ms": 30
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-tar-tcp-rtt0p5",
+    "group": "E2/rtt",
+    "system": "tar/TCP",
+    "point": {
+     "rtt_ms": 0.5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-tar-tcp-rtt5",
+    "group": "E2/rtt",
+    "system": "tar/TCP",
+    "point": {
+     "rtt_ms": 5
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-tar-tcp-rtt15",
+    "group": "E2/rtt",
+    "system": "tar/TCP",
+    "point": {
+     "rtt_ms": 15
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-rtt-tar-tcp-rtt30",
+    "group": "E2/rtt",
+    "system": "tar/TCP",
+    "point": {
+     "rtt_ms": 30
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-layerfs-pg17-2pct",
+    "group": "E2/readratio",
+    "system": "LayerFS+PG17",
+    "point": {
+     "read_ratio_pct": 2,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-layerfs-pg17-10pct",
+    "group": "E2/readratio",
+    "system": "LayerFS+PG17",
+    "point": {
+     "read_ratio_pct": 10,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-layerfs-pg17-30pct",
+    "group": "E2/readratio",
+    "system": "LayerFS+PG17",
+    "point": {
+     "read_ratio_pct": 30,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-layerfs-pg17-70pct",
+    "group": "E2/readratio",
+    "system": "LayerFS+PG17",
+    "point": {
+     "read_ratio_pct": 70,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-btrfs-rsync-2pct",
+    "group": "E2/readratio",
+    "system": "Btrfs+rsync",
+    "point": {
+     "read_ratio_pct": 2,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-btrfs-rsync-10pct",
+    "group": "E2/readratio",
+    "system": "Btrfs+rsync",
+    "point": {
+     "read_ratio_pct": 10,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-btrfs-rsync-30pct",
+    "group": "E2/readratio",
+    "system": "Btrfs+rsync",
+    "point": {
+     "read_ratio_pct": 30,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-btrfs-rsync-70pct",
+    "group": "E2/readratio",
+    "system": "Btrfs+rsync",
+    "point": {
+     "read_ratio_pct": 70,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-btrfs-sendrecv-2pct",
+    "group": "E2/readratio",
+    "system": "Btrfs send/recv",
+    "point": {
+     "read_ratio_pct": 2,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-btrfs-sendrecv-10pct",
+    "group": "E2/readratio",
+    "system": "Btrfs send/recv",
+    "point": {
+     "read_ratio_pct": 10,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-btrfs-sendrecv-30pct",
+    "group": "E2/readratio",
+    "system": "Btrfs send/recv",
+    "point": {
+     "read_ratio_pct": 30,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-btrfs-sendrecv-70pct",
+    "group": "E2/readratio",
+    "system": "Btrfs send/recv",
+    "point": {
+     "read_ratio_pct": 70,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-nfsv42-2pct",
+    "group": "E2/readratio",
+    "system": "NFSv4.2",
+    "point": {
+     "read_ratio_pct": 2,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-nfsv42-10pct",
+    "group": "E2/readratio",
+    "system": "NFSv4.2",
+    "point": {
+     "read_ratio_pct": 10,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-nfsv42-30pct",
+    "group": "E2/readratio",
+    "system": "NFSv4.2",
+    "point": {
+     "read_ratio_pct": 30,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-nfsv42-70pct",
+    "group": "E2/readratio",
+    "system": "NFSv4.2",
+    "point": {
+     "read_ratio_pct": 70,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-tar-tcp-2pct",
+    "group": "E2/readratio",
+    "system": "tar/TCP",
+    "point": {
+     "read_ratio_pct": 2,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-tar-tcp-10pct",
+    "group": "E2/readratio",
+    "system": "tar/TCP",
+    "point": {
+     "read_ratio_pct": 10,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-tar-tcp-30pct",
+    "group": "E2/readratio",
+    "system": "tar/TCP",
+    "point": {
+     "read_ratio_pct": 30,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-readratio-tar-tcp-70pct",
+    "group": "E2/readratio",
+    "system": "tar/TCP",
+    "point": {
+     "read_ratio_pct": 70,
+     "tree": "500 MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-layerfs-pg17-lt-10kb",
+    "group": "E2/editsize",
+    "system": "LayerFS+PG17",
+    "point": {
+     "edit_size": "lt-10KB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-layerfs-pg17-50-files-20mib",
+    "group": "E2/editsize",
+    "system": "LayerFS+PG17",
+    "point": {
+     "edit_size": "50-files-20MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-btrfs-rsync-lt-10kb",
+    "group": "E2/editsize",
+    "system": "Btrfs+rsync",
+    "point": {
+     "edit_size": "lt-10KB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-btrfs-rsync-50-files-20mib",
+    "group": "E2/editsize",
+    "system": "Btrfs+rsync",
+    "point": {
+     "edit_size": "50-files-20MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-btrfs-sendrecv-lt-10kb",
+    "group": "E2/editsize",
+    "system": "Btrfs send/recv",
+    "point": {
+     "edit_size": "lt-10KB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-btrfs-sendrecv-50-files-20mib",
+    "group": "E2/editsize",
+    "system": "Btrfs send/recv",
+    "point": {
+     "edit_size": "50-files-20MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-nfsv42-lt-10kb",
+    "group": "E2/editsize",
+    "system": "NFSv4.2",
+    "point": {
+     "edit_size": "lt-10KB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-nfsv42-50-files-20mib",
+    "group": "E2/editsize",
+    "system": "NFSv4.2",
+    "point": {
+     "edit_size": "50-files-20MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-git-cold-lt-10kb",
+    "group": "E2/editsize",
+    "system": "Git cold",
+    "point": {
+     "edit_size": "lt-10KB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-git-cold-50-files-20mib",
+    "group": "E2/editsize",
+    "system": "Git cold",
+    "point": {
+     "edit_size": "50-files-20MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-tar-tcp-lt-10kb",
+    "group": "E2/editsize",
+    "system": "tar/TCP",
+    "point": {
+     "edit_size": "lt-10KB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-editsize-tar-tcp-50-files-20mib",
+    "group": "E2/editsize",
+    "system": "tar/TCP",
+    "point": {
+     "edit_size": "50-files-20MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-layerfs-pg17-cold",
+    "group": "E2/pagecache",
+    "system": "LayerFS+PG17",
+    "point": {
+     "page_cache": "cold",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-layerfs-pg17-warm",
+    "group": "E2/pagecache",
+    "system": "LayerFS+PG17",
+    "point": {
+     "page_cache": "warm",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-btrfs-rsync-cold",
+    "group": "E2/pagecache",
+    "system": "Btrfs+rsync",
+    "point": {
+     "page_cache": "cold",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-btrfs-rsync-warm",
+    "group": "E2/pagecache",
+    "system": "Btrfs+rsync",
+    "point": {
+     "page_cache": "warm",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-btrfs-sendrecv-cold",
+    "group": "E2/pagecache",
+    "system": "Btrfs send/recv",
+    "point": {
+     "page_cache": "cold",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-btrfs-sendrecv-warm",
+    "group": "E2/pagecache",
+    "system": "Btrfs send/recv",
+    "point": {
+     "page_cache": "warm",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-nfsv42-cold",
+    "group": "E2/pagecache",
+    "system": "NFSv4.2",
+    "point": {
+     "page_cache": "cold",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-nfsv42-warm",
+    "group": "E2/pagecache",
+    "system": "NFSv4.2",
+    "point": {
+     "page_cache": "warm",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-git-cold-cold",
+    "group": "E2/pagecache",
+    "system": "Git cold",
+    "point": {
+     "page_cache": "cold",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-git-cold-warm",
+    "group": "E2/pagecache",
+    "system": "Git cold",
+    "point": {
+     "page_cache": "warm",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-tar-tcp-cold",
+    "group": "E2/pagecache",
+    "system": "tar/TCP",
+    "point": {
+     "page_cache": "cold",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   },
+   {
+    "cell_id": "E2-pagecache-tar-tcp-warm",
+    "group": "E2/pagecache",
+    "system": "tar/TCP",
+    "point": {
+     "page_cache": "warm",
+     "workload": "bulk-500MiB"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e2_run_s"
+   }
+  ],
+  "E3": [
+   {
+    "cell_id": "E3-c-case1-ab",
+    "group": "E3/c",
+    "system": "GNU make (C)",
+    "point": {
+     "case": 1,
+     "case_name": "stale-header-dependents",
+     "merge_orders": 2,
+     "merge_order": "ab"
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "param",
+    "wall_param": "e3_c_run_s"
+   },
+   {
+    "cell_id": "E3-c-case1-ba",
+    "group": "E3/c",
+    "system": "GNU make (C)",
+    "point": {
+     "case": 1,
+     "case_name": "stale-header-dependents",
+     "merge_orders": 2,
+     "merge_order": "ba"
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "param",
+    "wall_param": "e3_c_run_s"
+   },
+   {
+    "cell_id": "E3-c-case2",
+    "group": "E3/c",
+    "system": "GNU make (C)",
+    "point": {
+     "case": 2,
+     "case_name": "disjoint-merge",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "param",
+    "wall_param": "e3_c_run_s"
+   },
+   {
+    "cell_id": "E3-c-case3",
+    "group": "E3/c",
+    "system": "GNU make (C)",
+    "point": {
+     "case": 3,
+     "case_name": "same-line-conflict",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "param",
+    "wall_param": "e3_c_run_s"
+   },
+   {
+    "cell_id": "E3-c-case4",
+    "group": "E3/c",
+    "system": "GNU make (C)",
+    "point": {
+     "case": 4,
+     "case_name": "delete-makefile",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "param",
+    "wall_param": "e3_c_run_s"
+   },
+   {
+    "cell_id": "E3-c-case5",
+    "group": "E3/c",
+    "system": "GNU make (C)",
+    "point": {
+     "case": 5,
+     "case_name": "rename-edit",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "param",
+    "wall_param": "e3_c_run_s"
+   },
+   {
+    "cell_id": "E3-c-case6",
+    "group": "E3/c",
+    "system": "GNU make (C)",
+    "point": {
+     "case": 6,
+     "case_name": "history-60-checkout",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "param",
+    "wall_param": "e3_c_run_s"
+   },
+   {
+    "cell_id": "E3-c-case7",
+    "group": "E3/c",
+    "system": "GNU make (C)",
+    "point": {
+     "case": 7,
+     "case_name": "clock-skew-2s",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "param",
+    "wall_param": "e3_c_run_s"
+   },
+   {
+    "cell_id": "E3-c-case8",
+    "group": "E3/c",
+    "system": "GNU make (C)",
+    "point": {
+     "case": 8,
+     "case_name": "lww-policy",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "param",
+    "wall_param": "e3_c_run_s"
+   },
+   {
+    "cell_id": "E3-rust-case1-ab",
+    "group": "E3/rust",
+    "system": "Cargo (Rust)",
+    "point": {
+     "case": 1,
+     "case_name": "stale-header-dependents",
+     "merge_orders": 2,
+     "merge_order": "ab"
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "e3_rust"
+   },
+   {
+    "cell_id": "E3-rust-case1-ba",
+    "group": "E3/rust",
+    "system": "Cargo (Rust)",
+    "point": {
+     "case": 1,
+     "case_name": "stale-header-dependents",
+     "merge_orders": 2,
+     "merge_order": "ba"
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "e3_rust"
+   },
+   {
+    "cell_id": "E3-rust-case2",
+    "group": "E3/rust",
+    "system": "Cargo (Rust)",
+    "point": {
+     "case": 2,
+     "case_name": "disjoint-merge",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "e3_rust"
+   },
+   {
+    "cell_id": "E3-rust-case3",
+    "group": "E3/rust",
+    "system": "Cargo (Rust)",
+    "point": {
+     "case": 3,
+     "case_name": "same-line-conflict",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "e3_rust"
+   },
+   {
+    "cell_id": "E3-rust-case4",
+    "group": "E3/rust",
+    "system": "Cargo (Rust)",
+    "point": {
+     "case": 4,
+     "case_name": "delete-makefile",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "e3_rust"
+   },
+   {
+    "cell_id": "E3-rust-case5",
+    "group": "E3/rust",
+    "system": "Cargo (Rust)",
+    "point": {
+     "case": 5,
+     "case_name": "rename-edit",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "e3_rust"
+   },
+   {
+    "cell_id": "E3-rust-case6",
+    "group": "E3/rust",
+    "system": "Cargo (Rust)",
+    "point": {
+     "case": 6,
+     "case_name": "history-60-checkout",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "e3_rust"
+   },
+   {
+    "cell_id": "E3-rust-case7",
+    "group": "E3/rust",
+    "system": "Cargo (Rust)",
+    "point": {
+     "case": 7,
+     "case_name": "clock-skew-2s",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "e3_rust"
+   },
+   {
+    "cell_id": "E3-rust-case8",
+    "group": "E3/rust",
+    "system": "Cargo (Rust)",
+    "point": {
+     "case": 8,
+     "case_name": "lww-policy",
+     "merge_orders": 1
+    },
+    "reps": 5,
+    "nodes": 1.2,
+    "wall_model": "e3_rust"
+   }
+  ],
+  "E4": [
+   {
+    "cell_id": "E4-layerfs-pg17-append-4kib",
+    "group": "E4/ablation",
+    "system": "LayerFS+PG17",
+    "point": {
+     "sub_workload": "append-4KiB",
+     "commits": 100,
+     "churn_mb": 0.4,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-layerfs-pg17-rewrite-1mib",
+    "group": "E4/ablation",
+    "system": "LayerFS+PG17",
+    "point": {
+     "sub_workload": "rewrite-1MiB",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-layerfs-pg17-rename-1mib",
+    "group": "E4/ablation",
+    "system": "LayerFS+PG17",
+    "point": {
+     "sub_workload": "rename-1MiB",
+     "commits": 100,
+     "churn_mb": 1.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-layerfs-pg17-delete-recreate",
+    "group": "E4/ablation",
+    "system": "LayerFS+PG17",
+    "point": {
+     "sub_workload": "delete-recreate",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-layerfs-pg17-mixed",
+    "group": "E4/ablation",
+    "system": "LayerFS+PG17",
+    "point": {
+     "sub_workload": "mixed",
+     "commits": 100,
+     "churn_mb": 50.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-rsync-append-4kib",
+    "group": "E4/ablation",
+    "system": "Btrfs+rsync",
+    "point": {
+     "sub_workload": "append-4KiB",
+     "commits": 100,
+     "churn_mb": 0.4,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-rsync-rewrite-1mib",
+    "group": "E4/ablation",
+    "system": "Btrfs+rsync",
+    "point": {
+     "sub_workload": "rewrite-1MiB",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-rsync-rename-1mib",
+    "group": "E4/ablation",
+    "system": "Btrfs+rsync",
+    "point": {
+     "sub_workload": "rename-1MiB",
+     "commits": 100,
+     "churn_mb": 1.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-rsync-delete-recreate",
+    "group": "E4/ablation",
+    "system": "Btrfs+rsync",
+    "point": {
+     "sub_workload": "delete-recreate",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-rsync-mixed",
+    "group": "E4/ablation",
+    "system": "Btrfs+rsync",
+    "point": {
+     "sub_workload": "mixed",
+     "commits": 100,
+     "churn_mb": 50.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-sendrecv-append-4kib",
+    "group": "E4/ablation",
+    "system": "Btrfs send/recv",
+    "point": {
+     "sub_workload": "append-4KiB",
+     "commits": 100,
+     "churn_mb": 0.4,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-sendrecv-rewrite-1mib",
+    "group": "E4/ablation",
+    "system": "Btrfs send/recv",
+    "point": {
+     "sub_workload": "rewrite-1MiB",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-sendrecv-rename-1mib",
+    "group": "E4/ablation",
+    "system": "Btrfs send/recv",
+    "point": {
+     "sub_workload": "rename-1MiB",
+     "commits": 100,
+     "churn_mb": 1.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-sendrecv-delete-recreate",
+    "group": "E4/ablation",
+    "system": "Btrfs send/recv",
+    "point": {
+     "sub_workload": "delete-recreate",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-btrfs-sendrecv-mixed",
+    "group": "E4/ablation",
+    "system": "Btrfs send/recv",
+    "point": {
+     "sub_workload": "mixed",
+     "commits": 100,
+     "churn_mb": 50.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-nfsv42-append-4kib",
+    "group": "E4/ablation",
+    "system": "NFSv4.2",
+    "point": {
+     "sub_workload": "append-4KiB",
+     "commits": 100,
+     "churn_mb": 0.4,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-nfsv42-rewrite-1mib",
+    "group": "E4/ablation",
+    "system": "NFSv4.2",
+    "point": {
+     "sub_workload": "rewrite-1MiB",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-nfsv42-rename-1mib",
+    "group": "E4/ablation",
+    "system": "NFSv4.2",
+    "point": {
+     "sub_workload": "rename-1MiB",
+     "commits": 100,
+     "churn_mb": 1.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-nfsv42-delete-recreate",
+    "group": "E4/ablation",
+    "system": "NFSv4.2",
+    "point": {
+     "sub_workload": "delete-recreate",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-nfsv42-mixed",
+    "group": "E4/ablation",
+    "system": "NFSv4.2",
+    "point": {
+     "sub_workload": "mixed",
+     "commits": 100,
+     "churn_mb": 50.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-git-append-4kib",
+    "group": "E4/ablation",
+    "system": "Git",
+    "point": {
+     "sub_workload": "append-4KiB",
+     "commits": 100,
+     "churn_mb": 0.4,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-git-rewrite-1mib",
+    "group": "E4/ablation",
+    "system": "Git",
+    "point": {
+     "sub_workload": "rewrite-1MiB",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-git-rename-1mib",
+    "group": "E4/ablation",
+    "system": "Git",
+    "point": {
+     "sub_workload": "rename-1MiB",
+     "commits": 100,
+     "churn_mb": 1.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-git-delete-recreate",
+    "group": "E4/ablation",
+    "system": "Git",
+    "point": {
+     "sub_workload": "delete-recreate",
+     "commits": 100,
+     "churn_mb": 100.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   },
+   {
+    "cell_id": "E4-git-mixed",
+    "group": "E4/ablation",
+    "system": "Git",
+    "point": {
+     "sub_workload": "mixed",
+     "commits": 100,
+     "churn_mb": 50.0,
+     "reclaimable_churn_required": true,
+     "churn_note": "churn must create GC/expired versions (delete+recreate, rename, history expiry): compact freed 0 B on append-only history"
+    },
+    "reps": 5,
+    "nodes": 1.0,
+    "wall_model": "e4_run"
+   }
+  ],
+  "E5": [
+   {
+    "cell_id": "E5-a1-layerfs-pg17-k1",
+    "group": "E5/a1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 1
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-pg17-k2",
+    "group": "E5/a1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 2
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-pg17-k4",
+    "group": "E5/a1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 4
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-pg17-k8",
+    "group": "E5/a1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 8
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-pg17-k16",
+    "group": "E5/a1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 16
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-pg17-k24",
+    "group": "E5/a1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 24
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-pg17-k32",
+    "group": "E5/a1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 32
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-sqlite-k1",
+    "group": "E5/a1",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 1
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-sqlite-k2",
+    "group": "E5/a1",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 2
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-sqlite-k4",
+    "group": "E5/a1",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 4
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-sqlite-k8",
+    "group": "E5/a1",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 8
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-sqlite-k16",
+    "group": "E5/a1",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 16
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-sqlite-k24",
+    "group": "E5/a1",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 24
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-layerfs-sqlite-k32",
+    "group": "E5/a1",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 32
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-nfsv42-k1",
+    "group": "E5/a1",
+    "system": "NFSv4.2",
+    "point": {
+     "k": 1
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-nfsv42-k2",
+    "group": "E5/a1",
+    "system": "NFSv4.2",
+    "point": {
+     "k": 2
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-nfsv42-k4",
+    "group": "E5/a1",
+    "system": "NFSv4.2",
+    "point": {
+     "k": 4
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-nfsv42-k8",
+    "group": "E5/a1",
+    "system": "NFSv4.2",
+    "point": {
+     "k": 8
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-nfsv42-k16",
+    "group": "E5/a1",
+    "system": "NFSv4.2",
+    "point": {
+     "k": 16
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-nfsv42-k24",
+    "group": "E5/a1",
+    "system": "NFSv4.2",
+    "point": {
+     "k": 24
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-nfsv42-k32",
+    "group": "E5/a1",
+    "system": "NFSv4.2",
+    "point": {
+     "k": 32
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-btrfs-sendrecv-k1",
+    "group": "E5/a1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "k": 1
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-btrfs-sendrecv-k2",
+    "group": "E5/a1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "k": 2
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-btrfs-sendrecv-k4",
+    "group": "E5/a1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "k": 4
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-btrfs-sendrecv-k8",
+    "group": "E5/a1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "k": 8
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-btrfs-sendrecv-k16",
+    "group": "E5/a1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "k": 16
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-btrfs-sendrecv-k24",
+    "group": "E5/a1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "k": 24
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a1-btrfs-sendrecv-k32",
+    "group": "E5/a1",
+    "system": "Btrfs send/recv",
+    "point": {
+     "k": 32
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-only-k1",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 1,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-only-k2",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 2,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-only-k4",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 4,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-only-k8",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 8,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-only-k16",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 16,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-only-k24",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 24,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-only-k32",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 32,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-merge-only-k1",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 1,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-merge-only-k2",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 2,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-merge-only-k4",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 4,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-merge-only-k8",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 8,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-merge-only-k16",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 16,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-merge-only-k24",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 24,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-merge-only-k32",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 32,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-merge-k1",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 1,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-merge-k2",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 2,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-merge-k4",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 4,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-merge-k8",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 8,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-merge-k16",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 16,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-merge-k24",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 24,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-pg17-branch-merge-k32",
+    "group": "E5/a2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 32,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-only-k1",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 1,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-only-k2",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 2,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-only-k4",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 4,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-only-k8",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 8,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-only-k16",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 16,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-only-k24",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 24,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-only-k32",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 32,
+     "pattern": "branch-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-merge-only-k1",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 1,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-merge-only-k2",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 2,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-merge-only-k4",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 4,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-merge-only-k8",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 8,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-merge-only-k16",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 16,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-merge-only-k24",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 24,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-merge-only-k32",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 32,
+     "pattern": "merge-only"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-merge-k1",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 1,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-merge-k2",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 2,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-merge-k4",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 4,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-merge-k8",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 8,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-merge-k16",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 16,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-merge-k24",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 24,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-layerfs-sqlite-branch-merge-k32",
+    "group": "E5/a2",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 32,
+     "pattern": "branch+merge"
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-pg17-1store-k16",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 16,
+     "stores": 1
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-pg17-1store-k32",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 32,
+     "stores": 1
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-pg17-2store-k16",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 16,
+     "stores": 2
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-pg17-2store-k32",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 32,
+     "stores": 2
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-pg17-4store-k16",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 16,
+     "stores": 4
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-pg17-4store-k32",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+PG17",
+    "point": {
+     "k": 32,
+     "stores": 4
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-sqlite-1store-k16",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 16,
+     "stores": 1
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-sqlite-1store-k32",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 32,
+     "stores": 1
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-sqlite-2store-k16",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 16,
+     "stores": 2
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-sqlite-2store-k32",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 32,
+     "stores": 2
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-sqlite-4store-k16",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 16,
+     "stores": 4
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-a2-shard-layerfs-sqlite-4store-k32",
+    "group": "E5/a2-shard",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "k": 32,
+     "stores": 4
+    },
+    "reps": 5,
+    "nodes": 2.0,
+    "wall_model": "param",
+    "wall_param": "e5_a_run_s"
+   },
+   {
+    "cell_id": "E5-b-burst-layerfs-pg17",
+    "group": "E5/b",
+    "system": "LayerFS+PG17",
+    "point": {
+     "arrival": "burst"
+    },
+    "reps": 5,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e5_b_run_s"
+   },
+   {
+    "cell_id": "E5-b-burst-layerfs-sqlite",
+    "group": "E5/b",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "arrival": "burst"
+    },
+    "reps": 5,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e5_b_run_s"
+   },
+   {
+    "cell_id": "E5-b-steady-layerfs-pg17",
+    "group": "E5/b",
+    "system": "LayerFS+PG17",
+    "point": {
+     "arrival": "steady"
+    },
+    "reps": 5,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e5_b_run_s"
+   },
+   {
+    "cell_id": "E5-b-steady-layerfs-sqlite",
+    "group": "E5/b",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "arrival": "steady"
+    },
+    "reps": 5,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e5_b_run_s"
+   }
+  ],
+  "E6": [
+   {
+    "cell_id": "E6-f1-pg17",
+    "group": "E6/F1",
+    "system": "LayerFS+PG17",
+    "point": {
+     "scenario": "F1",
+     "scenario_name": "pre-commit-kill",
+     "config": "PG17",
+     "hits": 30,
+     "controls": 30
+    },
+    "reps": 60,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e6_run_s"
+   },
+   {
+    "cell_id": "E6-f1-sqlite",
+    "group": "E6/F1",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "scenario": "F1",
+     "scenario_name": "pre-commit-kill",
+     "config": "SQLite",
+     "hits": 30,
+     "controls": 30
+    },
+    "reps": 60,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e6_run_s"
+   },
+   {
+    "cell_id": "E6-f2-pg17",
+    "group": "E6/F2",
+    "system": "LayerFS+PG17",
+    "point": {
+     "scenario": "F2",
+     "scenario_name": "reply-drop",
+     "config": "PG17",
+     "hits": 30,
+     "controls": 30
+    },
+    "reps": 60,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e6_run_s"
+   },
+   {
+    "cell_id": "E6-f3-pg17",
+    "group": "E6/F3",
+    "system": "LayerFS+PG17",
+    "point": {
+     "scenario": "F3",
+     "scenario_name": "post-ack-kill",
+     "config": "PG17",
+     "hits": 30,
+     "controls": 30
+    },
+    "reps": 60,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e6_run_s"
+   },
+   {
+    "cell_id": "E6-f3-sqlite",
+    "group": "E6/F3",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "scenario": "F3",
+     "scenario_name": "post-ack-kill",
+     "config": "SQLite",
+     "hits": 30,
+     "controls": 30
+    },
+    "reps": 60,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e6_run_s"
+   },
+   {
+    "cell_id": "E6-f4-pg17",
+    "group": "E6/F4",
+    "system": "LayerFS+PG17",
+    "point": {
+     "scenario": "F4",
+     "scenario_name": "store-crash",
+     "config": "PG17",
+     "hits": 30,
+     "controls": 30
+    },
+    "reps": 60,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e6_run_s"
+   },
+   {
+    "cell_id": "E6-f5-sqlite-normal",
+    "group": "E6/F5",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "scenario": "F5",
+     "scenario_name": "dm-flakey",
+     "config": "SQLite NORMAL",
+     "hits": 30,
+     "controls": 30
+    },
+    "reps": 60,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e6_run_s"
+   },
+   {
+    "cell_id": "E6-f5-sqlite-full",
+    "group": "E6/F5",
+    "system": "LayerFS+SQLite",
+    "point": {
+     "scenario": "F5",
+     "scenario_name": "dm-flakey",
+     "config": "SQLite FULL",
+     "hits": 30,
+     "controls": 30
+    },
+    "reps": 60,
+    "nodes": 1.5,
+    "wall_model": "param",
+    "wall_param": "e6_run_s"
+   }
+  ]
+ }
+}

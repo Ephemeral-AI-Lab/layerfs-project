@@ -1,0 +1,8 @@
+receipt,experiment,method,cells,runs,measured_runs,nh,nh_high,share_pct,wall_days,delta_nh_vs_h4b,measured_receipt,basis
+receipts/h4d-estimate.json,E1,modelled,60,276,,162.36,162.36,81.7,8.12,0,,
+receipts/h4d-estimate.json,E2,modelled,146,730,,6.95,7.49,3.5,0.35,0,,
+receipts/h4d-estimate.json,E3,measured-campaign,18,90,90,1.91,1.91,1,0.19,-1.05,tools/paper/receipts/e3c2-real.json,"measured campaign: 6,880.315 s / 3,600 = 1.91 NH on one host, retry 1.0; the matrix's planning nodes/retry are not charged"
+receipts/h4d-estimate.json,E4,measured-campaign,25,125,75,0.47,0.47,0.2,0.05,-0.1,tools/paper/receipts/e4-full.json,"measured campaign: 1,706.464 s / 3,600 = 0.47 NH on one host, retry 1.0; the matrix's planning nodes/retry are not charged"
+receipts/h4d-estimate.json,E5,measured-campaign,86,430,266,25.61,25.61,12.9,2.56,-44.78,"tools/paper/receipts/e5-full.json, tools/paper/receipts/e5a-full.json","measured campaign: 92,180.220 s / 3,600 = 25.61 NH on one host, retry 1.0; the matrix's planning nodes/retry are not charged"
+receipts/h4d-estimate.json,E6,measured-campaign,8,480,480,1.4,1.4,0.7,0.14,-34.6,tools/paper/receipts/e6-full.json,"measured campaign: 5,040 s / 3,600 = 1.40 NH on one host, retry 1.0; the matrix's planning nodes/retry are not charged"
+receipts/h4d-estimate.json,total,measured E3-E6 + modelled E1/E2,343,2131,911,198.7,199.24,100,11.41,-80.53,"receipts/e3c2-real.json, receipts/e4-full.json, receipts/e5-full.json, receipts/e5a-full.json, receipts/e6-full.json","nh/nh_low = measured E3-E6 campaign walls (one host, retry 1.0) + the E1 v3 model + E2 at the 18 s LayerFS warm-build floor; nh_high = E2 at 24 s (F1 workaround (b) 24.624 s). E3-E6 do not move with the E2 range"

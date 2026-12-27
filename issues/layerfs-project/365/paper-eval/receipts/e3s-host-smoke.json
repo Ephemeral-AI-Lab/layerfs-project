@@ -1,0 +1,21 @@
+{
+  "schema": "paper-e3s/1",
+  "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+  "case": "1",
+  "branches": {
+    "main": "3214b8669184c36915d00eb10a66269092e726cb6f27abc279778457d30f81f310",
+    "a": "124f85cfef84935913c88cff2656b0ef951b98789bae1e043c2231ef0906895123",
+    "b": "12616d6d6506fbff558ee3f928fe97d44550ef4ac4db12864a4c83a4741d5caa5e",
+    "merged": "12d2951d0d1704da863476abb8ea5ccfbbd7d069ebaaa089349a338e8f2a777010"
+  },
+  "merge_commit": "12e60131b1a202f219a682fc547bb3db97748d7acc79721db1546357cc5e74739f",
+  "recompiled": ["mod_1.o", "mod_2.o"],
+  "fingerprint": "OUT=20_20",
+  "oracle": "pass",
+  "stale_rejected": true,
+  "workspace_commits": {
+    "merged_warm": "1213c4746d8f6c549a3a249ead9a176a0b827594a98c7f298e8bc9bac85dc09c8b",
+    "merged_clean_oracle": "12d2951d0d1704da863476abb8ea5ccfbbd7d069ebaaa089349a338e8f2a777010"
+  },
+  "notes": "Host smoke on the frozen 2.0.0-f1a8b66b1491 / bdc36cc2 (dirty=false) build, dedicated home /home/dell/lfs-work/e3s, store e3. One merge order only: b into main -> merged (12b72536845e82), then a into merged (12e60131b1a202) -> tree 12e60131. Base commit 3214b866: pristine tree built OUT=10_10 before commit. Branch a: file edit /common.h FACTOR 10 -> 20 (124f85cf). Branch b: comment-only edit of /mod_2.c (128bfe27), then make in sandbox workspace e3-box:w-b (uid 501), which rebuilt mod_2.o and app and committed them (12616d6d); in b, stale mod_2.o mtime 17:34:42.339 was newer than b's common.h 17:34:15.265 (case-1 shape). The merge materialised b's files at 17:34:54.729437379 and then a's common.h at 17:34:54.761111010, so in the merged tree common.h was newer than the stale mod_2.o by 31.7 ms. Plain make (no clean) in the mounted merged tree recompiled exactly mod_1.o and mod_2.o (make printed only those two -c lines), did not touch main.o (sha256 7a7b02f77116959c8396316c50e6ea51af659aa60defae0d00b0b353e6ca8dbb unchanged, mtime unchanged), relinked app, and ./app printed OUT=20_20. The stale artifact still in the merged tree before the warm build printed OUT=10_10. Clean oracle: 'oracle.sh . OUT=20_20' PASS (make clean && make), and its rebuild was byte-identical to the warm build (mod_1.o ebaa94f8..., mod_2.o 7ff4d393..., main.o 7a7b02f7..., app 18e09d83...). Negative control on a fresh generated tree in the sandbox: 'negative_control.sh /tmp/e3s/neg' PASS exit 0 (oracle --no-build rejected the un-rebuilt OUT=10_10 artifact, exit 1; positive rebuild accepted). Toolchain gcc (Debian 12.2.0-14+deb12u1) 12.2.0, GNU Make 4.3, python 3.11.2; sandbox e3-box on linux-host (namespaces backend, fuse route, image sha256:b3c6f36be398d4399764c27853c232673a9a03b8337f2049c8676acdb91e44c7). No refusal at any step. Caveats: the decisive merge mtime margin is sub-second - stat %Y reports common.h and mod_2.o both as 1796924094, so the smoke passes only because make compares nanosecond st_mtim; only one of the two A8 merge orders was exercised; post-merge mtimes come from merge materialisation, not from the original branch mtimes."
+}

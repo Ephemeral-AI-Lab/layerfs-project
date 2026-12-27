@@ -1,0 +1,9 @@
+receipt,scenario,backend,config,instrument,attempts,verified_hits,ack,unknown,error,old,new,mixed,acked_but_lost,duplicates,corruptions,recovery_s,recovery_max_s,verdict
+receipts/e6-full.json,F1,sqlite,sqlite-normal,pre-commit client SIGKILL (block-before-commit),60,30,30,30,0,30,30,0,0,0,0,0.379,0.6,fail-closed Unknown; no ACK
+receipts/e6-full.json,F1,postgresql-17,pg17,pre-commit client SIGKILL (block-before-commit),60,30,30,30,0,30,30,0,0,0,0,3.042,4.518,fail-closed Unknown; no ACK
+receipts/e6-full.json,F2,postgresql-17,pg17,reply dropped after the server COMMIT (proxy RST),60,30,30,30,0,0,60,0,0,0,0,3.627,5.792,fail-closed Unknown; no ACK
+receipts/e6-full.json,F3,sqlite,sqlite-normal,post-ACK SIGKILL,60,30,60,0,0,0,60,0,0,0,0,0.143,0.158,no anomaly
+receipts/e6-full.json,F3,postgresql-17,pg17,post-ACK SIGKILL,60,30,60,0,0,0,60,0,0,0,0,0.927,1.04,no anomaly
+receipts/e6-full.json,F4,postgresql-17,pg17,PostgreSQL 17 process crash + WAL recovery (not power loss),60,30,328,32,0,32,328,0,0,0,0,0.117,0.143,"no anomaly (process crash, not power loss)"
+receipts/e6-full.json,F5,sqlite,NORMAL,"dm-flakey drop_writes (ACK then loss) / error_writes (EIO, no ACK) on a 128 MiB loop device",60,30,60,0,0,30,30,0,30,0,0,0.183,0.735,ACKed commit lost after restore (F5 NORMAL: the intended phenomenon)
+receipts/e6-full.json,F5,sqlite,FULL,"dm-flakey drop_writes (ACK then loss) / error_writes (EIO, no ACK) on a 128 MiB loop device",60,30,30,0,30,30,30,0,0,0,0,0.141,0.29,write error; no ACK

@@ -1,0 +1,53 @@
+{
+  "schema": "paper-e3ori/1",
+  "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+  "attempt": {
+    "ubuntu": "24.04",
+    "source": "https://github.com/orifs/ori.git @ a6545618ba5f12bc7367f7744269197eb3124503 (2019-11-15, Ori 0.8.2; SOSP'13 artefact; paper DOI 10.1145/2517349.2522721)",
+    "built": false,
+    "failure_command": "scons   # in /work/ori on stock Ubuntu 24.04: SCons 4.5.2, Python 3.12.3",
+    "failure_error": "File \"/work/ori/SConstruct\", line 98: SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?  [2013 tree ships Python-2-only SConstruct/SConscripts]",
+    "stock_blockers": [
+      "SConstruct:98 SyntaxError (Python-2 print); also os.environ.has_key, TabError at SConstruct:268/269, liboriutil/SConscript:28",
+      "build/libdiffmerge/blob.c:33:10: fatal error: zlib.h: No such file or directory",
+      "Supported UUID header is missing! (uuid-dev absent from the 2013 dependency list)",
+      "undefined reference to 'uuid_generate'/'uuid_unparse': liboriutil/SConscript adds uuid+resolv only under sys.platform == \"linux2\" (false on Python 3 -> \"linux\")",
+      "build/liboriutil/key.cc:43:50: error: invalid use of incomplete type 'EVP_MD_CTX' {aka 'struct evp_md_ctx_st'} (OpenSSL 3 makes EVP_MD_CTX opaque; key.cc treats OPENSSL_VERSION_MINOR==0 as OpenSSL 1.0)",
+      "FUSE was NOT a blocker: libfuse-dev in noble is FUSE 2.9.9 (pkg-config fuse), which orifs builds and mounts"
+    ],
+    "patched_build": {
+      "built": true,
+      "patches": [
+        "Python 3 build scripts: print(...), ('X' in os.environ), tabs->spaces (SConstruct, liboriutil/SConscript)",
+        "liboriutil/key.cc: bypass the OPENSSL_VERSION_MINOR branch so EVP_MD_CTX_new/free is used on OpenSSL 3",
+        "sys.platform == \"linux2\" -> startswith(\"linux\") (SConstruct + SConscripts; links uuid/resolv, HAVE_EXECINFO)"
+      ],
+      "extra_packages": ["uuid-dev", "zlib1g-dev"],
+      "command": "scons NUMCPUS=8",
+      "exit_code": 0,
+      "clean_build_seconds": 22.8,
+      "binaries": ["build/ori/ori (835856 B)", "build/orifs/orifs (956008 B)", "build/oridbg/oridbg", "build/orisync/orisync"]
+    },
+    "time_box": {
+      "started_at": "2026-12-13T07:04:51Z",
+      "ended_at": "2026-12-13T07:56Z",
+      "elapsed_minutes": 51,
+      "limit_minutes": 120
+    },
+    "environment": {
+      "image": "ubuntu:24.04 sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+      "gxx": "13.3.0", "scons": "4.5.2", "python": "3.12.3", "openssl": "3.0.13", "fuse": "2.9.9", "libevent": "2.1.12-stable"
+    }
+  },
+  "comparison": "architectural",
+  "probe": {
+    "note": "supplementary correctness probe on the PATCHED build; not gate data and not part of the E3 matrix",
+    "cases": [
+      {"probe": "60-snapshot history + historical checkout", "e3_analogue": 6, "result": "PASS", "evidence": "60 ori snapshot commits c1..c60 over base; ori log = 61 commits; ori filelog mod_1.c = 61; checkout --force of the 50-commits-ago commit yields int mod1(void){return FACTOR*10;}; checkout back to head yields FACTOR*60"},
+      {"probe": "disjoint 3-way merge", "e3_analogue": 2, "result": "ABORT", "evidence": "ori merge <commit> on two divergent replicas: 'merge failed with an unknown error!', exit 1; orifs aborts with 'Caught unhandled exception: Exception: No such file or directory' + backtrace, core dumped, mount becomes 'Transport endpoint is not connected'; reproduced twice"},
+      {"probe": "same-line conflict / delete+Makefile / rename+edit", "e3_analogue": "3,4,5", "result": "N/A", "evidence": "merge path aborts on any divergent merge, so no merge decision is reachable"}
+    ]
+  },
+  "measured": false,
+  "notes": "supplementary, not a gate. The stock 2013 Ori tree does not build on Ubuntu 24.04 (Python-2 SCons, OpenSSL 3 opaque EVP_MD_CTX, linux2 platform check, missing uuid/zlib deps); a 3-patch compatibility build succeeded in 22.8 s and was used only for the probe. FUSE3 was not a blocker (libfuse-dev is FUSE 2.9.9). The architectural comparison (versioned per-inode history vs LayerFS Branch/Store whole-tree Layers and Commits) is in tools/paper/e3/README-ori.md and is NOT measured; no E3 gate results were touched."
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "paper-p4b/1",
+ "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+ "host": "aluminium",
+ "cores": 88,
+ "rustc": "1.85.1",
+ "clean_s": [
+  0.369172,
+  0.433262,
+  0.373716
+ ],
+ "incremental_s": [
+  0.317052,
+  0.339819,
+  0.363239
+ ],
+ "median_clean_s": 0.373716,
+ "median_incremental_s": 0.339819,
+ "tree_bytes": 38900,
+ "notes": "cargo 1.85.1 debug build: cargo build --offline --locked with CARGO_TARGET_DIR=/tmp/p4b/target (overlayfs on /), CARGO_INCREMENTAL=0, CARGO_HOME=/home/dell/.cargo; the tree's .cargo/config.toml also sets offline=true, incremental=false. Clean runs: fresh generator tree at BASE=10 and rm -rf target before each. Incremental runs: same warm target, shared BASE changed 10->11/12/13, then rebuilt; cargo recompiles shared plus both dependent crates (changed shared invalidates them and incremental compilation is disabled), so these are warm-target rebuilds, not incremental-compilation savings, and the clean/incremental gap is within run-to-run noise. Page cache warm (no drop_caches); 3 tiny crates build serially on 88 cores; runs as root; after every incremental build both debug binaries printed OUT=<newbase>_10 and oracle.sh OUT=<newbase>_10 passed; oracle.sh OUT=10_10 and negative_control.sh pass on the pristine 38900-byte tree."
+}

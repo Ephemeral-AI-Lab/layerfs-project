@@ -1,0 +1,727 @@
+{
+  "schema": "paper-e3c/1",
+  "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+  "cells": [
+    {
+      "cell": "c-case1-ab",
+      "ecosystem": "c",
+      "case": 1,
+      "order": "A<-B"
+    },
+    {
+      "cell": "c-case1-ba",
+      "ecosystem": "c",
+      "case": 1,
+      "order": "B<-A"
+    },
+    {
+      "cell": "c-case2",
+      "ecosystem": "c",
+      "case": 2,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case3",
+      "ecosystem": "c",
+      "case": 3,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case4",
+      "ecosystem": "c",
+      "case": 4,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case5",
+      "ecosystem": "c",
+      "case": 5,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case6",
+      "ecosystem": "c",
+      "case": 6,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case7",
+      "ecosystem": "c",
+      "case": 7,
+      "order": "canonical"
+    },
+    {
+      "cell": "c-case8",
+      "ecosystem": "c",
+      "case": 8,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case1-ab",
+      "ecosystem": "rust",
+      "case": 1,
+      "order": "A<-B"
+    },
+    {
+      "cell": "rust-case1-ba",
+      "ecosystem": "rust",
+      "case": 1,
+      "order": "B<-A"
+    },
+    {
+      "cell": "rust-case2",
+      "ecosystem": "rust",
+      "case": 2,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case3",
+      "ecosystem": "rust",
+      "case": 3,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case4",
+      "ecosystem": "rust",
+      "case": 4,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case5",
+      "ecosystem": "rust",
+      "case": 5,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case6",
+      "ecosystem": "rust",
+      "case": 6,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case7",
+      "ecosystem": "rust",
+      "case": 7,
+      "order": "canonical"
+    },
+    {
+      "cell": "rust-case8",
+      "ecosystem": "rust",
+      "case": 8,
+      "order": "canonical"
+    }
+  ],
+  "runs": 90,
+  "passed": 90,
+  "failed": 0,
+  "stale_total": 0,
+  "oracle_match_rate": 1.0,
+  "wall_s": {
+    "total": 390.779,
+    "matrix_wall": 391.558,
+    "mean": 4.342,
+    "min": 0.611,
+    "max": 17.654,
+    "by_ecosystem": {
+      "c": {
+        "runs": 45,
+        "total": 98.418,
+        "mean": 2.187,
+        "min": 0.611,
+        "max": 6.496
+      },
+      "rust": {
+        "runs": 45,
+        "total": 292.361,
+        "mean": 6.497,
+        "min": 0.927,
+        "max": 17.654
+      }
+    },
+    "by_ecosystem_case": {
+      "c/case1": {
+        "runs": 10,
+        "total": 16.809,
+        "mean": 1.681,
+        "min": 1.65,
+        "max": 1.746
+      },
+      "c/case2": {
+        "runs": 5,
+        "total": 8.849,
+        "mean": 1.77,
+        "min": 1.746,
+        "max": 1.807
+      },
+      "c/case3": {
+        "runs": 5,
+        "total": 3.102,
+        "mean": 0.62,
+        "min": 0.611,
+        "max": 0.64
+      },
+      "c/case4": {
+        "runs": 5,
+        "total": 7.376,
+        "mean": 1.475,
+        "min": 1.456,
+        "max": 1.501
+      },
+      "c/case5": {
+        "runs": 5,
+        "total": 7.168,
+        "mean": 1.434,
+        "min": 1.404,
+        "max": 1.457
+      },
+      "c/case6": {
+        "runs": 5,
+        "total": 12.631,
+        "mean": 2.526,
+        "min": 2.5,
+        "max": 2.577
+      },
+      "c/case7": {
+        "runs": 5,
+        "total": 10.172,
+        "mean": 2.034,
+        "min": 2.018,
+        "max": 2.049
+      },
+      "c/case8": {
+        "runs": 5,
+        "total": 32.311,
+        "mean": 6.462,
+        "min": 6.423,
+        "max": 6.496
+      },
+      "rust/case1": {
+        "runs": 10,
+        "total": 59.05,
+        "mean": 5.905,
+        "min": 5.85,
+        "max": 5.989
+      },
+      "rust/case2": {
+        "runs": 5,
+        "total": 24.663,
+        "mean": 4.933,
+        "min": 4.72,
+        "max": 5.02
+      },
+      "rust/case3": {
+        "runs": 5,
+        "total": 4.733,
+        "mean": 0.947,
+        "min": 0.927,
+        "max": 0.967
+      },
+      "rust/case4": {
+        "runs": 5,
+        "total": 20.089,
+        "mean": 4.018,
+        "min": 3.974,
+        "max": 4.15
+      },
+      "rust/case5": {
+        "runs": 5,
+        "total": 25.189,
+        "mean": 5.038,
+        "min": 4.998,
+        "max": 5.079
+      },
+      "rust/case6": {
+        "runs": 5,
+        "total": 32.367,
+        "mean": 6.473,
+        "min": 6.37,
+        "max": 6.576
+      },
+      "rust/case7": {
+        "runs": 5,
+        "total": 38.591,
+        "mean": 7.718,
+        "min": 7.641,
+        "max": 7.787
+      },
+      "rust/case8": {
+        "runs": 5,
+        "total": 87.679,
+        "mean": 17.536,
+        "min": 17.405,
+        "max": 17.654
+      }
+    }
+  },
+  "per_cell": {
+    "c-case1-ab": {
+      "ecosystem": "c",
+      "case": 1,
+      "order": "A<-B",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "expected_recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 8.416,
+        "mean": 1.683,
+        "min": 1.65,
+        "max": 1.746
+      },
+      "failures": []
+    },
+    "c-case1-ba": {
+      "ecosystem": "c",
+      "case": 1,
+      "order": "B<-A",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "expected_recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 8.393,
+        "mean": 1.679,
+        "min": 1.663,
+        "max": 1.693
+      },
+      "failures": []
+    },
+    "c-case2": {
+      "ecosystem": "c",
+      "case": 2,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "expected_recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 8.849,
+        "mean": 1.77,
+        "min": 1.746,
+        "max": 1.807
+      },
+      "failures": []
+    },
+    "c-case3": {
+      "ecosystem": "c",
+      "case": 3,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [],
+      "expected_recompiled": [],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 3.102,
+        "mean": 0.62,
+        "min": 0.611,
+        "max": 0.64
+      },
+      "failures": []
+    },
+    "c-case4": {
+      "ecosystem": "c",
+      "case": 4,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "main.o",
+        "mod_2.o"
+      ],
+      "expected_recompiled": [
+        "main.o",
+        "mod_2.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 7.376,
+        "mean": 1.475,
+        "min": 1.456,
+        "max": 1.501
+      },
+      "failures": []
+    },
+    "c-case5": {
+      "ecosystem": "c",
+      "case": 5,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "mod_1_v2.o",
+        "mod_2.o"
+      ],
+      "expected_recompiled": [
+        "mod_1_v2.o",
+        "mod_2.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 7.168,
+        "mean": 1.434,
+        "min": 1.404,
+        "max": 1.457
+      },
+      "failures": []
+    },
+    "c-case6": {
+      "ecosystem": "c",
+      "case": 6,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "expected_recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 12.631,
+        "mean": 2.526,
+        "min": 2.5,
+        "max": 2.577
+      },
+      "failures": []
+    },
+    "c-case7": {
+      "ecosystem": "c",
+      "case": 7,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "expected_recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 10.172,
+        "mean": 2.034,
+        "min": 2.018,
+        "max": 2.049
+      },
+      "failures": []
+    },
+    "c-case8": {
+      "ecosystem": "c",
+      "case": 8,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "expected_recompiled": [
+        "mod_1.o",
+        "mod_2.o"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 32.311,
+        "mean": 6.462,
+        "min": 6.423,
+        "max": 6.496
+      },
+      "failures": []
+    },
+    "rust-case1-ab": {
+      "ecosystem": "rust",
+      "case": 1,
+      "order": "A<-B",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 29.549,
+        "mean": 5.91,
+        "min": 5.85,
+        "max": 5.989
+      },
+      "failures": []
+    },
+    "rust-case1-ba": {
+      "ecosystem": "rust",
+      "case": 1,
+      "order": "B<-A",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 29.501,
+        "mean": 5.9,
+        "min": 5.859,
+        "max": 5.934
+      },
+      "failures": []
+    },
+    "rust-case2": {
+      "ecosystem": "rust",
+      "case": 2,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 24.663,
+        "mean": 4.933,
+        "min": 4.72,
+        "max": 5.02
+      },
+      "failures": []
+    },
+    "rust-case3": {
+      "ecosystem": "rust",
+      "case": 3,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [],
+      "expected_recompiled": [],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 4.733,
+        "mean": 0.947,
+        "min": 0.927,
+        "max": 0.967
+      },
+      "failures": []
+    },
+    "rust-case4": {
+      "ecosystem": "rust",
+      "case": 4,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 20.089,
+        "mean": 4.018,
+        "min": 3.974,
+        "max": 4.15
+      },
+      "failures": []
+    },
+    "rust-case5": {
+      "ecosystem": "rust",
+      "case": 5,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-gamma",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-gamma",
+        "app-alpha",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 25.189,
+        "mean": 5.038,
+        "min": 4.998,
+        "max": 5.079
+      },
+      "failures": []
+    },
+    "rust-case6": {
+      "ecosystem": "rust",
+      "case": 6,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 32.367,
+        "mean": 6.473,
+        "min": 6.37,
+        "max": 6.576
+      },
+      "failures": []
+    },
+    "rust-case7": {
+      "ecosystem": "rust",
+      "case": 7,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 38.591,
+        "mean": 7.718,
+        "min": 7.641,
+        "max": 7.787
+      },
+      "failures": []
+    },
+    "rust-case8": {
+      "ecosystem": "rust",
+      "case": 8,
+      "order": "canonical",
+      "runs": 5,
+      "passed": 5,
+      "failed": 0,
+      "stale": 0,
+      "oracle_match": 5,
+      "recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "expected_recompiled": [
+        "app-alpha",
+        "app-beta",
+        "shared"
+      ],
+      "recompiled_ok": 5,
+      "wall_s": {
+        "total": 87.679,
+        "mean": 17.536,
+        "min": 17.405,
+        "max": 17.654
+      },
+      "failures": []
+    }
+  },
+  "notes": "E3c full matrix on the pilot host, frozen build bdc36cc23261f841cdbff7482137b613e576e67d. Dedicated home /home/dell/lfs-work/e3c (Store e3c), one reused Sandbox e3c-box (fuse, image sha256:b3c6f36be398d4399764c27853c232673a9a03b8337f2049c8676acdb91e44c7), host trees in /tmp/e3c, raw per-run JSON /tmp/e3c/runs.jsonl. 9 case-instances per ecosystem: case 1 runs both merge orders (A<-B = b into main; B<-A = main into b, fast-forward); cases 2-8 use the canonical E3a/E3r order (b into main -> merged, then a into merged) and are the existing case functions unchanged. Case 1 follows tools/paper/fixtures/c/README.md: the A side is the imported, built tree (stale build products) and the B side edits the shared value. stale_artifacts counts primary-path artefacts that the warm build left failing the clean oracle's fresh-fingerprint check; the pre-build --no-build rejection (C) / stale-fingerprint rejection (Rust) is the negative control recorded as arrived_stale and is not counted. Deliberately adverse sub-experiments the case documents as expecting no rebuild (case 7 direction B) are recorded in the raw evidence but not counted, matching E3a/E3r. Case 3 (same-line conflict) has no artefact and no oracle, so both are vacuously 0/true. Fixture sha256: {\"c/negative_control.sh\": \"a2b689ee23c0bfc96231c5c4b8b194258579dfb3f3037240647e2edbd380f36e\", \"c/oracle.sh\": \"90613641a70642dc71ee1be844293d23f2cdd30dbeeb390250ef9bee5f5863c4\", \"rust/generate.py\": \"14eda65ae3cf5341137fe455a2fdd3f13c5b4f54ee11ebe05ebe3228a24c4669\", \"rust/negative_control.sh\": \"76a7e92d26ddc57982131b1af54b1977d40d23421584464715588d93f70dd3ad\", \"rust/oracle.sh\": \"81d4a18f8d86bbde27f02b553a8d41649c061a0b03203354f1f12f32ea814428\"}. CLI /home/dell/lfs-work/.layerfs/runtime/2.0.0-f1a8b66b1491/bin/layerfs sha256 f1a8b66b1491311c65307d683eb3e4db4c515b6f7b96e53257fe87bd7b63ef6a. The receipt is written once after the matrix (its commit id is reported on stdout). Sandbox removed: True. Started 2026-12-10t18:10:30Z, finished 2026-12-10t18:17:02Z."
+}

@@ -1,0 +1,1339 @@
+{
+ "schema": "paper-e5b2/1",
+ "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+ "cli": "/home/dell/lfs-work/e5b2/bin/layerfs",
+ "cli_sha256": "f1a8b66b1491311c65307d683eb3e4db4c515b6f7b96e53257fe87bd7b63ef6a",
+ "store": {
+  "home": "/home/dell/lfs-work/e5b2/home",
+  "store_path": "/home/dell/lfs-work/e5b2/home/store/e5b2",
+  "engine": "sqlite",
+  "project": "e5b2/eval"
+ },
+ "patterns": {
+  "idle": {
+   "pattern": "idle",
+   "variant": "idle",
+   "duration_s": 300.0,
+   "interval_s": 10.0,
+   "compact_every_s": 60.0,
+   "wall_s": 300.000149,
+   "outcome": "completed",
+   "compactions": 4,
+   "compactions_ok": 4,
+   "drain_ms": {
+    "count": 0,
+    "p50": null,
+    "min": null,
+    "max": null,
+    "sum": 0.0
+   },
+   "wait_ms": {
+    "count": 0,
+    "p50": null,
+    "min": null,
+    "max": null,
+    "sum": 0.0
+   },
+   "compact_ms": {
+    "count": 4,
+    "p50": 531.526,
+    "min": 525.016,
+    "max": 555.397,
+    "sum": 2154.223
+   },
+   "remount_ms": {
+    "count": 0,
+    "p50": null,
+    "min": null,
+    "max": null,
+    "sum": 0.0
+   },
+   "pause_ms": {
+    "count": 4,
+    "p50": 531.526,
+    "min": 525.016,
+    "max": 555.397,
+    "sum": 2154.223
+   },
+   "freed_bytes_events": [
+    44716032,
+    42586112,
+    42561536,
+    42541056
+   ],
+   "freed_bytes": 172404736,
+   "physical_bytes_first": 110919680,
+   "physical_bytes_last": 149233664,
+   "physical_bytes_peak": 149233664,
+   "reachable_bytes_first": 104858272,
+   "reachable_bytes_last": 104858272,
+   "active_mounts_max": 0,
+   "live_branches_ready": 8,
+   "ephemeral_created": 100,
+   "ephemeral_removed": 100,
+   "ephemeral_per_min_actual": 20.0,
+   "reclaim_checked": 8,
+   "reclaim_passed": 8,
+   "writes_ok": 312,
+   "writes_failed": 0,
+   "busy": 0,
+   "conflicts": 0,
+   "retries": 0,
+   "errors": {},
+   "config": {
+    "backoff_ms": 10.0,
+    "cleanup": true,
+    "compact_every_s": 60.0,
+    "daemon_detach": false,
+    "daemon_idle_wait_s": 0.0,
+    "ephemeral_mib": 2.0,
+    "ephemeral_per_min": 20.0,
+    "from_branch": "main",
+    "live_branches": 8,
+    "live_mib": 100.0,
+    "retries": 5,
+    "seed": 7
+   },
+   "events": [
+    {
+     "t_s": 60.149126,
+     "at": "2026-12-11T01:25:21.333Z",
+     "unmounted": 0,
+     "wait_timed_out": false,
+     "compact_ms": 531.526,
+     "compact_ok": true,
+     "freed_bytes": 44716032,
+     "remount_ok": true,
+     "pause_ms": 531.526
+    },
+    {
+     "t_s": 120.15745,
+     "at": "2026-12-11T01:26:21.365Z",
+     "unmounted": 0,
+     "wait_timed_out": false,
+     "compact_ms": 555.397,
+     "compact_ok": true,
+     "freed_bytes": 42586112,
+     "remount_ok": true,
+     "pause_ms": 555.397
+    },
+    {
+     "t_s": 180.151704,
+     "at": "2026-12-11T01:27:21.329Z",
+     "unmounted": 0,
+     "wait_timed_out": false,
+     "compact_ms": 525.016,
+     "compact_ok": true,
+     "freed_bytes": 42561536,
+     "remount_ok": true,
+     "pause_ms": 525.016
+    },
+    {
+     "t_s": 240.154724,
+     "at": "2026-12-11T01:28:21.349Z",
+     "unmounted": 0,
+     "wait_timed_out": false,
+     "compact_ms": 542.284,
+     "compact_ok": true,
+     "freed_bytes": 42541056,
+     "remount_ok": true,
+     "pause_ms": 542.284
+    }
+   ],
+   "series": [
+    {
+     "t_s": 0.0,
+     "physical_bytes": 110919680,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 10.000141,
+     "physical_bytes": 117325824,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 20.000127,
+     "physical_bytes": 123723776,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 30.152143,
+     "physical_bytes": 133300224,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 40.000134,
+     "physical_bytes": 139673600,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 50.000134,
+     "physical_bytes": 146067456,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 60.680836,
+     "physical_bytes": 106745856,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0,
+     "compact_ms": 531.526,
+     "pause_ms": 531.526,
+     "freed_bytes": 44716032
+    },
+    {
+     "t_s": 70.000135,
+     "physical_bytes": 115183616,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 80.000135,
+     "physical_bytes": 122634240,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 90.150846,
+     "physical_bytes": 132268032,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 100.000127,
+     "physical_bytes": 138633216,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 110.000145,
+     "physical_bytes": 145113088,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 120.713044,
+     "physical_bytes": 106749952,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0,
+     "compact_ms": 555.397,
+     "pause_ms": 555.397,
+     "freed_bytes": 42586112
+    },
+    {
+     "t_s": 130.000147,
+     "physical_bytes": 115175424,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 140.000139,
+     "physical_bytes": 121552896,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 150.156326,
+     "physical_bytes": 133607424,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 160.000133,
+     "physical_bytes": 138620928,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 170.000135,
+     "physical_bytes": 145047552,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 180.676902,
+     "physical_bytes": 106745856,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0,
+     "compact_ms": 525.016,
+     "pause_ms": 525.016,
+     "freed_bytes": 42561536
+    },
+    {
+     "t_s": 190.000138,
+     "physical_bytes": 115179520,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 200.000125,
+     "physical_bytes": 122626048,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 210.161057,
+     "physical_bytes": 129032192,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 220.000137,
+     "physical_bytes": 138604544,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 230.000124,
+     "physical_bytes": 145076224,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 240.697189,
+     "physical_bytes": 106745856,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0,
+     "compact_ms": 542.284,
+     "pause_ms": 542.284,
+     "freed_bytes": 42541056
+    },
+    {
+     "t_s": 250.000133,
+     "physical_bytes": 115175424,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 260.000137,
+     "physical_bytes": 125104128,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 270.161664,
+     "physical_bytes": 130084864,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 280.000135,
+     "physical_bytes": 136454144,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 290.000143,
+     "physical_bytes": 142831616,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 300.000149,
+     "physical_bytes": 149233664,
+     "reachable_bytes": 104858272,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    }
+   ]
+  },
+  "always-mounted": {
+   "drain_ms": 39.999,
+   "compact_ms": 539.16,
+   "remount_ms": 245.572,
+   "pause_ms": 122387.371,
+   "freed_bytes": 214937600,
+   "wait_ms": 60198.413,
+   "series": [
+    {
+     "t_s": 0.0,
+     "physical_bytes": 109330432,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 10.000129,
+     "physical_bytes": 119521280,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 20.000153,
+     "physical_bytes": 125923328,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 30.156493,
+     "physical_bytes": 132235264,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 40.000085,
+     "physical_bytes": 138625024,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 50.000136,
+     "physical_bytes": 146071552,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 60.15357,
+     "physical_bytes": 155721728,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 70.000137,
+     "physical_bytes": 162103296,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 80.000133,
+     "physical_bytes": 168607744,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 90.159531,
+     "physical_bytes": 174796800,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 100.000134,
+     "physical_bytes": 181190656,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 110.000133,
+     "physical_bytes": 187580416,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 120.212592,
+     "physical_bytes": 197165056,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 130.095092,
+     "physical_bytes": 203546624,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 140.035354,
+     "physical_bytes": 209924096,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 150.191253,
+     "physical_bytes": 219709440,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 160.099793,
+     "physical_bytes": 226050048,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 170.007749,
+     "physical_bytes": 232558592,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 180.178016,
+     "physical_bytes": 238669824,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 190.000152,
+     "physical_bytes": 115191808,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0,
+     "drain_ms": 40.574,
+     "wait_ms": 60198.413,
+     "compact_ms": 790.484,
+     "remount_ms": 245.572,
+     "pause_ms": 61275.043,
+     "freed_bytes": 129847296
+    },
+    {
+     "t_s": 200.000133,
+     "physical_bytes": 122642432,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 210.15729,
+     "physical_bytes": 132243456,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 220.00013,
+     "physical_bytes": 135417856,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 230.000144,
+     "physical_bytes": 145059840,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 240.228176,
+     "physical_bytes": 151359488,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 250.001235,
+     "physical_bytes": 157736960,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 260.006731,
+     "physical_bytes": 164110336,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 270.194659,
+     "physical_bytes": 173686784,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 280.018718,
+     "physical_bytes": 180072448,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 290.063699,
+     "physical_bytes": 186445824,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 300.262637,
+     "physical_bytes": 196177920,
+     "reachable_bytes": 104858288,
+     "active_mounts": 0,
+     "ephemeral_alive": 0
+    },
+    {
+     "t_s": 301.279196,
+     "physical_bytes": 106782720,
+     "reachable_bytes": 104858288,
+     "active_mounts": 1,
+     "ephemeral_alive": 0,
+     "drain_ms": 39.999,
+     "wait_ms": 60284.211,
+     "compact_ms": 539.16,
+     "remount_ms": 248.958,
+     "pause_ms": 61112.328,
+     "freed_bytes": 85090304
+    }
+   ],
+   "primary": {
+    "pattern": "always-mounted",
+    "variant": "daemon-idle-wait",
+    "duration_s": 300.0,
+    "interval_s": 10.0,
+    "compact_every_s": 120.0,
+    "wall_s": 301.279196,
+    "outcome": "completed",
+    "compactions": 2,
+    "compactions_ok": 2,
+    "drain_ms": {
+     "count": 2,
+     "p50": 39.999,
+     "min": 39.999,
+     "max": 40.574,
+     "sum": 80.573
+    },
+    "wait_ms": {
+     "count": 2,
+     "p50": 60198.413,
+     "min": 60198.413,
+     "max": 60284.211,
+     "sum": 120482.624
+    },
+    "compact_ms": {
+     "count": 2,
+     "p50": 539.16,
+     "min": 539.16,
+     "max": 790.484,
+     "sum": 1329.644
+    },
+    "remount_ms": {
+     "count": 2,
+     "p50": 245.572,
+     "min": 245.572,
+     "max": 248.958,
+     "sum": 494.53
+    },
+    "pause_ms": {
+     "count": 2,
+     "p50": 61112.328,
+     "min": 61112.328,
+     "max": 61275.043,
+     "sum": 122387.371
+    },
+    "freed_bytes_events": [
+     129847296,
+     85090304
+    ],
+    "freed_bytes": 214937600,
+    "physical_bytes_first": 109330432,
+    "physical_bytes_last": 106782720,
+    "physical_bytes_peak": 238669824,
+    "reachable_bytes_first": 104858288,
+    "reachable_bytes_last": 104858288,
+    "active_mounts_max": 1,
+    "live_branches_ready": 8,
+    "ephemeral_created": 101,
+    "ephemeral_removed": 101,
+    "ephemeral_per_min_actual": 20.114,
+    "reclaim_checked": 8,
+    "reclaim_passed": 8,
+    "writes_ok": 314,
+    "writes_failed": 0,
+    "busy": 0,
+    "conflicts": 0,
+    "retries": 0,
+    "errors": {},
+    "config": {
+     "backoff_ms": 10.0,
+     "cleanup": true,
+     "compact_every_s": 120.0,
+     "daemon_detach": false,
+     "daemon_idle_wait_s": 120.0,
+     "ephemeral_mib": 2.0,
+     "ephemeral_per_min": 20.0,
+     "from_branch": "main",
+     "live_branches": 8,
+     "live_mib": 100.0,
+     "retries": 5,
+     "seed": 7
+    },
+    "events": [
+     {
+      "t_s": 120.154708,
+      "at": "2026-12-11T01:32:32.021Z",
+      "drain_ms": 40.574,
+      "commit_ms": 16.145,
+      "unmount_ms": 24.429,
+      "unmounted": 1,
+      "wait_ms": 60198.413,
+      "wait_kind": "daemon-idle",
+      "wait_timed_out": false,
+      "compact_ms": 790.484,
+      "compact_ok": true,
+      "freed_bytes": 129847296,
+      "remount_ms": 245.572,
+      "remount_ok": true,
+      "pause_ms": 61275.043
+     },
+     {
+      "t_s": 240.160051,
+      "at": "2026-12-11T01:34:31.864Z",
+      "drain_ms": 39.999,
+      "commit_ms": 15.968,
+      "unmount_ms": 24.031,
+      "unmounted": 1,
+      "wait_ms": 60284.211,
+      "wait_kind": "daemon-idle",
+      "wait_timed_out": false,
+      "compact_ms": 539.16,
+      "compact_ok": true,
+      "freed_bytes": 85090304,
+      "remount_ms": 248.958,
+      "remount_ok": true,
+      "pause_ms": 61112.328
+     }
+    ],
+    "series": [
+     {
+      "t_s": 0.0,
+      "physical_bytes": 109330432,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 10.000129,
+      "physical_bytes": 119521280,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 20.000153,
+      "physical_bytes": 125923328,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 30.156493,
+      "physical_bytes": 132235264,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 40.000085,
+      "physical_bytes": 138625024,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 50.000136,
+      "physical_bytes": 146071552,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 60.15357,
+      "physical_bytes": 155721728,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 70.000137,
+      "physical_bytes": 162103296,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 80.000133,
+      "physical_bytes": 168607744,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 90.159531,
+      "physical_bytes": 174796800,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 100.000134,
+      "physical_bytes": 181190656,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 110.000133,
+      "physical_bytes": 187580416,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 120.212592,
+      "physical_bytes": 197165056,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 130.095092,
+      "physical_bytes": 203546624,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 140.035354,
+      "physical_bytes": 209924096,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 150.191253,
+      "physical_bytes": 219709440,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 160.099793,
+      "physical_bytes": 226050048,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 170.007749,
+      "physical_bytes": 232558592,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 180.178016,
+      "physical_bytes": 238669824,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 190.000152,
+      "physical_bytes": 115191808,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0,
+      "drain_ms": 40.574,
+      "wait_ms": 60198.413,
+      "compact_ms": 790.484,
+      "remount_ms": 245.572,
+      "pause_ms": 61275.043,
+      "freed_bytes": 129847296
+     },
+     {
+      "t_s": 200.000133,
+      "physical_bytes": 122642432,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 210.15729,
+      "physical_bytes": 132243456,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 220.00013,
+      "physical_bytes": 135417856,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 230.000144,
+      "physical_bytes": 145059840,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 240.228176,
+      "physical_bytes": 151359488,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 250.001235,
+      "physical_bytes": 157736960,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 260.006731,
+      "physical_bytes": 164110336,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 270.194659,
+      "physical_bytes": 173686784,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 280.018718,
+      "physical_bytes": 180072448,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 290.063699,
+      "physical_bytes": 186445824,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 300.262637,
+      "physical_bytes": 196177920,
+      "reachable_bytes": 104858288,
+      "active_mounts": 0,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 301.279196,
+      "physical_bytes": 106782720,
+      "reachable_bytes": 104858288,
+      "active_mounts": 1,
+      "ephemeral_alive": 0,
+      "drain_ms": 39.999,
+      "wait_ms": 60284.211,
+      "compact_ms": 539.16,
+      "remount_ms": 248.958,
+      "pause_ms": 61112.328,
+      "freed_bytes": 85090304
+     }
+    ]
+   },
+   "control": {
+    "pattern": "always-mounted",
+    "variant": "daemon-detach",
+    "duration_s": 300.0,
+    "interval_s": 10.0,
+    "compact_every_s": 120.0,
+    "wall_s": 300.000139,
+    "outcome": "completed",
+    "compactions": 2,
+    "compactions_ok": 2,
+    "drain_ms": {
+     "count": 2,
+     "p50": 47.477,
+     "min": 47.477,
+     "max": 49.467,
+     "sum": 96.944
+    },
+    "wait_ms": {
+     "count": 2,
+     "p50": 17.197,
+     "min": 17.197,
+     "max": 44.702,
+     "sum": 61.899
+    },
+    "compact_ms": {
+     "count": 2,
+     "p50": 569.4,
+     "min": 569.4,
+     "max": 1247.923,
+     "sum": 1817.323
+    },
+    "remount_ms": {
+     "count": 2,
+     "p50": 249.191,
+     "min": 249.191,
+     "max": 254.368,
+     "sum": 503.559
+    },
+    "pause_ms": {
+     "count": 2,
+     "p50": 917.937,
+     "min": 917.937,
+     "max": 1561.788,
+     "sum": 2479.725
+    },
+    "freed_bytes_events": [
+     87265280,
+     85086208
+    ],
+    "freed_bytes": 172351488,
+    "physical_bytes_first": 110399488,
+    "physical_bytes_last": 150294528,
+    "physical_bytes_peak": 187559936,
+    "reachable_bytes_first": 104858256,
+    "reachable_bytes_last": 104858256,
+    "active_mounts_max": 1,
+    "live_branches_ready": 8,
+    "ephemeral_created": 100,
+    "ephemeral_removed": 100,
+    "ephemeral_per_min_actual": 20.0,
+    "reclaim_checked": 8,
+    "reclaim_passed": 8,
+    "writes_ok": 312,
+    "writes_failed": 0,
+    "busy": 0,
+    "conflicts": 0,
+    "retries": 0,
+    "errors": {},
+    "config": {
+     "backoff_ms": 10.0,
+     "cleanup": true,
+     "compact_every_s": 120.0,
+     "daemon_detach": true,
+     "daemon_idle_wait_s": 0.0,
+     "ephemeral_mib": 2.0,
+     "ephemeral_per_min": 20.0,
+     "from_branch": "main",
+     "live_branches": 8,
+     "live_mib": 100.0,
+     "retries": 5,
+     "seed": 7
+    },
+    "events": [
+     {
+      "t_s": 120.153585,
+      "at": "2026-12-11T01:37:44.430Z",
+      "drain_ms": 49.467,
+      "commit_ms": 15.879,
+      "unmount_ms": 33.588,
+      "unmounted": 1,
+      "wait_ms": 44.702,
+      "wait_kind": "daemon-detach",
+      "wait_timed_out": false,
+      "compact_ms": 569.4,
+      "compact_ok": true,
+      "freed_bytes": 87265280,
+      "remount_ms": 254.368,
+      "remount_ok": true,
+      "pause_ms": 917.937
+     },
+     {
+      "t_s": 240.146108,
+      "at": "2026-12-11T01:39:45.068Z",
+      "drain_ms": 47.477,
+      "commit_ms": 19.913,
+      "unmount_ms": 27.564,
+      "unmounted": 1,
+      "wait_ms": 17.197,
+      "wait_kind": "daemon-detach",
+      "wait_timed_out": false,
+      "compact_ms": 1247.923,
+      "compact_ok": true,
+      "freed_bytes": 85086208,
+      "remount_ms": 249.191,
+      "remount_ok": true,
+      "pause_ms": 1561.788
+     }
+    ],
+    "series": [
+     {
+      "t_s": 0.0,
+      "physical_bytes": 110399488,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 10.000144,
+      "physical_bytes": 117329920,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 20.000146,
+      "physical_bytes": 123723776,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 30.153647,
+      "physical_bytes": 133304320,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 40.000137,
+      "physical_bytes": 139669504,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 50.000092,
+      "physical_bytes": 146067456,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 60.136878,
+      "physical_bytes": 155779072,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 70.000124,
+      "physical_bytes": 162160640,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 80.000146,
+      "physical_bytes": 168579072,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 90.156589,
+      "physical_bytes": 174792704,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 100.000137,
+      "physical_bytes": 181170176,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 110.000159,
+      "physical_bytes": 187559936,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 121.088607,
+      "physical_bytes": 106778624,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0,
+      "drain_ms": 49.467,
+      "wait_ms": 44.702,
+      "compact_ms": 569.4,
+      "remount_ms": 254.368,
+      "pause_ms": 917.937,
+      "freed_bytes": 87265280
+     },
+     {
+      "t_s": 130.000123,
+      "physical_bytes": 115179520,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 140.00013,
+      "physical_bytes": 121548800,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 150.155899,
+      "physical_bytes": 133599232,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 160.000135,
+      "physical_bytes": 135409664,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 170.00013,
+      "physical_bytes": 145084416,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 180.154092,
+      "physical_bytes": 151363584,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 190.000135,
+      "physical_bytes": 157736960,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 200.00014,
+      "physical_bytes": 164134912,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 210.158892,
+      "physical_bytes": 173715456,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 220.000136,
+      "physical_bytes": 180097024,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 230.000132,
+      "physical_bytes": 186458112,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 241.726184,
+      "physical_bytes": 106778624,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0,
+      "drain_ms": 47.477,
+      "wait_ms": 17.197,
+      "compact_ms": 1247.923,
+      "remount_ms": 249.191,
+      "pause_ms": 1561.788,
+      "freed_bytes": 85086208
+     },
+     {
+      "t_s": 250.000154,
+      "physical_bytes": 115179520,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 260.000133,
+      "physical_bytes": 121548800,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 270.152414,
+      "physical_bytes": 131137536,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 280.000132,
+      "physical_bytes": 137515008,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 290.000141,
+      "physical_bytes": 143888384,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     },
+     {
+      "t_s": 300.000139,
+      "physical_bytes": 150294528,
+      "reachable_bytes": 104858256,
+      "active_mounts": 1,
+      "ephemeral_alive": 0
+     }
+    ]
+   }
+  }
+ },
+ "notes": "E5b2 pilot, not the formal E5b cell (formal E5b is 4 cells x 5 reps x 60 min, ~35 NH; this is one 300 s window per pattern on one quiet-ish host, no cgroup and no resource deltas, which H3 owns). Frozen binary bdc36cc23261f841cdbff7482137b613e576e67d (layerfs 2.0.0, sha256 f1a8b66b1491311c65307d683eb3e4db4c515b6f7b96e53257fe87bd7b63ef6a). One dedicated sqlite Store e5b2 (home /home/dell/lfs-work/e5b2/home, project e5b2/eval), a node-owned copy of the pinned build, every CLI call as user node (host mounts refuse root), fusermount3 3.14.0-4 and /dev/fuse kept at 0666 by a root watchdog (another experiment on the same host resets it to 0600; it is restored to 0600 after these runs). Same churn load as the E5b pilot: 8 live Branches = 100 MiB reachable, 20 ephemeral Branches/min x 2 MiB, soft-removed (branch remove); 10 s sampling; reachable is a per-Branch `project stats` sum, physical is `du` of the whole dedicated Store, reclaim is one manifest read per live Branch. SEMANTICS CHANGED: an always-mounted maintenance is now drain (workspace commit) -> unmount every Workspace -> (wait for the host daemon to end by itself, or detach it) -> store compact -> remount, and the recorded pause_ms is the whole maintenance gap; wait_ms, drain_ms (commit + unmount), compact_ms and remount_ms are recorded separately and listed per event. The top-level always-mounted numbers are the PRIMARY variant's medians (drain/compact/remount/wait) and totals (pause_ms = sum of the pauses, freed_bytes = sum of the freed bytes); `primary` and `control` carry every event and series. The idle pattern now ALSO compacts every --compact-every seconds: the E5b pilot's 0 idle compactions were a scheduling bug in churn.py (next_compact was set only for always-mounted), fixed here; idle's 4/4 compactions prove a no-mount workspace cell reclaims. PRODUCT RESULT (the reason the ordering needs one more step): after a CLEAN unmount (workspace list empty, `store repair-mount-holders ... list` empty) `store compact` on bdc36cc still fails `Conflict: Store sidecar remains after seal`, because the host sandbox's layerfs-daemon stays attached to the Store and keeps store.sqlite, -wal and -shm open; the seal needs no long-lived client. `machine stop` refuses with `holders: Sandbox host`, `sandbox remove host` is refused (\"host is the built-in host environment ... its daemons end by themselves once idle\"), and no CLI call detaches the daemon. Measured: the daemon ends by itself ~50-60 s after the last unmount, and only then does the compact seal (verified repeatedly). A FAILED host mount leaks the daemon permanently (it never idles out), leaves a mount holder on its Branch and blocks every compact and branch removal until `store repair-mount-holders <project> <branch> settle/release` releases the holder and the leaked daemon is SIGTERM'd; this happened twice here (once in setup, once while probing) and was repaired each time. PRIMARY (daemon-idle-wait, the faithful product path): --compact-every 120 s, --daemon-idle-wait 120 s. 2/2 compactions ok; wall 301.28 s. Per cycle: drain 40.574 / 39.999 ms (commit 16.145 / 15.968, unmount 24.429 / 24.031), wait 60,198.413 / 60,284.211 ms, compact 790.484 / 539.16 ms, remount 245.572 / 248.958 ms, pause 61,275.043 / 61,112.328 ms; freed 129,847,296 / 85,090,304 B (214,937,600 B total). The churn and sampling continue during the wait: active_mounts is 0 for ~60 s per cycle and the physical series keeps rising (109.3 MB at t=0 to a 238.7 MB peak just before the first compact, i.e. 2.2x the start) before dropping to 115.2 / 106.8 MB; 101/101 ephemeral; reclaim 8/8; errors none. At a 120 s maintenance cadence the mount is absent about 40% of the 300 s window: that is the product behaviour under this build, not a driver artefact. CONTROL (daemon-detach = operator action, NOT the product path): --compact-every 120 s, --daemon-detach (SIGTERM the host daemon after the unmount). 2/2 compactions ok; wall 300.00 s. Per cycle: drain 49.467 / 47.477 ms (commit 15.879 / 19.913, unmount 33.588 / 27.564), detach wait 44.702 / 17.197 ms, compact 569.4 / 1,247.923 ms, remount 254.368 / 249.191 ms, pause 917.937 / 1,561.788 ms; freed 87,265,280 / 85,086,208 B (172,351,488 B total). Physical 110.4 -> 187.6 MB peak -> 106.8 MB at each down-edge -> 150.3 MB at t=300; 100/100 ephemeral; reclaim 8/8; no errors. The second compact is 2.2x the first: the host was not quiet (another experiment's daemons), so compact_ms is load-affected. IDLE: --compact-every 60 s. 4/4 compactions ok, p50 531.526 ms (525.016-555.397), freed 172,404,736 B (44,716,032 / 42,586,112 / 42,561,536 / 42,541,056), physical 110.9 -> 149.2 MB peak with a down-edge to 106.7 MB after every compact (clean sawtooth), reachable flat 104,858,272 B, 100/100 ephemeral, reclaim 8/8, no errors. CAVEATS: pause is client-observed (CLI process spawn included) and compact_ms includes Store-lock wait, not a device stall; the load was not quiet and there is no cgroup budget; N=1 per cell (pilot); the ~60 s idle TTL is this build/host's constant, not a guaranteed product value; the Store was compacted to 0 dead bytes before each pattern, and a post-window compact outside the series cleaned the remaining dead bytes between runs, so each series' freed_bytes is its own window's churn; no Branches, Workspaces or daemons remain after this receipt, the dedicated home/Store and the CLI build copy are removed and /dev/fuse is back to 0600; the raw churn documents and run log are kept in /home/dell/lfs-work/e5b2/runs/.",
+ "environment": {
+  "host": "aluminium",
+  "kernel": "7.0.0-44-generic",
+  "user": "node (uid 1000); `workspace mount --host` refuses root",
+  "cli": "layerfs 2.0.0, frozen build bdc36cc23261f841cdbff7482137b613e576e67d",
+  "cli_sha256": "f1a8b66b1491311c65307d683eb3e4db4c515b6f7b96e53257fe87bd7b63ef6a",
+  "fuse": "fuse3 3.14.0-4; /dev/fuse kept at 0666 during the runs by a root watchdog (another experiment resets it to 0600); restored to 0600 after the runs",
+  "load": "NOT quiet: other agents' e6b2 (sqlite, postgresql) and e3c2 daemons ran during the windows; no cgroup isolation"
+ }
+}

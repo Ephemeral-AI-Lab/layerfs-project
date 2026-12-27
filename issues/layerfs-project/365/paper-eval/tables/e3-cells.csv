@@ -1,0 +1,19 @@
+receipt,workload,ecosystem,cell,case,order,runs,passed,failed,stale,oracle_match,oracle_rate,recompiled_ok,recompiled,expected_recompiled,wall_total_s,wall_mean_s,wall_min_s,wall_max_s
+receipts/e3c2-real.json,real,c,c-case1-ab,1,A<-B,5,5,0,0,5,1,5,obj/app/probe.o; obj/app/probe_checks.o,obj/app/probe.o; obj/app/probe_checks.o,269.857,53.971,51.941,56.301
+receipts/e3c2-real.json,real,c,c-case1-ba,1,B<-A,5,5,0,0,5,1,5,obj/app/probe.o; obj/app/probe_checks.o,obj/app/probe.o; obj/app/probe_checks.o,264.293,52.859,52.027,54.79
+receipts/e3c2-real.json,real,c,c-case2,2,canonical,5,5,0,0,5,1,5,obj/app/probe.o; obj/app/probe_checks.o,obj/app/probe.o; obj/app/probe_checks.o,266.063,53.213,52.372,53.617
+receipts/e3c2-real.json,real,c,c-case3,3,canonical,5,5,0,0,5,1,5,,,2.908,0.582,0.568,0.625
+receipts/e3c2-real.json,real,c,c-case4,4,canonical,5,5,0,0,5,1,5,obj/app/probe.o; obj/app/probe_checks.o,obj/app/probe.o; obj/app/probe_checks.o,265.394,53.079,52.786,53.461
+receipts/e3c2-real.json,real,c,c-case5,5,canonical,5,5,0,0,5,1,5,obj/app/probe.o; obj/app/probe_checks.o; obj/zlib/adler32_v2.o,obj/app/probe.o; obj/app/probe_checks.o; obj/zlib/adler32_v2.o,268.118,53.624,52.699,54.419
+receipts/e3c2-real.json,real,c,c-case6,6,canonical,5,5,0,0,5,1,5,obj/app/probe.o; obj/app/probe_checks.o,obj/app/probe.o; obj/app/probe_checks.o,522.24,104.448,103.288,105.194
+receipts/e3c2-real.json,real,c,c-case7,7,canonical,5,5,0,0,5,1,5,obj/app/probe.o; obj/app/probe_checks.o,obj/app/probe.o; obj/app/probe_checks.o,526.881,105.376,104.477,106.296
+receipts/e3c2-real.json,real,c,c-case8,8,canonical,5,5,0,0,5,1,5,obj/app/probe.o; obj/app/probe_checks.o,obj/app/probe.o; obj/app/probe_checks.o,812.262,162.452,161.199,163.129
+receipts/e3c2-real.json,real,rust,rust-case1-ab,1,A<-B,5,5,0,0,5,1,5,app-alpha; app-beta; shared,app-alpha; app-beta; shared,575.619,115.124,111.661,122.742
+receipts/e3c2-real.json,real,rust,rust-case1-ba,1,B<-A,5,5,0,0,5,1,5,app-alpha; app-beta; shared,app-alpha; app-beta; shared,557.118,111.424,109.478,112.442
+receipts/e3c2-real.json,real,rust,rust-case2,2,canonical,5,5,0,0,5,1,5,app-alpha; app-beta,app-alpha; app-beta,370.499,74.1,73.775,74.737
+receipts/e3c2-real.json,real,rust,rust-case3,3,canonical,5,5,0,0,5,1,5,,,17.078,3.416,3.357,3.452
+receipts/e3c2-real.json,real,rust,rust-case4,4,canonical,5,5,0,0,5,1,5,app-alpha; app-beta; shared,app-alpha; app-beta; shared,230.842,46.168,45.629,47.164
+receipts/e3c2-real.json,real,rust,rust-case5,5,canonical,5,5,0,0,5,1,5,app-alpha; app-gamma; shared,app-alpha; app-gamma; shared,371.336,74.267,73.253,75.45
+receipts/e3c2-real.json,real,rust,rust-case6,6,canonical,5,5,0,0,5,1,5,app-alpha; app-beta; shared,app-alpha; app-beta; shared,333.299,66.66,66.213,67.608
+receipts/e3c2-real.json,real,rust,rust-case7,7,canonical,5,5,0,0,5,1,5,app-alpha; app-beta; shared,app-alpha; app-beta; shared,408.501,81.7,81.369,82.037
+receipts/e3c2-real.json,real,rust,rust-case8,8,canonical,5,5,0,0,5,1,5,app-alpha; app-beta; shared,app-alpha; app-beta; shared,818.007,163.601,162.104,164.568

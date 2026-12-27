@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img">
+  <title>E4 write amplification by system and workload</title>
+  <desc>Median WA per (system, workload) over 5 runs on a log scale: LayerFS 11,367x (text) to 2.6x (1 MiB overwrite), btrfs 34,321x (text), git 4,860x (text).</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="40.0" y="34.0" font-family="sans-serif" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="start">E4 — write amplification by system and churn workload</text>
+  <text x="40.0" y="56.0" font-family="sans-serif" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">WA = device bytes written / logical payload bytes, median of 5 runs per cell; log scale, because the counters span five orders of magnitude</text>
+  <line x1="130.0" y1="440.0" x2="950.0" y2="440.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="122.0" y="444.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">1×</text>
+  <line x1="130.0" y1="372.0" x2="950.0" y2="372.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="122.0" y="376.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">10×</text>
+  <line x1="130.0" y1="304.0" x2="950.0" y2="304.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="122.0" y="308.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">100×</text>
+  <line x1="130.0" y1="236.0" x2="950.0" y2="236.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="122.0" y="240.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">1000×</text>
+  <line x1="130.0" y1="168.0" x2="950.0" y2="168.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="122.0" y="172.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">10000×</text>
+  <line x1="130.0" y1="100.0" x2="950.0" y2="100.0" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="122.0" y="104.0" font-family="sans-serif" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="end">100000×</text>
+  <line x1="130.0" y1="100.0" x2="130.0" y2="440.0" stroke="#374151" stroke-width="1.4"/>
+  <line x1="130.0" y1="440.0" x2="950.0" y2="440.0" stroke="#374151" stroke-width="1.4"/>
+  <text x="76.0" y="270.0" font-family="sans-serif" font-size="11" fill="#374151" font-weight="normal" text-anchor="middle" transform="rotate(-90 76.0 270.0)">write amplification (×)</text>
+  <text x="212.0" y="462.0" font-family="sans-serif" font-size="11" fill="#111827" font-weight="normal" text-anchor="middle">text</text>
+  <rect x="149.7" y="164.2" width="35.4" height="275.8" fill="#2563eb" stroke="none" stroke-width="0"/>
+  <text x="167.4" y="158.2" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">11,367×</text>
+  <rect x="189.0" y="131.6" width="35.4" height="308.4" fill="#7c3aed" stroke="none" stroke-width="0"/>
+  <text x="206.8" y="125.6" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">34,321×</text>
+  <rect x="228.4" y="189.3" width="35.4" height="250.7" fill="#059669" stroke="none" stroke-width="0"/>
+  <text x="246.1" y="183.3" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">4,860×</text>
+  <text x="376.0" y="462.0" font-family="sans-serif" font-size="11" fill="#111827" font-weight="normal" text-anchor="middle">rename</text>
+  <text x="376.0" y="432.0" font-family="sans-serif" font-size="9" fill="#9ca3af" font-weight="normal" text-anchor="middle">n/a (0 B payload)</text>
+  <text x="540.0" y="462.0" font-family="sans-serif" font-size="11" fill="#111827" font-weight="normal" text-anchor="middle">delete 4K</text>
+  <rect x="477.7" y="337.5" width="35.4" height="102.5" fill="#2563eb" stroke="none" stroke-width="0"/>
+  <text x="495.4" y="331.5" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">32.1×</text>
+  <rect x="517.0" y="303.4" width="35.4" height="136.6" fill="#7c3aed" stroke="none" stroke-width="0"/>
+  <text x="534.8" y="297.4" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">102×</text>
+  <rect x="556.4" y="369.1" width="35.4" height="70.9" fill="#059669" stroke="none" stroke-width="0"/>
+  <text x="574.1" y="363.1" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">11.0×</text>
+  <text x="704.0" y="462.0" font-family="sans-serif" font-size="11" fill="#111827" font-weight="normal" text-anchor="middle">1 MiB overwrite</text>
+  <rect x="641.7" y="411.4" width="35.4" height="28.6" fill="#2563eb" stroke="none" stroke-width="0"/>
+  <text x="659.4" y="405.4" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">2.6×</text>
+  <rect x="681.0" y="430.0" width="35.4" height="10.0" fill="#7c3aed" stroke="none" stroke-width="0"/>
+  <text x="698.8" y="424.0" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">1.4×</text>
+  <rect x="720.4" y="418.9" width="35.4" height="21.1" fill="#059669" stroke="none" stroke-width="0"/>
+  <text x="738.1" y="412.9" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">2.0×</text>
+  <text x="868.0" y="462.0" font-family="sans-serif" font-size="11" fill="#111827" font-weight="normal" text-anchor="middle">mixed</text>
+  <rect x="805.7" y="408.2" width="35.4" height="31.8" fill="#2563eb" stroke="none" stroke-width="0"/>
+  <text x="823.4" y="402.2" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">2.9×</text>
+  <rect x="845.0" y="413.8" width="35.4" height="26.2" fill="#7c3aed" stroke="none" stroke-width="0"/>
+  <text x="862.8" y="407.8" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">2.4×</text>
+  <rect x="884.4" y="417.3" width="35.4" height="22.7" fill="#059669" stroke="none" stroke-width="0"/>
+  <text x="902.1" y="411.3" font-family="sans-serif" font-size="9" fill="#374151" font-weight="normal" text-anchor="middle">2.2×</text>
+  <rect x="130.0" y="478.0" width="13.0" height="13.0" fill="#2563eb" stroke="none" stroke-width="0"/>
+  <text x="148.0" y="489.0" font-family="sans-serif" font-size="11" fill="#374151" font-weight="normal" text-anchor="start">layerfs</text>
+  <rect x="270.0" y="478.0" width="13.0" height="13.0" fill="#7c3aed" stroke="none" stroke-width="0"/>
+  <text x="288.0" y="489.0" font-family="sans-serif" font-size="11" fill="#374151" font-weight="normal" text-anchor="start">btrfs</text>
+  <rect x="410.0" y="478.0" width="13.0" height="13.0" fill="#059669" stroke="none" stroke-width="0"/>
+  <text x="428.0" y="489.0" font-family="sans-serif" font-size="11" fill="#374151" font-weight="normal" text-anchor="start">git</text>
+  <text x="40.0" y="512.0" font-family="sans-serif" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="start">LayerFS pays a fixed ~110 KB per commit for in-place edits (11,367× on 992 B of payload) but 2.6× on a 1 MiB overwrite;</text>
+  <text x="40.0" y="528.0" font-family="sans-serif" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="start">btrfs and git snapshot/commit every churn step; w2 (a 1 MiB rename) has no logical payload, so WA is undefined there.</text>
+  <text x="40.0" y="544.0" font-family="sans-serif" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="start">LayerFS and git use the whole-host cgroup counter, btrfs uses loop23: compare within a system, not across counters (H4-10).</text>
+</svg>

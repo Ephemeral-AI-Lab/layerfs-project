@@ -1,0 +1,69 @@
+{
+ "schema": "paper-e2s/1",
+ "commit": "bdc36cc2",
+ "tree_bytes": 524308915,
+ "layers": {
+  "import_s": [
+   6.784,
+   6.776,
+   7.022
+  ],
+  "fork_ms": [
+   22.3,
+   20.1,
+   10.7
+  ],
+  "mount_ms": [
+   56.0,
+   56.6,
+   53.4
+  ],
+  "build_s": [
+   0.146,
+   0.131,
+   0.145
+  ],
+  "commit_ms": [
+   28.2,
+   27.6,
+   28.1
+  ],
+  "unmount_ms": [
+   20.5,
+   19.4,
+   20.4
+  ],
+  "sandbox_create_s": [
+   4.259,
+   0.094,
+   0.106
+  ]
+ },
+ "rsync": {
+  "copy_s": [
+   1.032,
+   1.036,
+   0.987
+  ],
+  "build_s": [
+   0.105,
+   0.109,
+   0.101
+  ]
+ },
+ "nfs": {
+  "copy_s": [
+   1.009,
+   1.005,
+   0.949
+  ],
+  "build_s": [
+   0.1,
+   0.1,
+   0.103
+  ]
+ },
+ "estimated_window1_s": 6.97,
+ "estimated_window2_s": 0.19,
+ "notes": "Single host (pilot host, 88 cores, 125 GiB), no cross-host transfer: the rsync and NFS copies are local and NFS is loopback NFSv4.2 (127.0.0.1:/), so only the local I/O path is measured. Window definitions (the plan and the run matrix do not define Window-1/Window-2): Window-1 = materialise the 500 MiB parent state and make the runner ready (LayerFS: project init import + branch fork + sandbox create + workspace mount; rsync: rsync copy; NFS: copy off the NFS mount); Window-2 = the continuation and its save/teardown (LayerFS: warm make + workspace commit + unmount; rsync/NFS: warm make). estimated_window1_s/estimated_window2_s are LayerFS steady-state medians; rsync Window-1 1.03 s / Window-2 0.11 s, NFS 1.00 s / 0.10 s. Each rep imported a distinct 500 MiB tree (three trees of new /dev/urandom payload), so every import writes fresh content and no content dedup flatters it. In a separate check, re-importing an identical tree into a store that already held it cost 1.10-1.12 s (dedup); that is not the per-run case when the parent state is reset. First rep in a fresh home is cold for the machine: sandbox create 4.26 s (later 0.09-0.11 s); first-rep values are kept in the lists. Build = `touch common.h && make -s && ./app` on a prebuilt fixture (recompiles mod_1.o and mod_2.o, relinks; OUT=10_10 verified every rep); a no-op make is ~0.02 s and a clean build ~0.35 s. Page cache warm for the source trees and the NFS export. rsync 3.5.0 was absent on the host and installed from apt. The NFS export /home/dell/lfs-work/nfs-export (rw, fsid=0) had the tree staged at e2s-payload and was mounted at /mnt/e2s-nfs. Failures/caveats: `sandbox remove` was flaky (rep 1 needed 2 attempts; first Failed 'runtime protocol: a process of the namespaces Sandbox runs after cgroup.kill; nothing was sent'; an earlier run failed 4 attempts with 'runtime I/O: a process of the namespaces Sandbox still runs after SIGKILL' and the sandbox went broken/lost before removal succeeded; remove median 2.38 s); `project delete` keeps the name reserved (re-init refused Exists, detail.holder.state=deleted), so each rep uses a new project name; defunct layerfs-sandbox processes accumulate; warm cache only, one host, no netem/RTT, no btrfs fixture reset or oracle verification; the build runs as uid 501 in the sandbox on the LayerFS path and as root on the host for rsync/NFS. Local components total ~7.16 s per LayerFS run versus the 270 s (4.5 min) per-run assumption, so the 4.5 min wall is not explained by local setup/build/teardown: it must come from the unmeasured cross-host transfer, cold cache, fixture reset and verification."
+}

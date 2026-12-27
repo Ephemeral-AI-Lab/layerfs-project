@@ -1,0 +1,856 @@
+{
+ "schema": "paper-h1b/1",
+ "generated_at": "2026-12-10T18:55:00Z",
+ "mode": "measured-v2",
+ "matrix": {
+  "path": "tools/paper/matrix.json",
+  "schema": "paper-matrix/1",
+  "cells": 343
+ },
+ "parameters": {
+  "commit_ms": {
+   "value": 18.0,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json commit_ms=[29.8,19.9,17.8,18.0,15.1] (median 17.8 ms); 133 commits / 2.144 s = 16.1 ms"
+  },
+  "compact_freed_bytes": {
+   "value": 0,
+   "unit": "B",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json freed_bytes=0: history pins every Committed version, so compact is a no-op without reclaimable churn"
+  },
+  "compact_s": {
+   "value": 0.338,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json compact_s=0.338, freed_bytes=0"
+  },
+  "e1_live_s": {
+   "value": 1200.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] A3: 5-task live-agent run ~20 min"
+  },
+  "e1_lmax_s": {
+   "value": 1080.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] A1c: lambda-max calibration 12-18 min, 18 taken as the upper bound"
+  },
+  "e1_migration_s": {
+   "value": 1080.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] migration sweep at lambda85, 18 min per run"
+  },
+  "e1_track1_drain_s": {
+   "value": 180.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] 3-min drain after the Track 1 window"
+  },
+  "e1_track1_window_s": {
+   "value": 900.0,
+   "unit": "s",
+   "kind": "document",
+   "source": "#365 protocol: 15-min Track 1 window (the 3-min drain is A1)"
+  },
+  "e1_track2_drain_s": {
+   "value": 120.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] A1: 2-min drain after Track 2"
+  },
+  "e1_track2_window_s": {
+   "value": 600.0,
+   "unit": "s",
+   "kind": "document",
+   "source": "#365 protocol: 10-min Track 2 window (the 2-min drain is A1)"
+  },
+  "e2_build_s": {
+   "value": 2.7,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] the post-transfer warm continuation, bounded by the two measured warm builds: W1a C 0.265 s and W1b Rust 2.7 s; the larger is used for every workload, so the continuation wall is an upper bound"
+  },
+  "e2_default_rtt_ms": {
+   "value": 0.5,
+   "unit": "ms",
+   "kind": "assumption",
+   "source": "[assumption] E2 cells outside the RTT sweep run at the 0.5 ms LAN point; #365 fixes the four RTT points only for the RTT sweep"
+  },
+  "e2_local_floor_s": {
+   "value": 7.16,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:e2s-smoke.json: import 6.78 + fork 0.02 + mount 0.056 + sandbox create 0.1 + commit/teardown ~0.2 = 7.16 s per LayerFS run (local, no cross-host); rsync floor 1.14 s, NFS 1.11 s"
+  },
+  "e2_run_s": {
+   "value": 270.0,
+   "unit": "s",
+   "kind": "document",
+   "source": "document E2: 4.5 min per run; superseded by the v2 component model, kept for the v1->v2 delta"
+  },
+  "e2_setup_s": {
+   "value": {
+    "LayerFS+PG17": 7.16,
+    "Btrfs+rsync": 0.11,
+    "NFSv4.2": 0.1,
+    "Btrfs send/recv": 0.1,
+    "Git cold": 0.5,
+    "tar/TCP": 0.1
+   },
+   "unit": "s",
+   "kind": "mixed",
+   "source": "LayerFS 7.16, rsync 0.11 and NFS 0.10 are e2s measured local floors (rsync/NFS window-2 warm make + teardown; their copy is charged as transfer); Btrfs send/recv, Git cold and tar/TCP are [assumption]. A <=0.2 s warm-make double count with e2_build_s is inside the noise"
+  },
+  "e2_verify_s": {
+   "value": 5.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] oracle/hash compare, counters and timer checks after the continuation; e2s did no oracle verification and a whole toy E3 run was 4.34 s"
+  },
+  "e2_workload_mb": {
+   "value": {
+    "bulk-500MiB": 500.0,
+    "many-small-files": 500.0,
+    "history-60": 500.0
+   },
+   "unit": "MB",
+   "kind": "assumption",
+   "source": "[assumption] A5c names the three workloads but not their sizes; E2r/E2s measured a 500 MiB tree and the read-ratio sweep is 'of 500 MiB', so each workload carries 500 MiB (many-small-files by object count, history-60 by the checked-out tree at commit 60)"
+  },
+  "e2r_transfer_s": {
+   "value": {
+    "0.5": {
+     "LayerFS+PG17": 1.15,
+     "Btrfs+rsync": 1.0,
+     "Btrfs send/recv": 1.0,
+     "NFSv4.2": 1.3,
+     "Git cold": 1.5,
+     "tar/TCP": 0.187
+    },
+    "5": {
+     "LayerFS+PG17": 6.4,
+     "Btrfs+rsync": 8.5,
+     "Btrfs send/recv": 8.5,
+     "NFSv4.2": 4.3,
+     "Git cold": 12.75,
+     "tar/TCP": 1.067
+    },
+    "15": {
+     "LayerFS+PG17": 7.5,
+     "Btrfs+rsync": 3.4,
+     "Btrfs send/recv": 3.4,
+     "NFSv4.2": 11.6,
+     "Git cold": 5.1,
+     "tar/TCP": 2.174
+    },
+    "30": {
+     "LayerFS+PG17": 22.5,
+     "Btrfs+rsync": 21.6,
+     "Btrfs send/recv": 21.6,
+     "NFSv4.2": 23.4,
+     "Git cold": 32.4,
+     "tar/TCP": 6.864
+    }
+   },
+   "unit": "s",
+   "kind": "mixed",
+   "source": "receipt:e2r-netem.json per-RTT walls for a 500 MiB tree (rsync 1.0/8.5/3.4/21.6 s, NFS 1.3/4.3/11.6/23.4 s); LayerFS = mean(rsync, NFS) [emulated: two netns cannot run two LayerFS machine workers], Btrfs send/recv = rsync [emulated], Git cold = 1.5x rsync [emulated], tar/TCP = iperf3 TCP implied wall [measured network bound]. High end of the reps where the spread was several-fold"
+  },
+  "e3_c_run_s": {
+   "value": 97.102,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "derived: setup 45.0 [assumption] + W1a warm 0.265 + W1a clean oracle 49.837 (measured) + checks 2.0 [assumption]; replaces the 180 s prior"
+  },
+  "e3_checks_s": {
+   "value": 2.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] oracle compare, fingerprint/counter checks and teardown; a whole toy E3 run (setup + both builds + checks) took 4.34 s in e3c, so 2 s of checks alone is conservative"
+  },
+  "e3_rust_total_override_s": {
+   "value": 0.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "0 = use the measured split 45.0 + 2.7 + 17.6 + 2.0; the document's 600 s total is no longer used"
+  },
+  "e3_setup_s": {
+   "value": 45.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] per E3 run outside both builds: fixture reset, sandbox create (4.2 s cold / 0.1 s warm), mount 0.056 s, import (40.5 MiB at 78 MB/s ~ 0.5 s), merge materialisation. The measured parts total ~5 s, so 45 s is conservative and unmeasured"
+  },
+  "e4_churn_mb": {
+   "value": {
+    "append-4KiB": 0.4,
+    "rewrite-1MiB": 100.0,
+    "rename-1MiB": 1.0,
+    "delete-recreate": 100.0,
+    "mixed": 50.0
+   },
+   "unit": "MB",
+   "kind": "assumption",
+   "source": "[assumption] bytes each sub-workload moves over 100 commits"
+  },
+  "e4_churn_write_mb_s": {
+   "value": {
+    "LayerFS+PG17": 78.1,
+    "Btrfs+rsync": 900.0,
+    "Btrfs send/recv": 900.0,
+    "NFSv4.2": 700.0,
+    "Git": 50.0
+   },
+   "unit": "MB/s",
+   "kind": "mixed",
+   "source": "LayerFS+PG17 = receipt:p4c import 78.1 MB/s (measured, random data); the rest are [assumption]"
+  },
+  "e4_commit_ms": {
+   "value": {
+    "LayerFS+PG17": 18.0,
+    "Btrfs+rsync": 45.0,
+    "Btrfs send/recv": 60.0,
+    "NFSv4.2": 70.0,
+    "Git": 40.0
+   },
+   "unit": "ms",
+   "kind": "mixed",
+   "source": "LayerFS+PG17 = receipt:p4c commit_ms (measured); the rest are [assumption] snapshot+send / rsync / git-commit costs"
+  },
+  "e4_compact_s": {
+   "value": {
+    "LayerFS+PG17": 0.338,
+    "Btrfs+rsync": 0.05,
+    "Btrfs send/recv": 0.1,
+    "NFSv4.2": 0.05,
+    "Git": 2.0
+   },
+   "unit": "s",
+   "kind": "mixed",
+   "source": "LayerFS+PG17 = receipt:p4c compact_s (measured, freed 0 B); the rest are [assumption]"
+  },
+  "e4_import_mb_s": {
+   "value": {
+    "LayerFS+PG17": 78.1,
+    "Btrfs+rsync": 900.0,
+    "Btrfs send/recv": 800.0,
+    "NFSv4.2": 700.0,
+    "Git": 50.0
+   },
+   "unit": "MB/s",
+   "kind": "mixed",
+   "source": "LayerFS+PG17 = receipt:p4c import 78.1 MB/s (measured); the rest are [assumption] local-NVMe copy / git object-write throughput"
+  },
+  "e4_read_mb_s": {
+   "value": 1000.0,
+   "unit": "MB/s",
+   "kind": "assumption",
+   "source": "[assumption] page-cache-warm readback of #1/#50/#100"
+  },
+  "e4_reset_s": {
+   "value": {
+    "LayerFS+PG17": 2.0,
+    "Btrfs+rsync": 2.0,
+    "Btrfs send/recv": 2.0,
+    "NFSv4.2": 1.0,
+    "Git": 0.5
+   },
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] partition reset (blkdiscard of the 20 GiB partition) or rm -rf, document E4"
+  },
+  "e4_setup_s": {
+   "value": 0.118,
+   "unit": "s",
+   "kind": "measured",
+   "source": "derived: mount 80 ms + unmount 16 ms + exec 22 ms (plan §11 P4)"
+  },
+  "e4_total_override_s": {
+   "value": 0.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] 0 = use the measured component model; the document published only a 360 s total, used by --baseline"
+  },
+  "e4_tree_bytes": {
+   "value": 525459456,
+   "unit": "B",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json tree_bytes (500.8 MiB, 31 files, /dev/urandom)"
+  },
+  "e5_a_run_s": {
+   "value": 70.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] document E5: 70 s per A1/A2 run"
+  },
+  "e5_b_run_s": {
+   "value": 3600.0,
+   "unit": "s",
+   "kind": "document",
+   "source": "#365 protocol: 60-min churn run (the 2x2 arrival/backend split is A10)"
+  },
+  "e6_run_s": {
+   "value": 150.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "[assumption] document E6: 2.5 min per run incl. restart/recovery"
+  },
+  "exec_ms": {
+   "value": 22.0,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "plan §11 P4: workspace exec"
+  },
+  "import_mb_s": {
+   "value": 78.1,
+   "unit": "MB/s",
+   "kind": "measured",
+   "source": "receipt:p4c-random-commit.json import_s=6.725 for 525,459,456 B (525.5 MB / 6.725 s); document §11 P4 said 78 MB/s"
+  },
+  "mount_ms": {
+   "value": 80.0,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "plan §11 P4 timing record (no receipt file carries it): workspace mount"
+  },
+  "nodes_wall": {
+   "value": {
+    "E1": 2.0,
+    "E2": 2.0,
+    "E3": 1.2,
+    "E4": 1.0,
+    "E5": 1.6,
+    "E6": 1.5
+   },
+   "unit": "nodes",
+   "kind": "assumption",
+   "source": "[assumption] A11 / document §3 wall column: nodes reserved while an experiment runs; fractional where a run shares a host"
+  },
+  "productive_h_per_day": {
+   "value": 10.0,
+   "unit": "h",
+   "kind": "assumption",
+   "source": "[assumption] A11: 10 productive hours per node per day, 5 days/week"
+  },
+  "retry_factor": {
+   "value": {
+    "E1/lmax": 1.1,
+    "E1/track1": 1.1,
+    "E1/track2": 1.1,
+    "E1/migration": 1.1,
+    "E1/live": 1.1,
+    "E2/core": 1.2,
+    "E2/multi": 1.2,
+    "E2/rtt": 1.2,
+    "E2/readratio": 1.2,
+    "E2/editsize": 1.2,
+    "E2/pagecache": 1.2,
+    "E3/c": 1.2,
+    "E3/rust": 1.2,
+    "E4/ablation": 1.3,
+    "E5/a1": 1.1,
+    "E5/a2": 1.1,
+    "E5/a2-shard": 1.1,
+    "E5/b": 1.1667,
+    "E6/F1": 1.2,
+    "E6/F2": 1.2,
+    "E6/F3": 1.2,
+    "E6/F4": 1.2,
+    "E6/F5": 1.2
+   },
+   "unit": "x",
+   "kind": "assumption",
+   "source": "[assumption] A11: the document's 1.1-1.3 retry/fixture factor, already folded into each NH row; recovered per row so the document's own parameters reproduce its totals"
+  },
+  "rust_clean_s": {
+   "value": 148.882661,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:p4b2-real-rust.json clean_s (23 packages, 175 units, fresh target/, -j88, CARGO_INCREMENTAL=0) [v2: the layerfs repository build, superseded for E3 by the W1b workload clean 17.6 s]"
+  },
+  "rust_test_extra_s": {
+   "value": 0.0,
+   "unit": "s",
+   "kind": "assumption",
+   "source": "not used in v2: the W1b clean build is the oracle, no separate cargo test term"
+  },
+  "rust_warm_s": {
+   "value": 81.045754,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:p4b2-real-rust.json median_incremental_s ([80.12, 81.97] after touching layerfs-content) [v2: superseded for E3 by the W1b warm 2.7 s]"
+  },
+  "sandbox_create_s": {
+   "value": 4.2,
+   "unit": "s",
+   "kind": "measured",
+   "source": "plan §11 P4: sandbox create"
+  },
+  "unmount_ms": {
+   "value": 16.0,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "plan §11 P4: workspace unmount"
+  },
+  "w1a_c_clean_s": {
+   "value": 49.837,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:w1a-multilib.json clean_s (median of 48.864/50.546/49.837; 40.5 MiB tree, 51 objects, make -j8, -O2 -g, warm cache)"
+  },
+  "w1a_c_warm_s": {
+   "value": 0.265,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:w1a-multilib.json incremental_s (median of 0.265/0.252/0.271 after editing app/probe_config.h: 2 app objects + relink)"
+  },
+  "w1a_tree_bytes": {
+   "value": 42505958,
+   "unit": "B",
+   "kind": "measured",
+   "source": "receipt:w1a-multilib.json tree_bytes (40.5 MiB, -g retained)"
+  },
+  "w1b_rust_clean_s": {
+   "value": 17.6,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:w1b-rust.json clean_s (17.6 s, cold target/, oracle passes)"
+  },
+  "w1b_rust_warm_s": {
+   "value": 2.7,
+   "unit": "s",
+   "kind": "measured",
+   "source": "receipt:w1b-rust.json warm shared-crate rebuild (2.7 s; 3-crate workspace over 161 vendored packages)"
+  },
+  "w1b_target_bytes": {
+   "value": 535822336,
+   "unit": "B",
+   "kind": "measured",
+   "source": "receipt:w1b-rust.json target 511 MiB"
+  }
+ },
+ "totals": {
+  "cells": 343,
+  "runs": 2131,
+  "nh": 260.0,
+  "wall_days": 14.39
+ },
+ "experiments": {
+  "E1": {
+   "cells": 60,
+   "runs": 276,
+   "nh": 162.36,
+   "wall_days": 8.12,
+   "nodes": 2.0,
+   "groups": {
+    "E1/lmax": {
+     "cells": 2,
+     "runs": 6,
+     "nh": 3.96,
+     "wall_s": 1080.0,
+     "wall_s_min": 1080.0,
+     "wall_s_max": 1080.0
+    },
+    "E1/track1": {
+     "cells": 20,
+     "runs": 100,
+     "nh": 66.0,
+     "wall_s": 1080.0,
+     "wall_s_min": 1080.0,
+     "wall_s_max": 1080.0
+    },
+    "E1/track2": {
+     "cells": 20,
+     "runs": 100,
+     "nh": 44.0,
+     "wall_s": 720.0,
+     "wall_s_min": 720.0,
+     "wall_s_max": 720.0
+    },
+    "E1/migration": {
+     "cells": 8,
+     "runs": 40,
+     "nh": 26.4,
+     "wall_s": 1080.0,
+     "wall_s_min": 1080.0,
+     "wall_s_max": 1080.0
+    },
+    "E1/live": {
+     "cells": 10,
+     "runs": 30,
+     "nh": 22.0,
+     "wall_s": 1200.0,
+     "wall_s_min": 1200.0,
+     "wall_s_max": 1200.0
+    }
+   }
+  },
+  "E2": {
+   "cells": 146,
+   "runs": 730,
+   "nh": 5.57,
+   "wall_days": 0.28,
+   "nodes": 2.0,
+   "groups": {
+    "E2/core": {
+     "cells": 54,
+     "runs": 270,
+     "nh": 1.81,
+     "wall_s": 10.1,
+     "wall_s_min": 8.0,
+     "wall_s_max": 16.0
+    },
+    "E2/multi": {
+     "cells": 24,
+     "runs": 120,
+     "nh": 0.85,
+     "wall_s": 10.7,
+     "wall_s_min": 8.8,
+     "wall_s_max": 16.0
+    },
+    "E2/rtt": {
+     "cells": 24,
+     "runs": 120,
+     "nh": 1.42,
+     "wall_s": 17.8,
+     "wall_s_min": 8.0,
+     "wall_s_max": 40.6
+    },
+    "E2/readratio": {
+     "cells": 20,
+     "runs": 100,
+     "nh": 0.68,
+     "wall_s": 10.1,
+     "wall_s_min": 8.0,
+     "wall_s_max": 16.0
+    },
+    "E2/editsize": {
+     "cells": 12,
+     "runs": 60,
+     "nh": 0.4,
+     "wall_s": 10.1,
+     "wall_s_min": 8.0,
+     "wall_s_max": 16.0
+    },
+    "E2/pagecache": {
+     "cells": 12,
+     "runs": 60,
+     "nh": 0.4,
+     "wall_s": 10.1,
+     "wall_s_min": 8.0,
+     "wall_s_max": 16.0
+    }
+   }
+  },
+  "E3": {
+   "cells": 18,
+   "runs": 90,
+   "nh": 2.96,
+   "wall_days": 0.25,
+   "nodes": 1.2,
+   "groups": {
+    "E3/c": {
+     "cells": 9,
+     "runs": 45,
+     "nh": 1.75,
+     "wall_s": 97.1,
+     "wall_s_min": 97.1,
+     "wall_s_max": 97.1
+    },
+    "E3/rust": {
+     "cells": 9,
+     "runs": 45,
+     "nh": 1.21,
+     "wall_s": 67.3,
+     "wall_s_min": 67.3,
+     "wall_s_max": 67.3
+    }
+   }
+  },
+  "E4": {
+   "cells": 25,
+   "runs": 125,
+   "nh": 0.57,
+   "wall_days": 0.06,
+   "nodes": 1.0,
+   "groups": {
+    "E4/ablation": {
+     "cells": 25,
+     "runs": 125,
+     "nh": 0.57,
+     "wall_s": 12.6,
+     "wall_s_min": 8.8,
+     "wall_s_max": 20.7
+    }
+   }
+  },
+  "E5": {
+   "cells": 86,
+   "runs": 430,
+   "nh": 52.54,
+   "wall_days": 3.28,
+   "nodes": 1.6,
+   "groups": {
+    "E5/a1": {
+     "cells": 28,
+     "runs": 140,
+     "nh": 5.99,
+     "wall_s": 70.0,
+     "wall_s_min": 70.0,
+     "wall_s_max": 70.0
+    },
+    "E5/a2": {
+     "cells": 42,
+     "runs": 210,
+     "nh": 8.98,
+     "wall_s": 70.0,
+     "wall_s_min": 70.0,
+     "wall_s_max": 70.0
+    },
+    "E5/a2-shard": {
+     "cells": 12,
+     "runs": 60,
+     "nh": 2.57,
+     "wall_s": 70.0,
+     "wall_s_min": 70.0,
+     "wall_s_max": 70.0
+    },
+    "E5/b": {
+     "cells": 4,
+     "runs": 20,
+     "nh": 35.0,
+     "wall_s": 3600.0,
+     "wall_s_min": 3600.0,
+     "wall_s_max": 3600.0
+    }
+   }
+  },
+  "E6": {
+   "cells": 8,
+   "runs": 480,
+   "nh": 36.0,
+   "wall_days": 2.4,
+   "nodes": 1.5,
+   "groups": {
+    "E6/F1": {
+     "cells": 2,
+     "runs": 120,
+     "nh": 9.0,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    },
+    "E6/F2": {
+     "cells": 1,
+     "runs": 60,
+     "nh": 4.5,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    },
+    "E6/F3": {
+     "cells": 2,
+     "runs": 120,
+     "nh": 9.0,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    },
+    "E6/F4": {
+     "cells": 1,
+     "runs": 60,
+     "nh": 4.5,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    },
+    "E6/F5": {
+     "cells": 2,
+     "runs": 120,
+     "nh": 9.0,
+     "wall_s": 150.0,
+     "wall_s_min": 150.0,
+     "wall_s_max": 150.0
+    }
+   }
+  }
+ },
+ "deltas": {
+  "E2": "131.40 -> 5.57 NH (-125.83). The 270 s/run prior becomes a measured component model: setup 7.16 s (LayerFS local floor; e2s), cross-host transfer 1.0-23.4 s by RTT (E2r netem; LayerFS emulated as the mean of rsync and NFS, not measured on LayerFS), warm build 2.7 s (W1b), verify 5 s. E2 is no longer the largest row.",
+  "E3": "8.73 -> 2.96 NH (-5.77). W1a/W1b real workloads replace the toy/10-min priors: C run 97.1 s (setup 45 + warm 0.265 + clean oracle 49.837 + checks 2), Rust run 67.3 s (setup 45 + warm 2.7 + clean oracle 17.6 + checks 2). The 148.9 s repository build is kept as evidence but no longer drives E3.",
+  "E4": "0.57 -> 0.57 NH (+0.00): unchanged. The measured 18 ms commit and `store compact` 0.338 s freeing 0 B on append-only history stand. Every E4 cell carries the protocol requirement point.reclaimable_churn_required: churn must create GC/expired versions (delete+recreate, rename, history expiry), or the compaction and write-amplification results are void.",
+  "total": "391.60 -> 260.00 NH (-131.60); 21.16 -> 14.39 wall days (-6.77)"
+ },
+ "sensitivity": [
+  {
+   "id": "e6-run-3p5min",
+   "what_if": "if E6's 2.5 min/run were 3.5 min (+60 s)",
+   "nh": 274.4,
+   "delta_nh": 14.4,
+   "wall_days": 15.35,
+   "delta_wall_days": 0.96
+  },
+  {
+   "id": "e6-run-5min",
+   "what_if": "if an E6 run took 5 min (PG recovery doubles it)",
+   "nh": 296.0,
+   "delta_nh": 36.0,
+   "wall_days": 16.79,
+   "delta_wall_days": 2.4
+  },
+  {
+   "id": "e6-run-1p5min",
+   "what_if": "if an E6 run took 1.5 min (-60 s)",
+   "nh": 245.6,
+   "delta_nh": -14.4,
+   "wall_days": 13.43,
+   "delta_wall_days": -0.96
+  },
+  {
+   "id": "e2-verify-30s",
+   "what_if": "if E2 verification took 30 s instead of 5 s",
+   "nh": 272.17,
+   "delta_nh": 12.17,
+   "wall_days": 15.0,
+   "delta_wall_days": 0.61
+  },
+  {
+   "id": "e1-live-10min",
+   "what_if": "if the 5-task live run were 10 min, not 20",
+   "nh": 249.0,
+   "delta_nh": -11.0,
+   "wall_days": 13.84,
+   "delta_wall_days": -0.55
+  },
+  {
+   "id": "e1-migration-12min",
+   "what_if": "if the migration sweep were 12 min, not 18",
+   "nh": 251.2,
+   "delta_nh": -8.8,
+   "wall_days": 13.95,
+   "delta_wall_days": -0.44
+  },
+  {
+   "id": "e3-setup-0",
+   "what_if": "if E3 setup were 0 s (45 s is conservative)",
+   "nh": 258.38,
+   "delta_nh": -1.62,
+   "wall_days": 14.25,
+   "delta_wall_days": -0.14
+  },
+  {
+   "id": "e5-a-50s",
+   "what_if": "if the E5 A1/A2 run were 50 s, not 70",
+   "nh": 254.99,
+   "delta_nh": -5.01,
+   "wall_days": 14.08,
+   "delta_wall_days": -0.31
+  },
+  {
+   "id": "e2-transfer-x5",
+   "what_if": "if every E2 cross-host transfer were 5x the E2r wall",
+   "nh": 264.46,
+   "delta_nh": 4.46,
+   "wall_days": 14.61,
+   "delta_wall_days": 0.22
+  },
+  {
+   "id": "e2-layerfs-transfer-x3",
+   "what_if": "if the emulated LayerFS cross-host transfer were 3x",
+   "nh": 260.43,
+   "delta_nh": 0.43,
+   "wall_days": 14.41,
+   "delta_wall_days": 0.02
+  }
+ ],
+ "checks": {
+  "document_cells": 343,
+  "matrix_cells": 343,
+  "cells_match": true,
+  "document_runs": 2131,
+  "matrix_runs": 2131,
+  "runs_match": true,
+  "per_experiment": {
+   "E1": {
+    "cells": [
+     60,
+     60
+    ],
+    "runs": [
+     276,
+     276
+    ],
+    "nh_v1": 162.36,
+    "nh_v2": 162.36
+   },
+   "E2": {
+    "cells": [
+     146,
+     146
+    ],
+    "runs": [
+     730,
+     730
+    ],
+    "nh_v1": 131.4,
+    "nh_v2": 5.57
+   },
+   "E3": {
+    "cells": [
+     18,
+     18
+    ],
+    "runs": [
+     90,
+     90
+    ],
+    "nh_v1": 8.73,
+    "nh_v2": 2.96
+   },
+   "E4": {
+    "cells": [
+     25,
+     25
+    ],
+    "runs": [
+     125,
+     125
+    ],
+    "nh_v1": 0.57,
+    "nh_v2": 0.57
+   },
+   "E5": {
+    "cells": [
+     86,
+     86
+    ],
+    "runs": [
+     430,
+     430
+    ],
+    "nh_v1": 52.54,
+    "nh_v2": 52.54
+   },
+   "E6": {
+    "cells": [
+     8,
+     8
+    ],
+    "runs": [
+     480,
+     480
+    ],
+    "nh_v1": 36.0,
+    "nh_v2": 36.0
+   }
+  },
+  "v1_nh": 391.6,
+  "v2_nh": 260.0,
+  "v1_wall_days": 21.16,
+  "v2_wall_days": 14.39
+ },
+ "notes": "H1b = the H1 matrix (343 cells / 2,131 runs, unchanged) with the per-run wall models rebuilt from the receipts after H1. Measured: W1a C warm 0.265 s / clean 49.837 s (40.5 MiB tree, 51 objects), W1b Rust warm 2.7 s / clean 17.6 s (3-crate workspace, 511 MiB target), E2s LayerFS local floor 7.16 s, E2r per-RTT transfer (rsync 1.0/8.5/3.4/21.6 s, NFS 1.3/4.3/11.6/23.4 s for 500 MiB). The E2 cross-host transfer for LayerFS and for the baselines E2r did not measure (Btrfs send/recv, Git cold, tar/TCP) is EMULATED from those walls, not measured on LayerFS: no LayerFS cross-host number is claimed. The E3 setup (45 s), E3 checks (2 s), E2 warm build (2.7 s), E2 verify (5 s) and E2 workload sizes (500 MiB each) are assumptions; the read-ratio, edit-size and cold/warm page-cache cells use the same 500 MiB transfer wall, so an edit-size delta is not charged separately. The 15-min/10-min E1 track windows and the 60-min E5/b run are protocol-defined (#365); the E1 drains, lambda-max, migration and live walls, the E5 A1/A2 70 s and the E6 2.5 min/run are assumptions. E4 keeps the measured 18 ms commit and the compact-is-a-no-op finding, and every E4 cell carries the reclaimable-churn protocol requirement. E1/E5/E6 move only by rounding. Kinds: measured, document, assumption, or mixed (mixed = the LayerFS+PG17 entry is measured and the other systems in that table are assumptions; each source names them). Largest remaining assumption: the E6 150 s/run (36.0 NH, 13.8% of the total); +60 s = +14.4 NH, 5 min = +36.0 NH (296.0 NH total), -60 s = -14.4 NH. Largest measurement gap: the emulated LayerFS cross-host transfer (E2); tripling it adds 0.43 NH and quintupling every E2 transfer adds 4.46 NH, because an E2 run is now 8.0-40.6 s. Output is byte-identical for a fixed --generated-at (or SOURCE_DATE_EPOCH)."
+}

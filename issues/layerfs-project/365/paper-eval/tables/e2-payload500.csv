@@ -1,0 +1,7 @@
+receipt,system,state,window1_s,tree_bytes,tar_bytes,stored_bytes,send_bytes,git_dir_bytes,ok
+receipts/e2c-pilot.json,layerfs_sqlite,none,5.7871,524296000,524554240,530760446,,,true
+receipts/e2c-pilot.json,layerfs_pg,none,13.7494,524296000,524554240,560174771,,,true
+receipts/e2c-pilot.json,rsync,none,1.5463,524296000,524554240,,,,true
+receipts/e2c-pilot.json,nfs,none,2.3057,524296000,524554240,,,,true
+receipts/e2c-pilot.json,btrfs,none,1.118,524296000,524554240,,524817202,,true
+receipts/e2c-pilot.json,git,none,38.5969,524296000,524554240,,,524542071,true

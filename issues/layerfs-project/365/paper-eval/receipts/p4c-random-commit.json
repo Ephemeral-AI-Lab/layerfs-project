@@ -1,0 +1,13 @@
+{
+ "schema": "paper-p4c/1",
+ "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+ "tree_bytes": 525459456,
+ "files": 31,
+ "import_s": 6.725,
+ "fork_ms": 20.8,
+ "commit_ms": [29.8, 19.9, 17.8, 18.0, 15.1],
+ "hundred_commits_s": 2.144,
+ "compact_s": 0.338,
+ "freed_bytes": 0,
+ "notes": "Incompressible tree: 5x100 MiB /dev/urandom blobs + 24x4 KiB + 1 MiB + 4 KiB (525,459,456 B, 31 files); a fresh project init imported it in 6.725 s, i.e. about 78 MB/s, ~7.6x slower than P4's 0.89 s 500 MiB tree because random data defeats compression. Store on disk after import: 531,914,220 B (1.01x of source), as expected. Timings are single-run wall-clock from time.monotonic (CLI 2.0.0, runtime 2.0.0-f1a8b66b1491, binary sha256 f1a8b66b...; host 88 cores/125 GiB, idle, sqlite Store). fork: branch fork paper/big test = 20.8 ms. commit_ms: 5 incremental /notes.txt writes, 15-30 ms each. Churn: 100 loop iterations = 133 Commits (i%3==0 write notes.txt, i%3==1 rename the 1 MiB file, i%3==2 rm + recreate the 4 KiB file = 2 commits), whole loop 2.144 s = ~16.1 ms/commit. store compact paper: 0.338 s, freed 0 B, unchanged: dead_bytes 0 with zero_reasons dead_bytes=no-waste because history keeps every Committed version, so renamed/deleted blobs remain referenced; a second compact shows identical numbers, reusable_bytes 28,672 and kept_waste inode blocks 10,545. Health: 138 Commits on branch test; commit list paginates at 79 items per page even with --limit 1000 (needs cursors to count); store doctor ok (0.30 s); store verify ok in 11.6 s (27,662 objects, 139 trees, physical/structural/content ok, 0 problems). Sandbox/workspace not exercised. Eval home and source tree deleted after the run; numbers are in this receipt."
+}

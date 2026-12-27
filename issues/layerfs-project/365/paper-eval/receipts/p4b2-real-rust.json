@@ -1,0 +1,15 @@
+{
+ "schema": "paper-p4b2/1",
+ "commit": "bdc36cc23261f841cdbff7482137b613e576e67d",
+ "source_head": "bdc36cc23261f841cdbff7482137b613e576e67d",
+ "clean_s": 148.882661,
+ "incremental_s": [
+  80.12253,
+  81.968978
+ ],
+ "median_incremental_s": 81.045754,
+ "target_bytes": 709625662,
+ "cores": 88,
+ "rustc": "1.85.1",
+ "notes": "Real workspace, not a toy fixture: /home/dell/src/layerfs at bdc36cc2 (git status --short empty before and after; Cargo.lock mtime unchanged), 23 workspace packages, 175 compilation units in the clean build, 1733 files in target/. Commands, all from the repo root with CARGO_TARGET_DIR=/home/dell/lfs-work/p4b2/target (fresh, rm -rf before; overlayfs on /), CARGO_INCREMENTAL=0, CARGO_HOME=/home/dell/.cargo, -j 88: clean = cargo build --release --locked; incremental = touch core/crates/layerfs-content/src/lib.rs (mtime only, no content change) then the same build, twice. Timings are wall-clock from python time.monotonic around the cargo process (cargo itself printed 2m28s, 1m19s, 1m21s). Offline: cargo metadata --offline --locked resolved (exit 0) before the runs; the builds used the cached registry (826 MiB registry + 38 MiB git), logged no Updating/Downloading/Fetching lines, and did not touch Cargo.lock, i.e. effectively offline although --offline was not passed to the build. Rebuild cost: layerfs-content is a shared core crate with 15 workspace dependents, and CARGO_INCREMENTAL=0 disables incremental codegen, so each one-file touch recompiled 20 units (content plus 19 dependents: api, cli, daemon, fuse, history, home, inspect, machine, nfs, node, persistence, project, protocol, sandbox, storage, store, store-service, vfs, workspace) and relinked every binary; this is the realistic 'edit a core crate, rebuild' cost, not a narrow one-crate incremental. Caveats: page cache warm, no drop_caches (clean run warmed target and registry, so the two warm rebuilds are the lower bound); single clean run, N=2 rebuilds; host is shared with other delegated nodes (load average 7.5/88 at the end); target/ was 709,625,662 B = 677 MiB, about 1.2x the 400-600 MiB the issue estimated, and was byte-identical in size after both rebuilds; rustc 1.85.1 (4eb161250 2025-03-15), cargo 1.85.1 (d73d2caf9 2024-12-31). Temp dir /home/dell/lfs-work/p4b2 and its target/ were removed after the run; the source tree was never modified."
+}
