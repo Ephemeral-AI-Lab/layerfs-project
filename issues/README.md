@@ -13,6 +13,7 @@ documents from the issue.
 | [layerfs#810](https://github.com/Ephemeral-AI-Lab/layerfs/issues/810) | [PostgreSQL Commit read batching](layerfs/810/SPEC.md) |
 | [layerfs-project#41](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/41) | [Garbage collection and compaction](layerfs-project/41/LayerFS-GC-spec.md) |
 | [layerfs-project#294](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/294) | [`cloudflare` Store kind proposal](layerfs-project/294/PROPOSAL.md) |
+| [layerfs-project#525](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/525) | [Storage backend contract proposal](layerfs-project/525/PROPOSAL.md) and [interface review](layerfs-project/525/REVIEW.md) |
 
 These three bundles preserve the files from LayerFS source tree
 `fe35c550c21b8ed6561ada3e8dbc070206772a97`. Source paths, commands, and
