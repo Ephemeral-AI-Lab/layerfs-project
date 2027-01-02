@@ -15,6 +15,12 @@ documents from the issue.
 | [layerfs-project#294](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/294) | [`cloudflare` Store kind proposal](layerfs-project/294/PROPOSAL.md) |
 | [layerfs-project#525](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/525) | [Storage backend contract proposal](layerfs-project/525/PROPOSAL.md) and [interface review](layerfs-project/525/REVIEW.md) |
 
+## Design drafts
+
+- [Agent search and cache policy](layerfs-project/549/SPEC.md) for [#549](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/549), with the [implementation handoff](layerfs-project/549/HANDOFF.md) and [measurement plan](layerfs-project/549/EVIDENCE.md).
+
+## Historical sources
+
 These three bundles preserve the files from LayerFS source tree
 `fe35c550c21b8ed6561ada3e8dbc070206772a97`. Source paths, commands, and
 recorded results inside the bundles describe their original checkouts. For
